@@ -1,0 +1,11 @@
+# Exclude repository tooling and local files from Vercel static hosting
+.git
+.github
+.gitignore
+.vercelignore
+.denylist.local.txt
+.local-screenshots
+.tmp
+scripts
+README.md
+HANDOFF.md

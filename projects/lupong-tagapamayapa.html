@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lupong Tagapamayapa CCRMS — Hans Jio Arca</title>
+  <meta name="description" content="On-site barangay criminal and civil case-records management system deployed at Barangay Molino III, Bacoor, Cavite.">
+  <meta name="author" content="Hans Jio Arca">
+  <link rel="canonical" href="https://hansjioarca.vercel.app/projects/lupong-tagapamayapa.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a href="../index.html" class="brand-name">Hans Jio Arca</a>
+        <p class="brand-sub">Software &amp; AI/ML Engineering · Manila</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html" aria-current="true">Home</a>
+        <a href="../notes/index.html">Journal</a>
+        <a href="../about.html">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <a href="../index.html" class="back-link">← Home</a>
+
+      <div class="page-band">
+        <header class="article-head">
+          <span class="status-tag">Civic Deployment · On-Site Offline Web App · 2025</span>
+          <h1>Lupong Tagapamayapa CCRMS</h1>
+          <p class="article-lede">
+            Criminal and civil case-records management system built by our 6-person student team and deployed on-site for Barangay Molino III, Bacoor, Cavite. I served as team lead and client liaison, handling relational schema design, role-based access, audit logs, and on-site deployment.
+          </p>
+          <dl class="meta-strip">
+            <div>
+              <dt>Role</dt>
+              <dd>Web Systems Lead &amp; Client Liaison (6-person team)</dd>
+            </div>
+            <div>
+              <dt>Partner</dt>
+              <dd>Barangay Molino III, Bacoor, Cavite</dd>
+            </div>
+            <div>
+              <dt>Period</dt>
+              <dd>Jan – May 2025</dd>
+            </div>
+            <div>
+              <dt>Evaluation</dt>
+              <dd>5 / 5 Community Partner &amp; Faculty</dd>
+            </div>
+          </dl>
+        </header>
+
+        <div class="grid-equal">
+          <section class="art-sec">
+            <h2>The Paper-Logbook Problem</h2>
+            <p>
+              Barangay Lupon staff previously tracked criminal and civil mediation records in physical notebooks and unstructured spreadsheets with no access boundaries, no search history, and no reliable backup path.
+            </p>
+          </section>
+
+          <section class="art-sec">
+            <h2>Offline Operating Constraints</h2>
+            <p>
+              Because the barangay office operates on a local Windows workstation without guaranteed internet access, the system had to run reliably offline on localhost with straightforward USB backup and restore.
+            </p>
+          </section>
+        </div>
+
+        <section class="art-sec">
+          <h2>System Architecture</h2>
+          <figure class="fig-plate">
+          <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable system architecture diagram">
+            <div class="chart-head">
+              <div class="chart-title">Offline workstation architecture · role boundaries &amp; audit trail</div>
+              <div class="chart-sub">Single local Windows host · non-destructive case archiving · encrypted USB backup</div>
+            </div>
+            <svg viewBox="0 0 960 248" role="img" aria-label="Orthogonal architecture of offline barangay case records system: three separated roles (Super Admin, Lupon Member, Barangay Official) pass through session RBAC into the offline PHP/MySQL core modules, writing save and archive updates to Case Tables and a dashed audit trail to Activity Logs, with encrypted exports to local PC and USB drive.">
+              <!-- Connections from 3 separated roles -->
+              <line x1="184" y1="42" x2="214" y2="42" stroke="var(--ink)" stroke-width="1.25"/>
+              <line x1="184" y1="114" x2="284" y2="114" stroke="var(--ink)" stroke-width="1.25"/>
+              <line x1="184" y1="186" x2="214" y2="186" stroke="var(--ink)" stroke-width="1.25"/>
+              <polyline points="214,42 214,186" fill="none" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="284,110 292,114 284,118" fill="var(--ink)"/>
+              <text class="gate-mono" x="252" y="104" text-anchor="middle">RBAC</text>
+
+              <line x1="536" y1="114" x2="624" y2="114" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="624,110 632,114 624,118" fill="var(--ink)"/>
+              <text class="gate-mono" x="580" y="104" text-anchor="middle">save / archive</text>
+
+              <polyline points="414,150 414,202 624,202" fill="none" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <polygon points="624,198 632,202 624,206" fill="var(--signal)"/>
+              <text class="gate-mono" x="426" y="192">auth · case · data audit</text>
+
+              <line x1="770" y1="114" x2="816" y2="114" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="816,110 824,114 816,118" fill="var(--ink)"/>
+              <text class="gate-mono" x="793" y="104" text-anchor="middle">export</text>
+
+              <!-- 3 Separated Roles -->
+              <rect x="14" y="14" width="170" height="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="28" y="37">Super Admin</text>
+              <text class="gate-mono" x="28" y="55">Full control + backup</text>
+
+              <rect x="14" y="86" width="170" height="56" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="28" y="109">Lupon Member</text>
+              <text class="gate-mono" x="28" y="127">View &amp; edit cases</text>
+
+              <rect x="14" y="158" width="170" height="56" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="28" y="181">Barangay Official</text>
+              <text class="gate-mono" x="28" y="199">Read-only access</text>
+
+              <!-- Core App -->
+              <rect x="292" y="78" width="244" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.25"/>
+              <text class="gate-title" x="306" y="104">Offline PHP / MySQL App</text>
+              <text class="gate-mono" x="306" y="122">Cases · KPI · Reports · Archive</text>
+              <text class="gate-mono" x="306" y="138">Role-gated session routes</text>
+
+              <!-- Storage -->
+              <rect x="632" y="78" width="138" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="644" y="104">Case Tables</text>
+              <text class="gate-mono" x="644" y="122">Active &amp; archived</text>
+              <text class="gate-mono" x="644" y="138">Excel export</text>
+
+              <rect x="632" y="172" width="138" height="60" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+              <text class="gate-title" x="644" y="197">Activity Logs</text>
+              <text class="gate-mono" x="644" y="215">Filterable trail</text>
+
+              <!-- Backup -->
+              <rect x="824" y="78" width="122" height="72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="836" y="104">Encrypted</text>
+              <text class="gate-mono" x="836" y="122">Local PC +</text>
+              <text class="gate-mono" x="836" y="138">USB drive</text>
+            </svg>
+          </div>
+          <figcaption class="fig-cap">
+            <b>Fig. 01 — Offline barangay workstation architecture.</b>
+            All screenshots containing potentially real barangay case totals are intentionally omitted; architecture is drawn directly from the deployed role and module model, with the dashed signal path marking the filterable activity audit trail.
+          </figcaption>
+        </figure>
+      </section>
+
+        <div class="grid-equal">
+          <section class="art-sec">
+            <h2>Core Modules Delivered</h2>
+        <p>Our 6-person student development team delivered case entry and filtering, a KPI dashboard, archiving, role-based access, activity logs, Excel reporting, and encrypted local/USB backups; I designed the relational schema, implemented role-based access and activity audit trails, and led on-site deployment and staff training.</p>
+        <ul class="prose-list">
+          <li><strong>Role-based access control:</strong> Separated permissions across three tiers: <em>Super Admin</em> (full control), <em>Lupon</em> (view and edit cases), and <em>Official</em> (view only).</li>
+          <li><strong>Case lifecycle &amp; archiving:</strong> Structured criminal and civil case entry, search/filtering, archiving, and restoration without destructive deletes.</li>
+          <li><strong>Reporting &amp; audit trail:</strong> Password-verified Excel report exports and filterable system activity logs covering authentication, case updates, and account changes.</li>
+          <li><strong>Offline encrypted backup &amp; restore:</strong> One-click encrypted archive exports to local storage or external USB drives, plus password-gated restoration and on-site staff training.</li>
+        </ul>
+      </section>
+
+          <section class="art-sec">
+            <h2>Known Limits</h2>
+            <ul class="prose-list">
+              <li><strong>Single-machine offline deployment:</strong> Built for a local Windows XAMPP host at the barangay hall rather than multi-node cloud replication; recovery depends on staff running scheduled USB backups.</li>
+              <li><strong>Privacy boundary:</strong> Source code, real barangay records, internal user manuals, and academic paperwork containing student forms are intentionally kept private.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="art-sec">
+          <h2>Appendix</h2>
+          <div class="appendix-list">
+            <details>
+              <summary>Team role split &amp; academic service context</summary>
+              <div class="appendix-body">
+                <dl class="meta-dl">
+                  <dt>Program</dt><dd>Adamson University Academic Service Learning (6-person student engineering team)</dd>
+                  <dt>My role</dt><dd>Team lead, client liaison with Barangay Molino III officials, relational schema design, RBAC &amp; audit modules, and on-site deployment/training</dd>
+                  <dt>Stack</dt><dd>PHP, MySQL, JavaScript, HTML/CSS (offline localhost deployment)</dd>
+                  <dt>Evaluation</dt><dd>5 / 5 from both the community partner and faculty evaluator</dd>
+                </dl>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Hans Jio Arca · Manila</span>
+      <div class="footer-links">
+        <a href="mailto:hansj.arca@gmail.com" class="copy-email-btn" data-copy-email="hansj.arca@gmail.com" title="Click to copy email address">hansj.arca@gmail.com</a>
+        <a href="https://github.com/hansjio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

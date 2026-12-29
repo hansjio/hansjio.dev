@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hans Jio Arca — Software &amp; AI/ML Engineering</title>
+  <meta name="description" content="Hans Jio Arca — software engineering and AI/ML engineering in Manila. Personal portfolio and lab notebook covering shipped projects, research benchmarks, data studies, and notes.">
+  <meta name="author" content="Hans Jio Arca">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hansjioarca.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Hans Jio Arca — Journal" href="rss.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hansjioarca.vercel.app/">
+  <meta property="og:title" content="Hans Jio Arca — Software &amp; AI/ML Engineering">
+  <meta property="og:description" content="Software engineering and AI/ML engineering in Manila. Shipped systems, research benchmarks, data studies, and working notes.">
+  <meta name="google-site-verification" content="9IvBnoPcQhFHOQPeV3c8Hcum1-EOAtNwWl0NQbY5N1A">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a href="index.html" class="brand-name">Hans Jio Arca</a>
+        <p class="brand-sub">Software &amp; AI/ML Engineering · Manila</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="notes/index.html">Journal</a>
+        <a href="about.html">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="home-hero" aria-label="Introduction">
+        <h1>I work across software engineering, AI/ML evaluation, and data systems in Manila.</h1>
+      </section>
+
+      <div class="home-body split-frame split-home grid-home">
+        <div class="page-divider" aria-hidden="true"></div>
+
+        <div class="col-left">
+          <section class="sec" aria-labelledby="h-projects">
+            <div class="sec-head">
+              <h2 id="h-projects">Projects</h2>
+            </div>
+
+            <ol class="entry-list">
+              <li class="entry">
+                <div class="entry-top">
+                  <h3 class="entry-title"><a href="projects/algospectral.html">AlgoSpectral</a></h3>
+                  <span class="entry-date">Aug 2026 – Present</span>
+                </div>
+                <p class="entry-sub">Contract · Private Trading Client · Sole Contractor</p>
+                <p class="entry-desc">
+                  Six-bot paper-trading system for US and Hong Kong equities on Interactive Brokers. I built the central risk layer, fail-closed startup broker reconciliation, and operator console, then audited the backtests for bias and multiple testing.
+                </p>
+                <p class="entry-stack">Python · Next.js · TypeScript · SQLite · IBKR API</p>
+              </li>
+
+              <li class="entry">
+                <div class="entry-top">
+                  <h3 class="entry-title"><a href="projects/tsektxt.html">TsekTxt: Taglish Election Misinformation Benchmark</a></h3>
+                  <span class="entry-date">Jul – Dec 2026</span>
+                </div>
+                <p class="entry-sub">Thesis · Adamson University · Technical Lead (4-person team)</p>
+                <p class="entry-desc">
+                  Audited 25,398 Philippine news articles, corrected 3,005 reversed source labels, and evaluated RoBERTa-Tagalog, mBERT, and XLM-RoBERTa on 245 adjudicated Taglish posts. Formal news accuracy reached 93–94%, yet no transformer clearly improved on a simple TF-IDF baseline on Taglish.
+                </p>
+                <p class="entry-stack">Python · PyTorch · Transformers · Captum</p>
+              </li>
+
+              <li class="entry">
+                <div class="entry-top">
+                  <h3 class="entry-title"><a href="projects/bellhop.html">Bellhop</a></h3>
+                  <span class="entry-date">2026</span>
+                </div>
+                <p class="entry-sub">Open Source (MIT) · Solo Author · Parked After Pilot</p>
+                <p class="entry-desc">
+                  Rust CLI and GitHub Action with 35 static rules catching faked passing builds in AI pull requests. After tuning to 0 false alarms across 5,100 open-source commits, a 328-PR bot pilot confirmed zero cheats, so I parked the launch.
+                </p>
+                <p class="entry-stack">Rust · GitHub Actions</p>
+              </li>
+
+              <li class="entry">
+                <div class="entry-top">
+                  <h3 class="entry-title"><a href="projects/carinderia-pos.html">Carinderia POS</a></h3>
+                  <span class="entry-date">May – Sep 2025</span>
+                </div>
+                <p class="entry-sub">Contract · i-Bizness Consultancy · Backend &amp; Database Developer</p>
+                <p class="entry-desc">
+                  Engineered MySQL schemas, transactional recipe-costing and stock-deduction triggers, REST APIs, and role-based access linking one central production kitchen to three retail branches.
+                </p>
+                <p class="entry-stack">MySQL · Next.js · Node.js · TypeScript</p>
+              </li>
+
+              <li class="entry">
+                <div class="entry-top">
+                  <h3 class="entry-title"><a href="projects/lupong-tagapamayapa.html">Lupong Tagapamayapa CCRMS</a></h3>
+                  <span class="entry-date">Jan – May 2025</span>
+                </div>
+                <p class="entry-sub">Civic Deployment · Barangay Molino III, Cavite · Team Lead &amp; Liaison (6-person team)</p>
+                <p class="entry-desc">
+                  Led a 6-person student team building and deploying an offline case-records system on-site, replacing handwritten municipal logbooks with role-based permissions, audit logs, Excel reporting, and encrypted USB backups (5/5 partner evaluation).
+                </p>
+                <p class="entry-stack">PHP · MySQL · JavaScript</p>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="col-right">
+          <section class="sec journal-sec" aria-labelledby="h-journal">
+            <div class="sec-head">
+              <h2 id="h-journal">Journal</h2>
+              <a href="notes/index.html" class="sec-sub u-link">All entries →</a>
+            </div>
+
+            <ul class="journal-list">
+              <li class="journal-item">
+                <time class="journal-kicker" datetime="2026-12-20">20 Dec 2026</time>
+                <h3 class="journal-title"><a href="notes/bellhop-zero-pilot.html">Stopping Bellhop after 0/328 real bot pull requests</a></h3>
+                <p class="journal-gloss">I set a 1% bar before launching. The scan confirmed zero cheats, so I put the tool on hold.</p>
+              </li>
+              <li class="journal-item">
+                <time class="journal-kicker" datetime="2026-12-08">8 Dec 2026</time>
+                <h3 class="journal-title"><a href="notes/tsektxt-reversed-labels.html">What 3,005 reversed news labels taught us about domain transfer</a></h3>
+                <p class="journal-gloss">We caught inverted training labels after defense. Clean weights still showed why formal-news accuracy misleads on Taglish posts.</p>
+              </li>
+              <li class="journal-item">
+                <time class="journal-kicker" datetime="2025-12-15">15 Dec 2025</time>
+                <h3 class="journal-title"><a href="notes/household-food-share.html">Beyond the data: household food share and Senior High School tracks</a></h3>
+                <p class="journal-gloss">Looking back on a solo study pairing PSA household surveys with DepEd enrollment totals covering 26.24M students.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="sec studies-sec" aria-labelledby="h-studies">
+            <div class="sec-head">
+              <h2 id="h-studies">Data Studies</h2>
+              <a href="data-studies.html" class="sec-sub u-link">All 3 studies →</a>
+            </div>
+
+            <ul class="journal-list">
+              <li class="journal-item">
+                <span class="journal-kicker">Dec 2025 · Solo · PSA FIES + DepEd</span>
+                <h3 class="journal-title"><a href="data-studies.html#household-economics">Household economics &amp; K–12 school enrollment</a></h3>
+                <p class="journal-gloss">Food budget share split Senior High School tracks more cleanly than income across 26.24M enrollees in 17 regions.</p>
+              </li>
+              <li class="journal-item">
+                <span class="journal-kicker">Oct 2025 · 4-person team · Coursework</span>
+                <h3 class="journal-title"><a href="data-studies.html#malaria-profiling">Malaria symptom profiling</a></h3>
+                <p class="journal-gloss">Split-validated Decision Tree on 1,622 records (94.61% test accuracy vs. ~72% majority baseline).</p>
+              </li>
+              <li class="journal-item">
+                <span class="journal-kicker">Oct 2025 · 3-person team · Public records</span>
+                <h3 class="journal-title"><a href="data-studies.html#dpwh-flood-control">DPWH flood-control spending</a></h3>
+                <p class="journal-gloss">Allocation ratios and contractor share across 9,855 public contracts totaling PHP 545.65B.</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Hans Jio Arca · Manila</span>
+      <div class="footer-links">
+        <a href="mailto:hansj.arca@gmail.com" class="copy-email-btn" data-copy-email="hansj.arca@gmail.com" title="Click to copy email address">hansj.arca@gmail.com</a>
+        <a href="https://github.com/hansjio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+  <script src="js/theme.js"></script>
+</body>
+</html>

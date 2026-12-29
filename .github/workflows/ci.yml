@@ -1,0 +1,35 @@
+name: Site Audit & Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    name: Syntax, Links, CSP & HTML Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check JS syntax
+        run: |
+          node --check js/theme-init.js
+          node --check js/theme.js
+          node --check js/algospectral-gate.js
+          node --check js/data-studies.js
+          node --check scripts/verify-site.mjs
+
+      - name: Verify internal links, assets, and strict-CSP hygiene
+        run: node scripts/verify-site.mjs
+
+      - name: HTMLHint check
+        run: npx -y htmlhint index.html about.html data-studies.html projects/*.html notes/*.html

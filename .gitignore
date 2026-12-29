@@ -1,0 +1,8 @@
+# Local handoff, private denylist, screenshots, and temporary files
+HANDOFF.md
+.denylist.local.txt
+.local-screenshots/
+.tmp/
+node_modules/
+.DS_Store
+Thumbs.db

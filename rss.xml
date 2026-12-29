@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hans Jio Arca — Journal</title>
+    <link>https://hansjioarca.vercel.app/notes/index.html</link>
+    <atom:link href="https://hansjioarca.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Notes on what I build, measure, and test across software engineering, AI/ML evaluation, and data studies.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 29 Dec 2026 03:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Stopping Bellhop after 0/328 real bot pull requests</title>
+      <link>https://hansjioarca.vercel.app/notes/bellhop-zero-pilot.html</link>
+      <guid>https://hansjioarca.vercel.app/notes/bellhop-zero-pilot.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Setting a pre-registered 1% prevalence threshold before launching a Rust static analyzer for AI pull requests.</description>
+    </item>
+    <item>
+      <title>What 3,005 reversed news labels taught us about domain transfer</title>
+      <link>https://hansjioarca.vercel.app/notes/tsektxt-reversed-labels.html</link>
+      <guid>https://hansjioarca.vercel.app/notes/tsektxt-reversed-labels.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Catching 3,005 inverted labels after thesis defense and measuring why formal news classifiers fail to clearly outperform TF-IDF on Taglish election posts.</description>
+    </item>
+    <item>
+      <title>Beyond the data: household food share and Senior High School tracks</title>
+      <link>https://hansjioarca.vercel.app/notes/household-food-share.html</link>
+      <guid>https://hansjioarca.vercel.app/notes/household-food-share.html</guid>
+      <pubDate>Mon, 15 Dec 2025 00:00:00 GMT</pubDate>
+      <description>Connecting PSA household income surveys to DepEd enrollment totals covering 26.24M students across 17 Philippine regions.</description>
+    </item>
+  </channel>
+</rss>

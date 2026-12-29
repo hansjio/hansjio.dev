@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoSpectral — Hans Jio Arca</title>
+  <meta name="description" content="Fail-closed startup reconciliation, centralized risk layer, and survivorship-bias backtest audit for an Interactive Brokers paper-trading system.">
+  <meta name="author" content="Hans Jio Arca">
+  <link rel="canonical" href="https://hansjioarca.vercel.app/projects/algospectral.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a href="../index.html" class="brand-name">Hans Jio Arca</a>
+        <p class="brand-sub">Software &amp; AI/ML Engineering · Manila</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html" aria-current="true">Home</a>
+        <a href="../notes/index.html">Journal</a>
+        <a href="../about.html">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <a href="../index.html" class="back-link">← Home</a>
+
+      <div class="page-band">
+        <header class="article-head">
+          <span class="status-tag">Contract · Paper-Only · Closed Source · Sole Contractor</span>
+          <h1>AlgoSpectral</h1>
+          <p class="article-lede">
+            An autonomous paper-trading system for US and Hong Kong equities that refuses to place an order until its own ledger agrees with the broker's records.
+          </p>
+          <dl class="meta-strip">
+            <div>
+              <dt>Role</dt>
+              <dd>Algorithmic Trading Developer &amp; Researcher (Sole Contractor)</dd>
+            </div>
+            <div>
+              <dt>Client</dt>
+              <dd>Private Trading Client</dd>
+            </div>
+            <div>
+              <dt>Period</dt>
+              <dd>Aug 2026 – Present</dd>
+            </div>
+            <div>
+              <dt>Account Scope</dt>
+              <dd>Interactive Brokers Paper Only (never live capital)</dd>
+            </div>
+          </dl>
+        </header>
+
+        <div class="grid-equal">
+          <section class="art-sec">
+            <h2>The Crash-Recovery Problem</h2>
+            <p>
+              Six rule-based daily strategy bots scan 100 instruments (70 US, 30 Hong Kong) after market close on one shared Interactive Brokers paper account, with every order routed through a single risk layer enforcing position sizing, fixed 5% broker-held stops, daily loss caps, and kill switches.
+            </p>
+            <p>
+              While the trading host is offline, resting stops and limit orders can still execute at the broker while local SQLite files stay frozen. On restart, trusting stale local records risks opening duplicate positions or holding open shares with no protective stop.
+            </p>
+          </section>
+
+          <section class="art-sec">
+            <h2>Fail-Closed Startup Gate</h2>
+            <p>
+              Instead of reading broker state and mutating local records in one pass, the startup path runs read-only checks first: (1) fetch broker positions, open orders, and fills; (2) verify permanent broker order IDs (<code>permId</code>) rather than temporary session <code>orderId</code> values; (3) confirm every open position carries a linked type-2 grouped exit stop; and (4) commit missed fills and daily realized loss caps in one atomic SQLite transaction. Any unproven state halts startup with zero orders sent.
+            </p>
+          </section>
+        </div>
+
+        <div id="startup-gate" data-case="id">
+          <figure class="fig-plate">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable startup reconciliation gate diagram">
+            <div class="chart-head">
+              <div class="chart-title">Fail-closed startup reconciliation gate · verify before arming</div>
+              <div class="chart-sub">Active fault path highlights solid; switch synthetic startup conditions below</div>
+            </div>
+            <svg class="gate-svg-wide" viewBox="0 10 900 250" role="img" aria-label="Orthogonal flowchart: broker snapshot and SQLite records pass three sequential checks (permId match, grouped type-2 stop, atomic loss cap) leading to Armed, or halt on any failure with zero orders sent.">
+              <path class="gate-wire gate-again" d="M820 226 V246 H16 V62 H30 M16 174 H30"/>
+              <path class="gate-wire-fail" d="M294 118 V198 H738 M464 118 V198 M634 118 V198"/>
+
+              <path class="gate-pass p0" d="M164 62 H200 V174 H164 M200 118 H248"/>
+              <path class="gate-pass p1" d="M340 118 H418"/>
+              <path class="gate-pass p2" d="M510 118 H588"/>
+              <path class="gate-pass p3" d="M680 118 H738"/>
+              <polygon class="gate-arrow-pass" points="738,114 746,118 738,122"/>
+
+              <path class="gate-lit lit1" d="M294 150 V198 H738"/>
+              <path class="gate-lit lit2" d="M464 150 V198 H738"/>
+              <polygon class="gate-arrow-halt" points="738,194 746,198 738,202"/>
+
+              <rect class="gate-src" x="30" y="36" width="134" height="52"/>
+              <text class="gate-title" x="42" y="58">Broker snapshot</text>
+              <text class="gate-mono" x="42" y="76">positions + fills</text>
+
+              <rect class="gate-src" x="30" y="148" width="134" height="52"/>
+              <text class="gate-title" x="42" y="170">Local SQLite</text>
+              <text class="gate-mono" x="42" y="188">saved sub-ledger</text>
+
+              <polygon class="gate-node" points="294,86 340,118 294,150 248,118"/>
+              <text class="gate-title" x="294" y="114" text-anchor="middle">permId</text>
+              <text class="gate-mono" x="294" y="130" text-anchor="middle">match?</text>
+
+              <polygon class="gate-node" points="464,86 510,118 464,150 418,118"/>
+              <text class="gate-title" x="464" y="114" text-anchor="middle">type-2</text>
+              <text class="gate-mono" x="464" y="130" text-anchor="middle">stop?</text>
+
+              <polygon class="gate-node" points="634,86 680,118 634,150 588,118"/>
+              <text class="gate-title" x="634" y="114" text-anchor="middle">loss cap</text>
+              <text class="gate-mono" x="634" y="130" text-anchor="middle">saved?</text>
+
+              <text class="gate-mono" x="352" y="109">yes</text>
+              <text class="gate-mono" x="522" y="109">yes</text>
+              <text class="gate-mono" x="692" y="109">yes</text>
+              <text class="gate-mono" x="302" y="170">no: temp orderId</text>
+              <text class="gate-mono" x="472" y="170">no: missing stop</text>
+              <text class="gate-mono" x="642" y="170">no: write failed</text>
+              <text class="gate-mono" x="302" y="238">re-read snapshot on next cycle</text>
+
+              <rect class="gate-end end-arm" x="746" y="92" width="136" height="52"/>
+              <text class="gate-word" x="814" y="116">ARMED</text>
+              <text class="gate-mono" x="814" y="133" text-anchor="middle">orders allowed</text>
+
+              <rect class="gate-end end-halt" x="746" y="172" width="136" height="52"/>
+              <text class="gate-word word-halt" x="814" y="196">HALT</text>
+              <text class="gate-mono" x="814" y="213" text-anchor="middle">0 orders sent</text>
+            </svg>
+
+            <svg class="gate-svg-tall" viewBox="0 0 340 440" role="img" aria-label="Vertical startup gate flowchart leading to Armed or Halt">
+              <path class="gate-wire-fail" d="M120 130 H264 V364 M120 220 H264 M120 310 H264"/>
+              <path class="gate-pass p0" d="M84 54 V102 M234 54 V76 H84"/>
+              <path class="gate-pass p1" d="M84 158 V192"/>
+              <path class="gate-pass p2" d="M84 248 V282"/>
+              <path class="gate-pass p3" d="M84 338 V364"/>
+              <polygon class="gate-arrow-pass" points="80,364 84,372 88,364"/>
+              <path class="gate-lit lit1" d="M120 130 H264 V364"/>
+              <path class="gate-lit lit2" d="M120 220 H264 V364"/>
+              <polygon class="gate-arrow-halt" points="260,364 264,372 268,364"/>
+
+              <rect class="gate-src" x="14" y="12" width="140" height="42"/>
+              <text class="gate-title" x="24" y="38">Broker snapshot</text>
+              <rect class="gate-src" x="174" y="12" width="140" height="42"/>
+              <text class="gate-title" x="184" y="38">Local SQLite</text>
+
+              <polygon class="gate-node" points="84,102 120,130 84,158 48,130"/>
+              <text class="gate-mono" x="84" y="134" text-anchor="middle">permId?</text>
+              <polygon class="gate-node" points="84,192 120,220 84,248 48,220"/>
+              <text class="gate-mono" x="84" y="224" text-anchor="middle">stop?</text>
+              <polygon class="gate-node" points="84,282 120,310 84,338 48,310"/>
+              <text class="gate-mono" x="84" y="314" text-anchor="middle">cap?</text>
+
+              <text class="gate-mono" x="132" y="122">no: temp orderId</text>
+              <text class="gate-mono" x="132" y="212">no: missing stop</text>
+              <text class="gate-mono" x="132" y="302">no: write failed</text>
+
+              <rect class="gate-end end-arm" x="14" y="372" width="140" height="48"/>
+              <text class="gate-word" x="84" y="401">ARMED</text>
+              <rect class="gate-end end-halt" x="194" y="372" width="140" height="48"/>
+              <text class="gate-word word-halt" x="264" y="401">HALT</text>
+            </svg>
+          </div>
+            <figcaption class="fig-cap">
+              <b>Fig. 01 — Illustrative startup reconciliation gate (simplified synthetic model).</b>
+              Any mismatch between broker records and SQLite routes execution to Halt with zero orders sent; no client symbols, account IDs, or production code are shown.
+            </figcaption>
+          </figure>
+
+          <div class="gate-inspect-band">
+            <div>
+              <fieldset class="fault-controls">
+                <legend>Inspect a synthetic startup condition</legend>
+                <div class="fault-options">
+                  <label><input type="radio" name="gate-case" value="match" autocomplete="off">All match</label>
+                  <label><input type="radio" name="gate-case" value="id" autocomplete="off" checked>Legacy orderId in permId</label>
+                  <label><input type="radio" name="gate-case" value="stop" autocomplete="off">Missing type-2 stop</label>
+                </div>
+              </fieldset>
+
+              <p class="verdict" aria-live="polite" aria-atomic="true">
+                <b id="gate-word">Halt.</b>
+                <span id="gate-why">The locally saved permId is actually a temporary session orderId (412). Session IDs can repeat across restarts, so the match cannot be proven.</span>
+              </p>
+            </div>
+
+            <div class="tbl-wrap">
+              <table class="tbl" aria-label="Synthetic local record compared with broker snapshot">
+                <thead>
+                  <tr>
+                    <th>Field (Synthetic Example)</th>
+                    <th>Local SQLite</th>
+                    <th>Broker Snapshot</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Open position</td>
+                    <td class="mono">40 shares</td>
+                    <td class="mono">40 shares</td>
+                  </tr>
+                  <tr>
+                    <td>Buy order permId</td>
+                    <td class="mono"><span id="local-id" class="off">412</span></td>
+                    <td class="mono">1840027902</td>
+                  </tr>
+                  <tr>
+                    <td>Session orderId</td>
+                    <td class="mono">not saved</td>
+                    <td class="mono">412</td>
+                  </tr>
+                  <tr>
+                    <td>Protective stop</td>
+                    <td class="mono">40 @ 112.00, type 2</td>
+                    <td class="mono"><span id="broker-stop">40 @ 112.00, type 2</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <section class="art-sec">
+            <h2>Backtest &amp; Bias Audit (Not Live Results)</h2>
+        <p>
+          All figures below are historical backtests net of modeled commissions, Hong Kong stamp duty, and slippage, not live capital performance. Testing the headline in-sample run against separate historical constituent lists and multiple-testing checks showed how fragile apparent backtest alpha is once assumptions tighten.
+        </p>
+
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>15-Year In-Sample Backtest (Nov 2011 – Nov 2026)</th>
+                <th class="num">Sharpe</th>
+                <th class="num">Max Drawdown</th>
+                <th class="num">Annualized</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>6 daily bots (30 hand-picked US/HK instruments)</td>
+                <td class="num win">1.25</td>
+                <td class="num win">13.5%</td>
+                <td class="num">14.3%</td>
+              </tr>
+              <tr class="baseline">
+                <td>SPY benchmark (same 15-year window)</td>
+                <td class="num">0.92</td>
+                <td class="num">33.7%</td>
+                <td class="num">14.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">
+          <strong>Separate bias &amp; multiple-testing checks:</strong> In a separate sensitivity test using month-by-month historical S&amp;P constituent lists (2011–2026 and 2000–2011) with different settings, doubled modeled costs, and a different instrument universe, annualized returns roughly halved (and flattened across 2000–2011). Because universe, settings, and cost assumptions also changed, that test does not isolate survivorship bias alone. Separately, a multiple-testing check across 413 tested variants found 0 of 16 Sharpe ratios surviving correction; no market edge is claimed.
+        </p>
+      </section>
+
+          <section class="art-sec">
+            <h2>Known Limits</h2>
+            <ul class="prose-list">
+              <li><strong>Paper trading only:</strong> The system has never managed live capital.</li>
+              <li><strong>No proven market edge:</strong> A separate sensitivity test on historical S&amp;P constituent lists (also changing settings, universe, and modeled costs) roughly halved annualized returns, and zero Sharpe ratios survived multiple-testing correction across 413 variants.</li>
+              <li><strong>Scope of reconciliation:</strong> Matching broker records proves ledger agreement at startup; it does not improve strategy returns or prevent overnight gap slippage.</li>
+              <li><strong>Closed client source:</strong> Built under contract for a private client; no production code, client details, or live account records are public.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="art-sec">
+          <h2>Appendix</h2>
+          <div class="appendix-list">
+            <details>
+              <summary>System components &amp; engineering test coverage</summary>
+              <div class="appendix-body">
+                <dl class="meta-dl">
+                  <dt>Instruments</dt><dd>100 equities (70 US, 30 Hong Kong); 6 daily strategy bots (1 intraday bot on hold)</dd>
+                  <dt>Operator tooling</dt><dd>Next.js plain-language decision console + read-only after-close Telegram summary bot</dd>
+                  <dt>Test suite</dt><dd>3,000+ Python tests and 1,300+ console tests across 2,400+ commits</dd>
+                  <dt>Workflow</dt><dd>Directed AI coding agents from written specs, deterministic test gates, and independent cross-family review</dd>
+                </dl>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Hans Jio Arca · Manila</span>
+      <div class="footer-links">
+        <a href="mailto:hansj.arca@gmail.com" class="copy-email-btn" data-copy-email="hansj.arca@gmail.com" title="Click to copy email address">hansj.arca@gmail.com</a>
+        <a href="https://github.com/hansjio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/theme.js"></script>
+  <script src="../js/algospectral-gate.js"></script>
+</body>
+</html>

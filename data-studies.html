@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Studies — Hans Jio Arca</title>
+  <meta name="description" content="Public-data analyses and applied modeling studies with documented datasets, findings, and explicit limits by Hans Jio Arca.">
+  <meta name="author" content="Hans Jio Arca">
+  <link rel="canonical" href="https://hansjioarca.vercel.app/data-studies.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a href="index.html" class="brand-name">Hans Jio Arca</a>
+        <p class="brand-sub">Software &amp; AI/ML Engineering · Manila</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="true">Home</a>
+        <a href="notes/index.html">Journal</a>
+        <a href="about.html">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <a href="index.html" class="back-link">← Home</a>
+
+      <div class="page-band split-frame split-left grid-left">
+        <div class="page-divider" aria-hidden="true"></div>
+
+        <div class="col-left">
+          <div class="article-head">
+            <h1>Data Studies</h1>
+            <p class="article-lede">
+              Public-data analyses and applied modeling studies kept in one place, focused on the question asked, what the data actually showed, and where the dataset stops.
+            </p>
+          </div>
+
+          <div class="study-switcher" id="study-switcher" hidden>
+            <div class="study-tabs" role="tablist" aria-label="Select a data study" aria-orientation="vertical">
+              <button type="button" class="study-tab" role="tab" id="tab-household" aria-controls="household-economics" aria-selected="true" tabindex="0">
+                <span class="study-tab-top">
+                  <span>Dec 2025</span>
+                  <span class="study-tab-num">26.24M enrollees</span>
+                </span>
+                <span class="study-tab-title">Household Economics &amp; School Enrollment</span>
+                <span class="study-tab-sub">Regional education &amp; household budget analysis</span>
+              </button>
+
+              <button type="button" class="study-tab" role="tab" id="tab-malaria" aria-controls="malaria-profiling" aria-selected="false" tabindex="-1">
+                <span class="study-tab-top">
+                  <span>Oct 2025</span>
+                  <span class="study-tab-num">1,622 records</span>
+                </span>
+                <span class="study-tab-title">Malaria Symptom Profiling</span>
+                <span class="study-tab-sub">Coursework decision-tree classification</span>
+              </button>
+
+              <button type="button" class="study-tab" role="tab" id="tab-dpwh" aria-controls="dpwh-flood-control" aria-selected="false" tabindex="-1">
+                <span class="study-tab-top">
+                  <span>Oct 2025</span>
+                  <span class="study-tab-num">PHP 545.65B</span>
+                </span>
+                <span class="study-tab-title">DPWH Flood Control Spending</span>
+                <span class="study-tab-sub">Public contract allocation &amp; contractor share</span>
+              </button>
+            </div>
+
+            <div class="study-all-wrap" id="studies-more-wrap" hidden>
+              <button type="button" class="study-all-btn" id="studies-show-all" aria-expanded="false">Show older studies</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <!-- Study 1 -->
+          <section class="study-panel" id="household-economics" role="tabpanel" aria-labelledby="tab-household" tabindex="0">
+            <span class="status-tag">Dec 2025 · Solo Regional Data Mining · PSA FIES + DepEd</span>
+            <h2>Household Economics &amp; School Enrollment in the Philippines</h2>
+            <p class="study-question">
+              <strong>Purpose:</strong> Measure how regional household income and spending patterns line up with which Senior High School strands students actually enter across all 17 Philippine regions.
+            </p>
+
+            <h3 class="study-section-lbl">Method &amp; Findings</h3>
+            <p>
+              I merged Philippine Statistics Authority (PSA) Family Income and Expenditure Survey (FIES) indicators with Department of Education (DepEd) K–12 enrollment tables covering 26.24 million enrollees (AY 2017–2018). After normalizing mismatched regional keys and Z-score scaling financial variables, I ran Pearson correlations, K-Means clustering, and Decision Tree classification across Python, RapidMiner, and Power BI.
+            </p>
+            <p>
+              Headline income alone was not the sharpest separator. In the regional Decision Tree, <strong>food expenditure share</strong> split Senior High School tracks most cleanly: regions spending a larger fraction of household budgets on food leaned toward the General Academic Strand (GAS), while higher-income regions with larger education budgets concentrated in STEM and ABM. High STEM concentration also skewed heavily toward private schools, while public schools carried most TVL enrollment.
+            </p>
+
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Indicator</th>
+                    <th class="num">Observed Value</th>
+                    <th>Context</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Total K–12 enrollment covered</td>
+                    <td class="num win">26.24M</td>
+                    <td>All 17 Philippine regions (DepEd)</td>
+                  </tr>
+                  <tr>
+                    <td>National mean household income</td>
+                    <td class="num">PHP 233.79K</td>
+                    <td>4% mean household share allocated to education (PSA FIES)</td>
+                  </tr>
+                  <tr>
+                    <td>Top Decision Tree split (SHS strand)</td>
+                    <td class="num win">Food share</td>
+                    <td>Higher food share aligned with GAS; higher income/education share aligned with STEM &amp; ABM</td>
+                  </tr>
+                  <tr>
+                    <td>Private-school STEM skew</td>
+                    <td class="num sig">Private-heavy</td>
+                    <td>High STEM concentration skewed toward private schools, while public schools carried most TVL enrollment</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="study-section-lbl">Where the Data Stops</h3>
+            <p>
+              Findings are computed on regional aggregates (48 region-year records, including a 2-record urbanized outlier cluster), so they describe regional association rather than individual household causality.
+            </p>
+
+            <div class="study-sources">
+              <span class="study-sources-lbl">Sources &amp; Links</span>
+              <a href="notes/household-food-share.html" class="u-link">Journal essay →</a>
+              <a href="https://www.kaggle.com/datasets/grosvenpaul/family-income-and-expenditure" target="_blank" rel="noopener noreferrer" class="u-link">PSA FIES Dataset ↗</a>
+              <a href="https://www.kaggle.com/datasets/raiblaze/philippines-school-enrollment-data/data?select=ph_school_enrollment.csv" target="_blank" rel="noopener noreferrer" class="u-link">DepEd Enrollment Dataset ↗</a>
+            </div>
+          </section>
+
+          <!-- Study 2 -->
+          <section class="study-panel" id="malaria-profiling" role="tabpanel" aria-labelledby="tab-malaria" tabindex="0">
+            <span class="status-tag">Oct 2025 · Coursework Study · 4-person team · Power BI dashboard &amp; summary report</span>
+            <h2>Malaria Symptom Profiling</h2>
+            <p class="study-question">
+              <strong>Purpose:</strong> Coursework study testing how well a simple split-validated Decision Tree separates recorded malaria cases from negative cases using 11 binary clinical symptoms, and checking which symptoms carry the strongest weight.
+            </p>
+
+            <h3 class="study-section-lbl">Method &amp; Findings</h3>
+            <p>
+              In a 4-person coursework team, we partitioned 1,622 patient records (1,167 positive, 455 negative; roughly a 72% / 28% class split) into 973 training and 649 held-out test records in RapidMiner, and I compiled the Power BI dashboard and summary report.
+            </p>
+            <p>
+              Because ~72% of records are positive, simply predicting positive for every patient already scores ~72%. The Decision Tree reached 94.61% accuracy on the 649 held-out records (about 23 percentage points above majority guessing, with predicted positives at 73% vs. 72% actual). Patients averaged 5.45 recorded symptoms out of 11, chest pain carried the highest predictor weight (~20%), and patient age showed negligible correlation with symptom count.
+            </p>
+
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th class="num">Value</th>
+                    <th>Context</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Held-out test accuracy</td>
+                    <td class="num win">94.61%</td>
+                    <td>n = 649 test split (vs. ~72% naive always-positive share)</td>
+                  </tr>
+                  <tr>
+                    <td>Train / test partition</td>
+                    <td class="num">973 / 649</td>
+                    <td>1,622 total records (1,167 positive, 455 negative)</td>
+                  </tr>
+                  <tr>
+                    <td>Mean recorded symptoms / patient</td>
+                    <td class="num">5.45</td>
+                    <td>Across 11 binary clinical symptom columns</td>
+                  </tr>
+                  <tr>
+                    <td>Highest predictor weight</td>
+                    <td class="num">~20%</td>
+                    <td>Chest pain carried the highest weight in the RapidMiner tree</td>
+                  </tr>
+                  <tr>
+                    <td>Age vs. symptom count</td>
+                    <td class="num">Negligible</td>
+                    <td>No meaningful correlation observed in this dataset</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="study-section-lbl">Where the Data Stops</h3>
+            <p>
+              Classroom coursework exercise on a public Kaggle dataset, not a clinical, medical, or diagnostic tool. Evaluated on a single train/test split with no external clinical validation.
+            </p>
+
+            <div class="study-sources">
+              <span class="study-sources-lbl">Data Source</span>
+              <span>Original public Kaggle dataset (<code>programmer3/malaria-diagnosis-dataset</code>; source URL no longer available online)</span>
+            </div>
+          </section>
+
+          <!-- Study 3 -->
+          <section class="study-panel" id="dpwh-flood-control" role="tabpanel" aria-labelledby="tab-dpwh" tabindex="0">
+            <span class="status-tag">Oct 2025 · Public-Records Study · 3-person team · Power BI dashboard presentation</span>
+            <h2>DPWH Flood Control Spending Analysis</h2>
+            <p class="study-question">
+              <strong>Purpose:</strong> Map how public flood-control budgets were distributed across Philippine regions and contractors using open government contract records from July 2022 to May 2025.
+            </p>
+
+            <h3 class="study-section-lbl">Method &amp; Findings</h3>
+            <p>
+              In a 3-person coursework team, we analyzed public contract tables published on <code>sumbongsapangulo.ph</code> covering 9,855 Department of Public Works and Highways (DPWH) flood-control contracts totaling PHP 545.65 billion across 2,409 unique contractors. Our team structured comparative KPIs around approved budgets vs. awarded contract costs, regional funding-to-project ratios, and contractor concentration, and I compiled the Power BI dashboard presentation.
+            </p>
+
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th class="num">Observed Count</th>
+                    <th>Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Total contract cost analyzed</td>
+                    <td class="num win">PHP 545.65B</td>
+                    <td>Reported DPWH flood-control contracts (Jul 2022 – May 2025)</td>
+                  </tr>
+                  <tr>
+                    <td>Projects &amp; unique contractors</td>
+                    <td class="num">9,855 / 2,409</td>
+                    <td>Regional allocation ratios and top-contractor concentration</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="study-section-lbl">Where the Data Stops</h3>
+            <p>
+              Descriptive analysis of public contract tables only. It is not a physical engineering audit and does not verify on-site project completion. The original Power BI slide export was retired after catching a y-axis percentage scaling bug (99.5% formatted as 9950%).
+            </p>
+
+            <div class="study-sources">
+              <span class="study-sources-lbl">Data Source</span>
+              <span>Public DPWH contract tables via <code>sumbongsapangulo.ph</code> (window: Jul 2022 – May 2025)</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Hans Jio Arca · Manila</span>
+      <div class="footer-links">
+        <a href="mailto:hansj.arca@gmail.com" class="copy-email-btn" data-copy-email="hansj.arca@gmail.com" title="Click to copy email address">hansj.arca@gmail.com</a>
+        <a href="https://github.com/hansjio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+  <script src="js/theme.js"></script>
+  <script src="js/data-studies.js"></script>
+</body>
+</html>

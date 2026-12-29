@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TsekTxt — Hans Jio Arca</title>
+  <meta name="description" content="Undergraduate NLP thesis comparing RoBERTa-Tagalog, mBERT, and XLM-RoBERTa on 25,339 formal Philippine news articles and 245 adjudicated Taglish election posts.">
+  <meta name="author" content="Hans Jio Arca">
+  <link rel="canonical" href="https://hansjioarca.vercel.app/projects/tsektxt.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a href="../index.html" class="brand-name">Hans Jio Arca</a>
+        <p class="brand-sub">Software &amp; AI/ML Engineering · Manila</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html" aria-current="true">Home</a>
+        <a href="../notes/index.html">Journal</a>
+        <a href="../about.html">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <a href="../index.html" class="back-link">← Home</a>
+
+      <div class="page-band">
+        <header class="article-head">
+          <span class="status-tag">Thesis · Defended &amp; Revised V2 (Dec 2026)</span>
+          <h1>TsekTxt: Taglish Election Misinformation Benchmark</h1>
+          <p class="article-lede">
+            Undergraduate thesis by our 4-person team at Adamson University, where I served as technical lead: transformers fine-tuned on formal Filipino and English news reach 93–94% accuracy in-domain, yet show no clear gain over a TF-IDF baseline on informal Taglish election posts.
+          </p>
+          <dl class="meta-strip">
+            <div>
+              <dt>Role</dt>
+              <dd>Technical Lead (4-person team)</dd>
+            </div>
+            <div>
+              <dt>Institution</dt>
+              <dd>Adamson University, Manila</dd>
+            </div>
+            <div>
+              <dt>Manuscript</dt>
+              <dd>IEEE V2 Paper (available on request)</dd>
+            </div>
+            <div>
+              <dt>Code &amp; Weights</dt>
+              <dd>
+                <a href="https://github.com/hansjio/tsektxt-model-training" target="_blank" rel="noopener noreferrer" class="u-link">Training Repo ↗</a> ·
+                <a href="https://huggingface.co/hansjio/tsektxt-roberta-tagalog" target="_blank" rel="noopener noreferrer" class="u-link">Hugging Face ↗</a> ·
+                <a href="https://github.com/hansjio/tsektxt-app" target="_blank" rel="noopener noreferrer" class="u-link">Local Demo ↗</a>
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <div class="grid-equal">
+          <section class="art-sec">
+            <h2>Research Question &amp; My Role</h2>
+            <p>
+              Our 4-person thesis team tested whether pretrained transformers (RoBERTa-Tagalog, mBERT, and XLM-RoBERTa) fine-tuned on formal Philippine news misinformation corpora transfer reliably to informal Taglish social media posts from the 2022 Philippine presidential election, using syntax-grouped Phrase Integrated Gradients (Captum) to inspect what drives their predictions. I served as technical lead for the corpus audit, leakage-free splits, three-seed training and statistical evaluation pipeline, attribution checks, and local FastAPI + Next.js demo.
+            </p>
+          </section>
+
+          <section class="art-sec">
+            <h2>Main Finding</h2>
+            <p>
+              Across three random seeds on a leakage-free split of 25,339 Philippine news articles, all three transformers hit 93.3–94.3% accuracy (no significant pair difference after Holm correction). On 245 researcher-adjudicated Taglish social posts (96.7% agreement, κ = 0.9246), 3-seed macro-F1 drops to 0.492–0.544: only mBERT scores numerically above the 128-word trigram TF-IDF baseline (0.544 ± 0.021 vs. 0.534; not separately McNemar-tested), and no transformer clearly improves on TF-IDF. On paired Taglish accuracy (seed 42), RoBERTa-Tagalog is indistinguishable from TF-IDF (Holm p = 0.4050) while XLM-RoBERTa is significantly worse (Holm p = 0.0041).
+            </p>
+          </section>
+        </div>
+
+        <figure class="fig-plate">
+          <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable benchmark comparison chart">
+            <div class="chart-head">
+              <div class="chart-title">In-domain news accuracy vs. external Taglish macro-F1</div>
+              <div class="chart-sub">Transformers: 3-seed mean (±1 SD whiskers on Taglish F1) · TF-IDF: 1 deterministic run</div>
+              <ul class="chart-legend" aria-label="Chart legend">
+                <li><span class="swatch swatch-ink" aria-hidden="true"></span>Held-out News Accuracy (n = 3,798)</li>
+                <li><span class="swatch swatch-sig" aria-hidden="true"></span>External Taglish Macro-F1 (n = 245, mean ± 1 SD)</li>
+                <li><span class="swatch swatch-ref" aria-hidden="true"></span>TF-IDF Taglish baseline (0.534)</li>
+              </ul>
+            </div>
+            <svg class="tsek-chart" viewBox="0 0 820 204" role="img" aria-label="Zero-baseline horizontal bar chart comparing held-out news accuracy (93.0 to 94.3 percent) against external Taglish macro-F1 with plus-or-minus 1 SD whiskers (XLM-RoBERTa 0.517 plus-or-minus 0.010, RoBERTa-Tagalog 0.492 plus-or-minus 0.046, mBERT 0.544 plus-or-minus 0.021) and a vertical dashed reference line for the single-run TF-IDF baseline at 0.534.">
+              <defs>
+                <pattern id="tsek-hatch-sig" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect x="0" y="0" width="6" height="6" class="tc-sig-bg"/>
+                  <line x1="3" y1="0" x2="3" y2="6" class="tc-sig-stripe" stroke-width="2"/>
+                </pattern>
+                <pattern id="tsek-hatch-base" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect x="0" y="0" width="6" height="6" class="tc-base-sig-bg"/>
+                  <line x1="3" y1="0" x2="3" y2="6" class="tc-base-sig-stripe" stroke-width="1.5"/>
+                </pattern>
+              </defs>
+
+              <!-- Zero axis + reference gridlines (0.00 = x160, 1.00 = x720, scale = 560px/unit) -->
+              <line class="tc-axis" x1="160" y1="24" x2="160" y2="184" stroke-width="1"/>
+              <line class="tc-grid" x1="300" y1="24" x2="300" y2="184" stroke-width="1" stroke-dasharray="3 3"/>
+              <line class="tc-grid" x1="440" y1="24" x2="440" y2="184" stroke-width="1" stroke-dasharray="3 3"/>
+              <line class="tc-grid" x1="580" y1="24" x2="580" y2="184" stroke-width="1" stroke-dasharray="3 3"/>
+              <line class="tc-grid" x1="720" y1="24" x2="720" y2="184" stroke-width="1" stroke-dasharray="3 3"/>
+
+              <!-- TF-IDF Taglish reference marker (0.534 -> x = 160 + 0.534*560 = 459) -->
+              <line class="tc-ref" x1="459" y1="20" x2="459" y2="184"/>
+              <text class="tc-muted tc-mono" x="465" y="15" font-size="12">TF-IDF 0.534</text>
+
+              <!-- XLM-RoBERTa: News 94.3% (528px) | Taglish 0.517 ± 0.010 (290px, whiskers 444..455) -->
+              <text class="tc-ink" x="8" y="51" font-size="13">XLM-RoBERTa</text>
+              <rect class="tc-ink" x="160" y="34" width="528" height="11"/>
+              <rect class="tc-halo" x="692" y="32" width="48" height="15"/>
+              <text class="tc-ink tc-mono" x="696" y="44" font-size="12">94.3%</text>
+              <rect class="tc-sig-bar" x="160" y="49" width="290" height="11"/>
+              <line class="tc-whisker" x1="444" y1="54.5" x2="455" y2="54.5"/>
+              <line class="tc-whisker" x1="444" y1="50.5" x2="444" y2="58.5"/>
+              <line class="tc-whisker" x1="455" y1="50.5" x2="455" y2="58.5"/>
+              <rect class="tc-halo" x="464" y="47" width="102" height="15"/>
+              <text class="tc-sig tc-mono" x="468" y="59" font-size="12">0.517 ± 0.010</text>
+
+              <!-- RoBERTa-Tagalog: News 93.7% (525px) | Taglish 0.492 ± 0.046 (276px, whiskers 410..461) -->
+              <text class="tc-ink" x="8" y="91" font-size="13">RoBERTa-Tagalog</text>
+              <rect class="tc-ink" x="160" y="74" width="525" height="11"/>
+              <rect class="tc-halo" x="689" y="72" width="48" height="15"/>
+              <text class="tc-ink tc-mono" x="693" y="84" font-size="12">93.7%</text>
+              <rect class="tc-sig-bar" x="160" y="89" width="276" height="11"/>
+              <line class="tc-whisker" x1="410" y1="94.5" x2="461" y2="94.5"/>
+              <line class="tc-whisker" x1="410" y1="90.5" x2="410" y2="98.5"/>
+              <line class="tc-whisker" x1="461" y1="90.5" x2="461" y2="98.5"/>
+              <rect class="tc-halo" x="467" y="87" width="102" height="15"/>
+              <text class="tc-sig tc-mono" x="471" y="99" font-size="12">0.492 ± 0.046</text>
+
+              <!-- mBERT: News 93.3% (522px) | Taglish 0.544 ± 0.021 (305px, whiskers 453..476) -->
+              <text class="tc-ink" x="8" y="131" font-size="13">mBERT</text>
+              <rect class="tc-ink" x="160" y="114" width="522" height="11"/>
+              <rect class="tc-halo" x="686" y="112" width="48" height="15"/>
+              <text class="tc-ink tc-mono" x="690" y="124" font-size="12">93.3%</text>
+              <rect class="tc-sig-bar" x="160" y="129" width="305" height="11"/>
+              <line class="tc-whisker" x1="453" y1="134.5" x2="476" y2="134.5"/>
+              <line class="tc-whisker" x1="453" y1="130.5" x2="453" y2="138.5"/>
+              <line class="tc-whisker" x1="476" y1="130.5" x2="476" y2="138.5"/>
+              <rect class="tc-halo" x="481" y="127" width="102" height="15"/>
+              <text class="tc-sig tc-mono" x="485" y="139" font-size="12">0.544 ± 0.021</text>
+
+              <!-- TF-IDF baseline (1 run): News 93.0% (521px) | Taglish 0.534 (299px, deterministic) -->
+              <text class="tc-muted" x="8" y="171" font-size="13">TF-IDF (1 run)</text>
+              <rect class="tc-base-ink" x="160" y="154" width="521" height="11"/>
+              <rect class="tc-halo" x="685" y="152" width="48" height="15"/>
+              <text class="tc-muted tc-mono" x="689" y="164" font-size="12">93.0%</text>
+              <rect class="tc-base-sig-bar" x="160" y="169" width="299" height="11"/>
+              <rect class="tc-halo" x="464" y="167" width="46" height="15"/>
+              <text class="tc-muted tc-mono" x="468" y="179" font-size="12">0.534</text>
+
+              <!-- Axis tick labels -->
+              <text class="tc-muted tc-mono" x="160" y="199" text-anchor="middle" font-size="12">0.00</text>
+              <text class="tc-muted tc-mono" x="300" y="199" text-anchor="middle" font-size="12">0.25</text>
+              <text class="tc-muted tc-mono" x="440" y="199" text-anchor="middle" font-size="12">0.50</text>
+              <text class="tc-muted tc-mono" x="580" y="199" text-anchor="middle" font-size="12">0.75</text>
+              <text class="tc-muted tc-mono" x="720" y="199" text-anchor="middle" font-size="12">1.00</text>
+            </svg>
+          </div>
+          <figcaption class="fig-cap">
+            <b>Fig. 01 — Domain shift erases transformer gains over a simple bag-of-words baseline.</b>
+            Zero-baseline horizontal bars compare held-out news accuracy (solid dark, n = 3,798) with external Taglish macro-F1 (hatched vermilion, n = 245, κ = 0.9246); error whiskers mark ±1 SD across 3 random seeds, while the dashed vertical reference line marks the single-run TF-IDF Taglish baseline (0.534). Mounted on a light paper mat in dark mode.
+          </figcaption>
+        </figure>
+
+        <section class="art-sec">
+          <h2>Benchmark Results &amp; Statistical Checks</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Model (3-seed mean)</th>
+                <th class="num">News Acc.</th>
+                <th class="num">Taglish F1</th>
+                <th class="num">News ECE (scaled)</th>
+                <th class="num">Taglish ECE (scaled)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>mBERT</td>
+                <td class="num">93.3%</td>
+                <td class="num win">0.544</td>
+                <td class="num win">0.013</td>
+                <td class="num">0.235</td>
+              </tr>
+              <tr>
+                <td>XLM-RoBERTa</td>
+                <td class="num win">94.3%</td>
+                <td class="num">0.517</td>
+                <td class="num">0.017</td>
+                <td class="num sig">0.394</td>
+              </tr>
+              <tr>
+                <td>RoBERTa-Tagalog</td>
+                <td class="num">93.7%</td>
+                <td class="num">0.492</td>
+                <td class="num">0.016</td>
+                <td class="num win">0.184</td>
+              </tr>
+              <tr class="baseline">
+                <td>TF-IDF baseline (128w, 1 run)</td>
+                <td class="num">93.0%</td>
+                <td class="num">0.534</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">
+          Paired McNemar significance (Holm-corrected, seed 42): no transformer pair differs significantly on formal news accuracy; on Taglish accuracy (n = 245), RoBERTa-Tagalog is statistically indistinguishable from TF-IDF (Holm p = 0.4050) and from mBERT (Holm p = 0.1067), while XLM-RoBERTa is significantly worse than TF-IDF (Holm p = 0.0041; mBERT vs. TF-IDF was not separately McNemar-tested). Counterfactual negation retraining restored short-assertion negation flips (0/3 to 2/3–3/3) without moving past the ~0.60 Taglish ROC-AUC ceiling.
+        </p>
+      </section>
+
+        <section class="art-sec">
+          <h2>Calibration &amp; Phrase Attribution Diagnostics</h2>
+
+          <figure class="fig-plate fig-raster">
+            <div class="paper-mat">
+              <img src="../assets/images/tsektxt/fig4_calibration_reliability_v2.png" alt="Reliability diagrams comparing raw and temperature-scaled calibration error on internal news versus external Taglish-245 posts across RoBERTa-Tagalog, mBERT, and XLM-RoBERTa" width="3504" height="2279" loading="lazy">
+            </div>
+            <figcaption class="fig-cap">
+              <b>Fig. 02 — News-fitted temperature scaling halves in-domain calibration error while leaving Taglish severely miscalibrated.</b>
+              Reliability diagrams across 15 confidence bins show ECE-15 dropping to 0.013–0.017 on held-out news (top) yet staying at 0.184–0.394 on external Taglish posts (bottom) when freezing validation temperature T.
+            </figcaption>
+          </figure>
+
+          <figure class="fig-plate fig-raster">
+            <div class="paper-mat">
+              <img src="../assets/images/tsektxt/fig5_ig_faithfulness_and_entities_v2.png" alt="Phrase Integrated Gradients diagnostics showing masking faithfulness (78 to 86 percent), non-entity claim cue dominance (68 to 77 percent), and cross-model top-3 phrase overlap" width="3630" height="1312" loading="lazy">
+            </div>
+            <figcaption class="fig-cap">
+              <b>Fig. 03 — Syntax-grouped Phrase Integrated Gradients beat matched-length random controls on 78.0–86.1% of Taglish posts.</b>
+              Across all 245 posts, 67.9–77.0% of substantive attribution weight falls on non-entity claim and cue phrasing rather than named political actors (7.3–12.9%), with low cross-model top-3 phrase overlap when predictions disagree.
+            </figcaption>
+          </figure>
+        </section>
+
+        <div class="grid-equal">
+          <section class="art-sec">
+            <h2>Known Limits</h2>
+            <ul class="prose-list">
+              <li><strong>Publisher-level proxy labels:</strong> Training labels follow the credibility of the publishing site rather than claim-level fact-checking, so classifiers learn outlet style shortcuts.</li>
+              <li><strong>Poor out-of-domain transfer and calibration:</strong> No fine-tuned model clearly improves on the 0.534 TF-IDF baseline on Taglish election posts (mBERT 0.544 ± 0.021; XLM-RoBERTa 0.517 ± 0.010; RoBERTa-Tagalog 0.492 ± 0.046), and confidence scores remain poorly calibrated under domain shift.</li>
+              <li><strong>Local demo only:</strong> The FastAPI + Next.js two-layer screening interface runs locally and is not deployed as a public fact-checking service.</li>
+            </ul>
+          </section>
+
+          <section class="art-sec">
+            <h2>Revision &amp; Errata Log (v1 → v2)</h2>
+            <div class="errata-box">
+              <span class="mono">POST-DEFENSE AUDIT · 2026-12-06 TO 2026-12-08</span>
+              <p>
+                A post-defense forensic audit found that the earlier v1 models had been trained with <strong>3,005 reversed source labels</strong> and non-grouped near-duplicate splits. Our 4-person thesis team corrected every inverted label, clustered exact and fuzzy duplicates before splitting atomically into 17,739 train / 3,802 validation / 3,798 test records (25,339 kept), retrained all three models across three seeds, republished corrected weights to Hugging Face, and replaced every v1 table and figure.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <section class="art-sec">
+          <h2>Appendix</h2>
+          <div class="appendix-list">
+            <details>
+              <summary>Authors, published models &amp; reproducibility record</summary>
+              <div class="appendix-body">
+                <dl class="meta-dl">
+                  <dt>Authors</dt><dd>Clark Amba, Hans Jio Arca, Samantha Nicole Fernandez, Christian Dysar Nuñezca (4-person thesis team) and faculty adviser Edward D. Bustillos — Computer Science Department, Adamson University</dd>
+                  <dt>Paper</dt><dd>TsekTxt IEEE V2 Manuscript (available on request)</dd>
+                  <dt>Published models</dt><dd><a href="https://huggingface.co/hansjio/tsektxt-roberta-tagalog" target="_blank" rel="noopener noreferrer" class="u-link">RoBERTa-Tagalog ↗</a> · <a href="https://huggingface.co/hansjio/tsektxt-mbert" target="_blank" rel="noopener noreferrer" class="u-link">mBERT ↗</a> · <a href="https://huggingface.co/hansjio/tsektxt-xlmr" target="_blank" rel="noopener noreferrer" class="u-link">XLM-RoBERTa ↗</a></dd>
+                  <dt>Repositories</dt><dd><a href="https://github.com/hansjio/tsektxt-model-training" target="_blank" rel="noopener noreferrer" class="u-link">tsektxt-model-training ↗</a> · <a href="https://github.com/hansjio/tsektxt-app" target="_blank" rel="noopener noreferrer" class="u-link">tsektxt-app ↗</a></dd>
+                  <dt>Protocol</dt><dd>3 random seeds, 128-token primary / 256-token ablation window, class-weighted loss, Colab T4 GPU, Captum Phrase IG (no SHAP), 2,000-resample paired bootstrap CIs, Holm-adjusted McNemar tests</dd>
+                  <dt>Related note</dt><dd><a href="../notes/tsektxt-reversed-labels.html" class="u-link">What 3,005 reversed news labels taught us about domain transfer →</a></dd>
+                </dl>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Hans Jio Arca · Manila</span>
+      <div class="footer-links">
+        <a href="mailto:hansj.arca@gmail.com" class="copy-email-btn" data-copy-email="hansj.arca@gmail.com" title="Click to copy email address">hansj.arca@gmail.com</a>
+        <a href="https://github.com/hansjio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

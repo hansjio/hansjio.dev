@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What 3,005 Reversed News Labels Taught Us — Hans Jio Arca</title>
+  <meta name="description" content="Field note on auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring Taglish domain-transfer collapse.">
+  <meta name="author" content="Hans Jio Arca">
+  <link rel="canonical" href="https://hansjioarca.vercel.app/notes/tsektxt-reversed-labels.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a href="../index.html" class="brand-name">Hans Jio Arca</a>
+        <p class="brand-sub">Software &amp; AI/ML Engineering · Manila</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="index.html" aria-current="true">Journal</a>
+        <a href="../about.html">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <a href="index.html" class="back-link">← Journal</a>
+
+      <div class="page-band split-frame split-essay grid-essay">
+        <div class="page-divider" aria-hidden="true"></div>
+
+        <article class="col-left">
+          <header class="article-head essay-head">
+            <span class="status-tag">Field Note · Defended &amp; Revised v2 · December 2026</span>
+            <h1>What 3,005 reversed news labels taught us about domain transfer</h1>
+          </header>
+
+          <section class="art-sec essay-body">
+            <figure class="textbook-fig light-mat">
+              <img src="../assets/images/tsektxt/fig4_calibration_reliability_v2.png" alt="Reliability diagrams comparing held-out news calibration against severe miscalibration on Taglish-245 social posts" width="3504" height="2279" loading="lazy">
+              <figcaption>
+                <b>Fig. 1.</b> News-fitted calibration stays tight in-domain (top) yet breaks down sharply on informal Taglish election posts (bottom).
+              </figcaption>
+            </figure>
+
+            <p>
+              High validation accuracy is one of the easiest ways to fool yourself in applied NLP. On the first version of <a href="../projects/tsektxt.html" class="u-link">TsekTxt</a>, our 4-person undergraduate thesis team (where I served as technical lead) trained transformers that posted 93–94% accuracy on held-out Philippine news articles. Looked at in isolation, the numbers looked ready to ship.
+            </p>
+            <p>
+              When I audited the merged 25,398-row training corpus line by line after defense, two structural defects surfaced immediately: 3,005 source labels from one of the merged datasets were inverted, and exact/near-duplicate articles were crossing train and test splits.
+            </p>
+            <p>
+              Our 4-person team rebuilt the pipeline from scratch between December 6 and December 8, 2026: we corrected every reversed label, grouped exact and fuzzy duplicates before splitting atomically (17,739 train / 3,802 validation / 3,798 test), retrained RoBERTa-Tagalog, mBERT, and XLM-RoBERTa across three random seeds, and republished the clean weights to Hugging Face.
+            </p>
+            <p>
+              The deeper lesson came when we evaluated the rebuilt models on 245 researcher-adjudicated Taglish social posts from the 2022 election (κ = 0.9246). Even with clean labels and leakage-free splits, 3-seed macro-F1 dropped to 0.492–0.544: only mBERT edged numerically above the 128-word TF-IDF baseline (0.544 ± 0.021 vs. 0.534), no model clearly improved on TF-IDF, and XLM-RoBERTa was significantly worse on paired Taglish accuracy (Holm p = 0.0041). News-trained classifiers are very good at recognizing formal publisher style, and very poor at judging informal code-switched claims.
+            </p>
+            <p>
+              Publishing the v1-to-v2 correction alongside the null transfer result felt uncomfortable at first, but measuring where the model fails turned out to be the most useful finding in the entire thesis.
+            </p>
+          </section>
+        </article>
+
+        <aside class="meta-rail" aria-label="Entry details">
+          <dl class="rail-dl">
+            <div>
+              <dt>Published</dt>
+              <dd>December 2026</dd>
+            </div>
+            <div>
+              <dt>Maturity</dt>
+              <dd>Defended &amp; revised v2 (4-person thesis team)</dd>
+            </div>
+            <div>
+              <dt>Related Thesis</dt>
+              <dd><a href="../projects/tsektxt.html" class="u-link">TsekTxt Benchmark →</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Hans Jio Arca · Manila</span>
+      <div class="footer-links">
+        <a href="mailto:hansj.arca@gmail.com" class="copy-email-btn" data-copy-email="hansj.arca@gmail.com" title="Click to copy email address">hansj.arca@gmail.com</a>
+        <a href="https://github.com/hansjio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/theme.js"></script>
+</body>
+</html>
