@@ -88,14 +88,15 @@
           <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable benchmark comparison chart">
             <div class="chart-head">
               <div class="chart-title">In-domain news accuracy vs. external Taglish macro-F1</div>
-              <div class="chart-sub">Transformers: 3-seed mean (±1 SD whiskers on Taglish F1) · TF-IDF: 1 deterministic run</div>
+              <div class="chart-sub">Transformers: 3-seed mean, with ±1 SD whiskers and each seed as a dot on Taglish F1 · TF-IDF: 1 deterministic run</div>
               <ul class="chart-legend" aria-label="Chart legend">
                 <li><span class="swatch swatch-ink" aria-hidden="true"></span>Held-out News Accuracy (n = 3,798)</li>
                 <li><span class="swatch swatch-sig" aria-hidden="true"></span>External Taglish Macro-F1 (n = 245, mean ± 1 SD)</li>
+                <li><span class="swatch swatch-seed" aria-hidden="true"></span>One training seed</li>
                 <li><span class="swatch swatch-ref" aria-hidden="true"></span>TF-IDF Taglish baseline (0.534)</li>
               </ul>
             </div>
-            <svg class="tsek-chart" viewBox="0 0 820 204" role="img" aria-label="Zero-baseline horizontal bar chart comparing held-out news accuracy (93.0 to 94.3 percent) against external Taglish macro-F1 with plus-or-minus 1 SD whiskers (XLM-RoBERTa 0.517 plus-or-minus 0.010, RoBERTa-Tagalog 0.492 plus-or-minus 0.046, mBERT 0.544 plus-or-minus 0.021) and a vertical dashed reference line for the single-run TF-IDF baseline at 0.534.">
+            <svg class="tsek-chart" viewBox="0 0 820 204" role="img" aria-label="Zero-baseline horizontal bar chart comparing held-out news accuracy (93.0 to 94.3 percent) against external Taglish macro-F1 with plus-or-minus 1 SD whiskers (XLM-RoBERTa 0.517 plus-or-minus 0.010, RoBERTa-Tagalog 0.492 plus-or-minus 0.046, mBERT 0.544 plus-or-minus 0.021), one dot per training seed (XLM-RoBERTa 0.512, 0.511, 0.528; RoBERTa-Tagalog 0.545, 0.459, 0.473; mBERT 0.554, 0.520, 0.557), and a vertical dashed reference line for the single-run TF-IDF baseline at 0.534.">
               <defs>
                 <pattern id="tsek-hatch-sig" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <rect x="0" y="0" width="6" height="6" class="tc-sig-bg"/>
@@ -127,6 +128,9 @@
               <line class="tc-whisker" x1="444" y1="54.5" x2="455" y2="54.5"/>
               <line class="tc-whisker" x1="444" y1="50.5" x2="444" y2="58.5"/>
               <line class="tc-whisker" x1="455" y1="50.5" x2="455" y2="58.5"/>
+              <circle class="tc-seed" cx="446.6" cy="54.5" r="2.6"/>
+              <circle class="tc-seed" cx="446.4" cy="54.5" r="2.6"/>
+              <circle class="tc-seed" cx="455.8" cy="54.5" r="2.6"/>
               <rect class="tc-halo" x="464" y="47" width="102" height="15"/>
               <text class="tc-sig tc-mono" x="468" y="59" font-size="12">0.517 ± 0.010</text>
 
@@ -139,8 +143,11 @@
               <line class="tc-whisker" x1="410" y1="94.5" x2="461" y2="94.5"/>
               <line class="tc-whisker" x1="410" y1="90.5" x2="410" y2="98.5"/>
               <line class="tc-whisker" x1="461" y1="90.5" x2="461" y2="98.5"/>
-              <rect class="tc-halo" x="467" y="87" width="102" height="15"/>
-              <text class="tc-sig tc-mono" x="471" y="99" font-size="12">0.492 ± 0.046</text>
+              <circle class="tc-seed" cx="465.1" cy="94.5" r="2.6"/>
+              <circle class="tc-seed" cx="416.9" cy="94.5" r="2.6"/>
+              <circle class="tc-seed" cx="424.7" cy="94.5" r="2.6"/>
+              <rect class="tc-halo" x="470" y="87" width="102" height="15"/>
+              <text class="tc-sig tc-mono" x="474" y="99" font-size="12">0.492 ± 0.046</text>
 
               <!-- mBERT: News 93.3% (522px) | Taglish 0.544 ± 0.021 (305px, whiskers 453..476) -->
               <text class="tc-ink" x="8" y="131" font-size="13">mBERT</text>
@@ -151,6 +158,9 @@
               <line class="tc-whisker" x1="453" y1="134.5" x2="476" y2="134.5"/>
               <line class="tc-whisker" x1="453" y1="130.5" x2="453" y2="138.5"/>
               <line class="tc-whisker" x1="476" y1="130.5" x2="476" y2="138.5"/>
+              <circle class="tc-seed" cx="470.4" cy="134.5" r="2.6"/>
+              <circle class="tc-seed" cx="451.3" cy="134.5" r="2.6"/>
+              <circle class="tc-seed" cx="472.1" cy="134.5" r="2.6"/>
               <rect class="tc-halo" x="481" y="127" width="102" height="15"/>
               <text class="tc-sig tc-mono" x="485" y="139" font-size="12">0.544 ± 0.021</text>
 
@@ -172,14 +182,14 @@
             </svg>
           </div>
           <figcaption class="fig-cap">
-            <b>Fig. 01 — Domain shift erases transformer gains over a simple bag-of-words baseline.</b>
-            Zero-baseline horizontal bars compare held-out news accuracy (solid dark, n = 3,798) with external Taglish macro-F1 (hatched vermilion, n = 245, κ = 0.9246); error whiskers mark ±1 SD across 3 random seeds, while the dashed vertical reference line marks the single-run TF-IDF Taglish baseline (0.534). Mounted on a light paper mat in dark mode.
+            <b>Fig. 01. Domain shift erases transformer gains over a simple bag-of-words baseline.</b>
+            Zero-baseline horizontal bars compare held-out news accuracy (solid dark, n = 3,798) with external Taglish macro-F1 (hatched vermilion, n = 245, κ = 0.9246); dots mark the 3 individual training seeds and whiskers mark ±1 SD across them (spread, not a confidence interval), while the dashed vertical reference line marks the single-run TF-IDF Taglish baseline (0.534). Mounted on a light paper mat in dark mode.
           </figcaption>
         </figure>
 
         <section class="art-sec">
           <h2>Benchmark Results &amp; Statistical Checks</h2>
-        <div class="tbl-wrap">
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Benchmark results table">
           <table class="tbl">
             <thead>
               <tr>
@@ -203,7 +213,7 @@
                 <td class="num win">94.3%</td>
                 <td class="num">0.517</td>
                 <td class="num">0.017</td>
-                <td class="num sig">0.394</td>
+                <td class="num">0.394</td>
               </tr>
               <tr>
                 <td>RoBERTa-Tagalog</td>
@@ -231,22 +241,22 @@
           <h2>Calibration &amp; Phrase Attribution Diagnostics</h2>
 
           <figure class="fig-plate fig-raster">
-            <div class="paper-mat">
+            <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable calibration figure">
               <img src="../assets/images/tsektxt/fig4_calibration_reliability_v2.png" alt="Reliability diagrams comparing raw and temperature-scaled calibration error on internal news versus external Taglish-245 posts across RoBERTa-Tagalog, mBERT, and XLM-RoBERTa" width="3504" height="2279" loading="lazy">
             </div>
             <figcaption class="fig-cap">
-              <b>Fig. 02 — News-fitted temperature scaling halves in-domain calibration error while leaving Taglish severely miscalibrated.</b>
-              Reliability diagrams across 15 confidence bins show ECE-15 dropping to 0.013–0.017 on held-out news (top) yet staying at 0.184–0.394 on external Taglish posts (bottom) when freezing validation temperature T.
+              <b>Fig. 02. News-fitted temperature scaling halves in-domain calibration error while leaving Taglish severely miscalibrated.</b>
+              Reliability diagrams across 15 confidence bins show ECE-15 dropping to 0.013–0.017 on held-out news (top) yet staying at 0.184–0.394 on external Taglish posts (bottom) when freezing validation temperature T. With only 245 Taglish posts, single bins on the bottom row swing widely. <a href="../assets/images/tsektxt/fig4_calibration_reliability_v2.png" class="u-link">Full-size figure</a>
             </figcaption>
           </figure>
 
           <figure class="fig-plate fig-raster">
-            <div class="paper-mat">
-              <img src="../assets/images/tsektxt/fig5_ig_faithfulness_and_entities_v2.png" alt="Phrase Integrated Gradients diagnostics showing masking faithfulness (78 to 86 percent), non-entity claim cue dominance (68 to 77 percent), and cross-model top-3 phrase overlap" width="3630" height="1312" loading="lazy">
+            <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable phrase attribution figure">
+              <img src="../assets/images/tsektxt/fig5_phrase_attribution_checks.png" alt="Three phrase attribution checks. A: syntax-grouped phrases beat a random control on 86.1, 80.4 and 78.0 percent of posts for RoBERTa-Tagalog, mBERT and XLM-RoBERTa, against 86.1, 84.1 and 82.9 percent for a fixed 2-word bigram. B: 67.9 to 77.0 percent of attribution weight falls on phrases with no named entity. C: mean top-3 phrase overlap between models is 0.05 to 0.20." width="1640" height="2240" loading="lazy">
             </div>
             <figcaption class="fig-cap">
-              <b>Fig. 03 — Syntax-grouped Phrase Integrated Gradients beat matched-length random controls on 78.0–86.1% of Taglish posts.</b>
-              Across all 245 posts, 67.9–77.0% of substantive attribution weight falls on non-entity claim and cue phrasing rather than named political actors (7.3–12.9%), with low cross-model top-3 phrase overlap when predictions disagree.
+              <b>Fig. 03. Top-attributed phrases do move the predictions, but grouping words by syntax did no better than plain 2-word pairs.</b>
+              Masking the top syntax-grouped phrase beat a matched-length random control on 78.0–86.1% of the 245 Taglish posts, against 82.9–86.1% for a fixed 2-word bigram (whiskers are Wilson 95% intervals). Phrases with no named entity carry 67.9–77.0% of attribution weight and named people 7.3–12.9%, while two models share few top-3 phrases even when they predict the same label (mean overlap 0.12–0.20, vs. 0.05–0.11 when they differ). Redrawn from the published thesis data. <a href="../assets/images/tsektxt/fig5_phrase_attribution_checks.png" class="u-link">Full-size figure</a>
             </figcaption>
           </figure>
         </section>
@@ -279,7 +289,7 @@
               <summary>Authors, published models &amp; reproducibility record</summary>
               <div class="appendix-body">
                 <dl class="meta-dl">
-                  <dt>Authors</dt><dd>Clark Amba, Hans Jio Arca, Samantha Nicole Fernandez, Christian Dysar Nuñezca (4-person thesis team) and faculty adviser Edward D. Bustillos — Computer Science Department, Adamson University</dd>
+                  <dt>Authors</dt><dd>Clark Amba, Hans Jio Arca, Samantha Nicole Fernandez, Christian Dysar Nuñezca (4-person thesis team) and faculty adviser Edward D. Bustillos, Computer Science Department, Adamson University</dd>
                   <dt>Paper</dt><dd>TsekTxt IEEE V2 Manuscript (available on request)</dd>
                   <dt>Published models</dt><dd><a href="https://huggingface.co/hansjio/tsektxt-roberta-tagalog" target="_blank" rel="noopener noreferrer" class="u-link">RoBERTa-Tagalog ↗</a> · <a href="https://huggingface.co/hansjio/tsektxt-mbert" target="_blank" rel="noopener noreferrer" class="u-link">mBERT ↗</a> · <a href="https://huggingface.co/hansjio/tsektxt-xlmr" target="_blank" rel="noopener noreferrer" class="u-link">XLM-RoBERTa ↗</a></dd>
                   <dt>Repositories</dt><dd><a href="https://github.com/hansjio/tsektxt-model-training" target="_blank" rel="noopener noreferrer" class="u-link">tsektxt-model-training ↗</a> · <a href="https://github.com/hansjio/tsektxt-app" target="_blank" rel="noopener noreferrer" class="u-link">tsektxt-app ↗</a></dd>

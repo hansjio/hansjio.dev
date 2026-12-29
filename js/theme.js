@@ -68,8 +68,17 @@
     });
   }
 
-  /* Expand closed <details> sections when printing and restore previous state afterward */
+  function printStamp() {
+    var now = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var file = window.location.pathname.replace(/^\//, '').replace(/(^|\/)$/, '$1index.html');
+    return 'Printed ' + now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) +
+      ' / ' + file.replace(/[^\w./-]/g, '') + ' / hansjioarca.vercel.app';
+  }
+
+  /* Stamp the print footer, then expand closed <details> and restore their state afterward */
   window.addEventListener('beforeprint', function () {
+    root.style.setProperty('--print-stamp', '"' + printStamp() + '"');
     var closed = document.querySelectorAll('details:not([open])');
     Array.prototype.forEach.call(closed, function (d) {
       d.open = true;

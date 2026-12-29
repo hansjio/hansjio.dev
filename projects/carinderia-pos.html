@@ -145,8 +145,8 @@
             </svg>
           </div>
           <figcaption class="fig-cap">
-            <b>Fig. 01 — System boundary and staged dish-transfer lifecycle.</b>
-            HQ is stored as a row in <code>branches</code> so kitchen and retail stock share one relational model, while raw ingredients are tracked only at HQ; branch confirmation (dashed signal edge) triggers the retail stock increment.
+            <b>Fig. 01. Branch stock rises only after the branch confirms a dish transfer.</b>
+            HQ is stored as a row in <code>branches</code> so kitchen and retail stock share one relational model, while raw ingredients are tracked only at HQ; the dashed edge marks the branch confirmation step.
           </figcaption>
         </figure>
       </section>
@@ -157,19 +157,19 @@
           <div class="screen-grid">
           <figure class="screen-card">
             <img src="../assets/images/carinderia/dashboard.jpg" alt="Carinderia POS HQ dashboard showing synthetic North, South, and Central branch totals" width="1280" height="800" loading="lazy">
-            <figcaption><strong>HQ Dashboard</strong> — Cross-branch daily sales and pending dish transfers (synthetic data).</figcaption>
+            <figcaption><strong>HQ Dashboard</strong>: Cross-branch daily sales and pending dish transfers (synthetic data).</figcaption>
           </figure>
           <figure class="screen-card">
             <img src="../assets/images/carinderia/pos.jpg" alt="Carinderia POS checkout interface with live stock status and half-price buttons" width="1280" height="800" loading="lazy">
-            <figcaption><strong>Point of Sale</strong> — Branch-scoped checkout with live stock badges and half-price options.</figcaption>
+            <figcaption><strong>Point of Sale</strong>: Branch-scoped checkout with live stock badges and half-price options.</figcaption>
           </figure>
           <figure class="screen-card">
             <img src="../assets/images/carinderia/transfers.jpg" alt="Carinderia POS dish transfers view showing Pending, In Transit, and Received tabs" width="1280" height="800" loading="lazy">
-            <figcaption><strong>Dish Transfers</strong> — Staged HQ-to-branch delivery workflow (<code>TRF-DEMO-000002</code>).</figcaption>
+            <figcaption><strong>Dish Transfers</strong>: Staged HQ-to-branch delivery workflow (<code>TRF-DEMO-000002</code>).</figcaption>
           </figure>
           <figure class="screen-card">
             <img src="../assets/images/carinderia/inventory.jpg" alt="Carinderia POS HQ ingredient inventory with minimum-stock alerts" width="1280" height="800" loading="lazy">
-            <figcaption><strong>HQ Inventory</strong> — Raw ingredient levels, low-stock flags, and batch stock audits.</figcaption>
+            <figcaption><strong>HQ Inventory</strong>: Raw ingredient levels, low-stock flags, and batch stock audits.</figcaption>
           </figure>
         </div>
       </section>
