@@ -1,6 +1,6 @@
 # Hans Jio Arca — Personal Publishing Site
 
-Static, zero-framework HTML/CSS/JS site for `hansjioarca.vercel.app`. Built to stay readable and fast across desktop, mobile, dark mode, and A4 print with zero external CDN dependencies, zero personal photo galleries, and permanent crawlable URLs for every work write-up and note.
+Static, zero-framework HTML/CSS/JS site for `hansjio.dev`. Built to stay readable and fast across desktop, mobile, dark mode, and A4 print with zero external CDN dependencies, zero personal photo galleries, and permanent crawlable URLs for every work write-up and note.
 
 ## Structure
 

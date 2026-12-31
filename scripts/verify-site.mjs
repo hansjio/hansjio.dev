@@ -169,7 +169,7 @@ for (const file of htmlFiles) {
 
 // 4. Verify sitemap.xml URLs correspond to existing files
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-const locRe = /<loc>https:\/\/hansjioarca\.vercel\.app\/([^<]*)<\/loc>/g;
+const locRe = /<loc>https:\/\/hansjio\.dev\/([^<]*)<\/loc>/g;
 let sm;
 let sitemapCount = 0;
 while ((sm = locRe.exec(sitemap)) !== null) {

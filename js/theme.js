@@ -73,7 +73,7 @@
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var file = window.location.pathname.replace(/^\//, '').replace(/(^|\/)$/, '$1index.html');
     return 'Printed ' + now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) +
-      ' / ' + file.replace(/[^\w./-]/g, '') + ' / hansjioarca.vercel.app';
+      ' / ' + file.replace(/[^\w./-]/g, '') + ' / hansjio.dev';
   }
 
   /* Stamp the print footer, then expand closed <details> and restore their state afterward */

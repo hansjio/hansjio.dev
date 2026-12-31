@@ -1541,7 +1541,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   size: A4 portrait;
   margin: 18mm 18mm 20mm;
   @bottom-left {
-    content: var(--print-stamp, "hansjioarca.vercel.app");
+    content: var(--print-stamp, "hansjio.dev");
     font-family: "Inter", "Segoe UI", system-ui, sans-serif;
     font-size: 8.5pt;
     color: #333333;
