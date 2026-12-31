@@ -6,7 +6,7 @@
   <title>Bellhop — Hans Jio Arca</title>
   <meta name="description" content="Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a 0/328 field pilot.">
   <meta name="author" content="Hans Jio Arca">
-  <link rel="canonical" href="https://hansjioarca.vercel.app/projects/bellhop.html">
+  <link rel="canonical" href="https://hansjio.dev/projects/bellhop.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script src="../js/theme-init.js"></script>
   <link rel="stylesheet" href="../css/style.css">
@@ -124,27 +124,8 @@
             </svg>
           </div>
           <figcaption class="fig-cap">
-            <b>Fig. 01 — Three-stage validation from synthetic benchmark to null field pilot.</b>
-            Pre-registering a 1% real-world prevalence bar (Stage 3 gate, dashed signal branch) halted launch investment once scanning 328 bot PRs returned zero confirmed build cheats.
-          </figcaption>
-        </figure>
-
-        <figure class="fig-plate">
-          <div class="fig-frame">
-            <div class="unit-field-head">False-alarm corpus · 5,100 open-source commits (150 × 34 unit squares · 0 alarms after tuning)</div>
-            <svg class="unit-field-svg" viewBox="0 0 825 187" role="img" aria-label="Unit field of 5,100 open-source commits arranged in a 150 by 34 grid: every square is hollow, representing zero false alarms across 18 open-source repositories after tuning.">
-              <defs>
-                <pattern id="bh-5100-field" width="5.5" height="5.5" patternUnits="userSpaceOnUse">
-                  <rect x="0.75" y="0.75" width="3.5" height="3.5" fill="none" stroke="var(--muted)" stroke-width="0.75"/>
-                </pattern>
-              </defs>
-              <rect x="0" y="0" width="825" height="187" fill="url(#bh-5100-field)"/>
-            </svg>
-            <div class="unit-field-foot">18 OSS repos · 6 false positives fixed in 1,600-commit tuning pass; full 5,100-commit re-run clean</div>
-          </div>
-          <figcaption class="fig-cap">
-            <b>Fig. 02 — Full false-alarm audit field (1 square = 1 real open-source commit).</b>
-            All 5,100 commits rendered at uniform unit scale after tuning; zero squares triggered a false alarm.
+            <b>Fig. 01. Bellhop passed both lab stages, then found nothing to catch in the field.</b>
+            I fixed the 1% real-world bar (Stage 3, dashed branch) before the pilot, so zero confirmed cheats in 328 bot PRs stopped the launch. The Stage 2 zero came after fixing 6 false positives on the same commits, so it is a tuned result, not an independent error rate.
           </figcaption>
         </figure>
         </div>
@@ -152,7 +133,7 @@
         <div class="grid-two">
           <section class="art-sec">
             <h2>Evaluation Summary</h2>
-        <div class="tbl-wrap">
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Evaluation summary table">
           <table class="tbl">
             <thead>
               <tr>
@@ -173,13 +154,13 @@
                 <td>False-alarm audit (18 OSS repos)</td>
                 <td class="num">5,100 commits</td>
                 <td class="num win">0 (after tuning)</td>
-                <td>Fixed 6 false positives surfaced in the second corpus batch (1,600 commits) and re-ran</td>
+                <td>Fixed 6 false positives surfaced in the second corpus batch (1,600 commits) and re-ran on the same corpus, so this is not an independent error estimate</td>
               </tr>
               <tr>
                 <td>Real-world bot PR pilot</td>
                 <td class="num">328 PRs</td>
-                <td class="num sig">0 confirmed</td>
-                <td>Below pre-registered 1% prevalence threshold; public launch parked</td>
+                <td class="num">0 confirmed</td>
+                <td>Below pre-registered 1% prevalence threshold (Wilson 95% interval: 0–1.2%); public launch parked</td>
               </tr>
             </tbody>
           </table>
@@ -189,7 +170,7 @@
           <section class="art-sec">
             <h2>Known Limits</h2>
             <ul class="prose-list">
-              <li><strong>Unproven field prevalence:</strong> Scanning 328 public bot PRs found zero confirmed reward-hacking commits, so the tool remains parked unless real-world prevalence changes.</li>
+              <li><strong>Unproven field prevalence:</strong> Scanning 328 public bot PRs found zero confirmed reward-hacking commits, so the tool remains parked unless real-world prevalence changes. With 328 PRs, a true rate just above 1% is not ruled out (Wilson 95% interval: 0–1.2%).</li>
               <li><strong>Static pattern boundaries:</strong> Two known evasion/coverage gaps are documented openly in the repository; static diff scanning cannot catch semantic test weakening that preserves valid syntax.</li>
             </ul>
           </section>

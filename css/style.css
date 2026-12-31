@@ -388,6 +388,14 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   color: var(--ink);
 }
 
+.sec-head a,
+.verify-link,
+.study-sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .sec-sub {
   font-size: var(--fs-meta);
   color: var(--muted);
@@ -799,8 +807,8 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   height: auto;
 }
 
-.fig-frame svg:not(.gate-svg-tall):not(.unit-field-svg) {
-  min-width: 920px;
+.fig-frame svg:not(.gate-svg-tall) {
+  min-width: 960px;
 }
 
 .paper-mat svg {
@@ -868,6 +876,14 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   border: 1px solid #9E3314;
 }
 
+.swatch-seed {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #1D1E1C;
+  border-radius: 50%;
+  background: #FAF9F6;
+}
+
 .swatch-ref {
   width: 16px;
   height: 0;
@@ -885,26 +901,12 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 .tsek-chart .tc-base-sig-stripe { stroke: #7D7C76; }
 .tsek-chart .tc-base-sig-bar { fill: url(#tsek-hatch-base); stroke: #7D7C76; stroke-width: 1; }
 .tsek-chart .tc-whisker { stroke: #1D1E1C; stroke-width: 1.35; }
+.tsek-chart .tc-seed { fill: #FAF9F6; stroke: #1D1E1C; stroke-width: 1.2; }
 .tsek-chart .tc-ref { stroke: #4E4E49; stroke-width: 1.25; stroke-dasharray: 4 3; }
 .tsek-chart .tc-axis { stroke: #1D1E1C; }
 .tsek-chart .tc-grid { stroke: #DCD9D0; }
 .tsek-chart .tc-halo { fill: #FAF9F6; }
 .tsek-chart .tc-mono { font-family: var(--mono); }
-
-.unit-field-svg { width: 100%; height: auto; }
-
-.unit-field-head {
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.unit-field-foot {
-  font-size: var(--fs-meta);
-  color: var(--muted);
-  margin-top: 12px;
-}
 
 .fig-frame img,
 .paper-mat img {
@@ -999,7 +1001,6 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 
 .tbl .num:last-child { padding-right: 0; }
 .tbl .win { font-weight: 600; }
-.tbl .sig { font-weight: 600; }
 
 .errata-box {
   margin-top: 20px;
@@ -1407,6 +1408,12 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   gap: 20px;
 }
 
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .footer-links a:hover,
 .copy-email-btn:hover {
   color: var(--ink);
@@ -1444,7 +1451,11 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 
 @media screen and (max-width: 780px) {
   .gate-svg-wide { display: none; }
-  .gate-svg-tall { display: block; max-width: 380px; margin: 0 auto; }
+  .gate-svg-tall { display: block; min-width: 300px; max-width: 380px; margin: 0 auto; }
+  .gate-svg-tall .gate-mono { font-size: 14px; }
+  .gate-svg-tall .gate-title { font-size: 14.5px; }
+  .fig-raster img { min-width: 820px; }
+  .tbl { min-width: 600px; }
   .screen-grid { grid-template-columns: 1fr; }
   .cred-grid { grid-template-columns: 1fr; }
 }
@@ -1487,12 +1498,6 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
-  .unit-field-svg {
-    --ink: CanvasText;
-    --muted: CanvasText;
-    --signal: Highlight;
-    --bg: Canvas;
-  }
   .tsek-chart .tc-ink { fill: CanvasText; }
   .tsek-chart .tc-muted { fill: CanvasText; }
   .tsek-chart .tc-sig { fill: Highlight; }
@@ -1504,12 +1509,14 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .tsek-chart .tc-base-sig-stripe { stroke: GrayText; }
   .tsek-chart .tc-base-sig-bar { stroke: GrayText; }
   .tsek-chart .tc-whisker { stroke: CanvasText; }
+  .tsek-chart .tc-seed { fill: Canvas; stroke: CanvasText; }
   .tsek-chart .tc-ref { stroke: CanvasText; }
   .tsek-chart .tc-axis { stroke: CanvasText; }
   .tsek-chart .tc-grid { stroke: GrayText; }
   .tsek-chart .tc-halo { fill: Canvas; }
   .swatch-ink { background: CanvasText; border-color: CanvasText; }
   .swatch-sig { background: Canvas; border: 1.5px solid Highlight; }
+  .swatch-seed { background: Canvas; border-color: CanvasText; }
   .swatch-ref { border-top-color: CanvasText; }
   .fault-options input {
     appearance: auto;
@@ -1534,7 +1541,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   size: A4 portrait;
   margin: 18mm 18mm 20mm;
   @bottom-left {
-    content: "hansjioarca.vercel.app";
+    content: var(--print-stamp, "hansjio.dev");
     font-family: "Inter", "Segoe UI", system-ui, sans-serif;
     font-size: 8.5pt;
     color: #333333;
@@ -1599,7 +1606,8 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .skip-link,
   .page-divider,
   .study-switcher,
-  .sec-head a {
+  .sec-head a,
+  .fig-raster .fig-cap a {
     display: none !important;
   }
 
@@ -1660,6 +1668,15 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
     max-width: none;
   }
 
+  .entry-desc,
+  .art-sec p,
+  .prose-list li,
+  .study-panel p { line-height: 1.5; }
+  .prose-list li { margin-top: 5pt; }
+  .tbl th, .tbl td { padding-top: 5pt; padding-bottom: 5pt; }
+  .appendix-list summary { min-height: 0; padding: 6pt 0; }
+  .appendix-body { padding: 2pt 0 8pt; }
+
   /* Pure white ground on all figure mats, cards, and callouts — zero wasted ink */
   .paper-mat,
   .screen-card,
@@ -1672,7 +1689,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
     overflow: visible;
   }
 
-  .fig-frame svg:not(.gate-svg-tall):not(.unit-field-svg),
+  .fig-frame svg:not(.gate-svg-tall),
   .paper-mat svg {
     min-width: 0;
     width: 100%;
@@ -1688,6 +1705,8 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
     filter: grayscale(100%) contrast(1.05);
   }
 
+  .fig-raster img { width: auto; max-width: 100%; max-height: 180mm; margin: 0 auto; }
+
   /* Monochrome B&W printer-distinct chart series */
   .chart-sub, .chart-legend { color: #333333; }
   .swatch-ink { background: #000000 !important; border-color: #000000 !important; }
@@ -1695,6 +1714,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
     background: repeating-linear-gradient(-45deg, #000000 0 1.5px, #FFFFFF 1.5px 4.5px) !important;
     border-color: #000000 !important;
   }
+  .swatch-seed { background: #FFFFFF !important; border-color: #000000 !important; }
   .swatch-ref { border-top-color: #000000 !important; }
   .tsek-chart .tc-ink { fill: #000000; }
   .tsek-chart .tc-muted { fill: #333333; }
@@ -1707,6 +1727,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .tsek-chart .tc-base-sig-stripe { stroke: #666666; }
   .tsek-chart .tc-base-sig-bar { stroke: #000000; stroke-width: 0.65; }
   .tsek-chart .tc-whisker { stroke: #000000; }
+  .tsek-chart .tc-seed { fill: #FFFFFF; stroke: #000000; }
   .tsek-chart .tc-ref { stroke: #000000; }
   .tsek-chart .tc-axis { stroke: #000000; }
   .tsek-chart .tc-grid { stroke: #B8B8B8; }
