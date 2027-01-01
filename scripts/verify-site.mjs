@@ -76,6 +76,33 @@ const compiledPrivate = PRIVATE_FORBIDDEN.map((term, idx) => ({
 
 let errors = 0;
 let checkedRefs = 0;
+let jsonLdCount = 0;
+let llmsLinkCount = 0;
+
+const CITATION_PAGES = new Set([
+  'projects/tsektxt.html',
+  'notes/bellhop-zero-pilot.html',
+  'notes/tsektxt-reversed-labels.html',
+  'notes/household-food-share.html'
+]);
+
+function getMetaContent(content, attrName, attrVal) {
+  const escaped = attrVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re1 = new RegExp(`<meta\\s+[^>]*${attrName}="${escaped}"[^>]*content="([^"]*)"[^>]*>`, 'i');
+  const re2 = new RegExp(`<meta\\s+[^>]*content="([^"]*)"[^>]*${attrName}="${escaped}"[^>]*>`, 'i');
+  const m = re1.exec(content) || re2.exec(content);
+  return m ? m[1] : null;
+}
+
+function checkSiteUrlExists(url, sourceLabel, errorTag) {
+  if (!url.startsWith('https://hansjio.dev/')) return;
+  const raw = url.slice('https://hansjio.dev/'.length).split('#')[0].split('?')[0];
+  const relPath = raw || 'index.html';
+  if (!fs.existsSync(path.join(ROOT, relPath))) {
+    console.error(`[${errorTag}] Missing local file for URL "${url}" in ${sourceLabel}`);
+    errors++;
+  }
+}
 
 // 1. Scan all file paths (including binaries) for forbidden filenames, PDFs, or tracked HANDOFF.md
 for (const file of allFiles) {
@@ -135,10 +162,108 @@ for (const file of htmlFiles) {
     console.error(`[CSP] Inline event handler found in ${rel}`);
     errors++;
   }
-  const inlineScriptRe = /<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi;
-  if (inlineScriptRe.test(content)) {
-    console.error(`[CSP] Inline <script> tag found in ${rel}`);
+  // Strict <script> inspection: allow external src scripts (empty body) or pure application/ld+json data blocks
+  const scriptRe = /<script([^>]*)>([\s\S]*?)<\/script>/gi;
+  let smScript;
+  let pageJsonLdCount = 0;
+  while ((smScript = scriptRe.exec(content)) !== null) {
+    const attrs = smScript[1].trim();
+    const body = smScript[2];
+    if (/\bsrc\s*=/i.test(attrs)) {
+      if (body.trim().length > 0) {
+        console.error(`[CSP] External <script src> has non-empty inline body in ${rel}`);
+        errors++;
+      }
+      continue;
+    }
+    if (!/^type\s*=\s*"application\/ld\+json"$/i.test(attrs)) {
+      console.error(`[CSP] Inline <script> tag without strict type="application/ld+json" found in ${rel}`);
+      errors++;
+      continue;
+    }
+    const trimmed = body.trim();
+    if (!trimmed) {
+      console.error(`[JSON-LD] Empty JSON-LD block in ${rel}`);
+      errors++;
+      continue;
+    }
+    if (/<\/script|<!--/i.test(trimmed)) {
+      console.error(`[JSON-LD] Unsafe sequence inside JSON-LD block in ${rel}`);
+      errors++;
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed['@context'] !== 'https://schema.org') {
+        console.error(`[JSON-LD] Invalid @context in ${rel}: ${parsed['@context']}`);
+        errors++;
+      }
+      const hasGraph = Array.isArray(parsed['@graph']) && parsed['@graph'].length > 0;
+      const hasType = typeof parsed['@type'] === 'string' && parsed['@type'].length > 0;
+      if (!hasGraph && !hasType) {
+        console.error(`[JSON-LD] Missing @type or non-empty @graph in ${rel}`);
+        errors++;
+      }
+      pageJsonLdCount++;
+      jsonLdCount++;
+    } catch (err) {
+      console.error(`[JSON-LD] Invalid JSON in ${rel}: ${err.message}`);
+      errors++;
+    }
+  }
+  if (pageJsonLdCount === 0) {
+    console.error(`[JSON-LD] Missing JSON-LD block in ${rel}`);
     errors++;
+  }
+
+  // Canonical + OG/Twitter metadata checks
+  const canonicalMatch = /<link\s+[^>]*rel="canonical"[^>]*href="(https:\/\/hansjio\.dev\/[^"]*)"[^>]*>/i.exec(content)
+    || /<link\s+[^>]*href="(https:\/\/hansjio\.dev\/[^"]*)"[^>]*rel="canonical"[^>]*>/i.exec(content);
+  const canonicalUrl = canonicalMatch ? canonicalMatch[1] : null;
+  if (!canonicalUrl) {
+    console.error(`[META] Missing canonical https://hansjio.dev/... URL in ${rel}`);
+    errors++;
+  } else {
+    checkSiteUrlExists(canonicalUrl, rel, 'META');
+  }
+
+  const requiredOg = ['og:type', 'og:site_name', 'og:url', 'og:title', 'og:description', 'og:image', 'og:image:alt'];
+  for (const prop of requiredOg) {
+    const val = getMetaContent(content, 'property', prop);
+    if (!val || !val.trim()) {
+      console.error(`[META] Missing meta property="${prop}" in ${rel}`);
+      errors++;
+    } else if (prop === 'og:url' && canonicalUrl && val !== canonicalUrl) {
+      console.error(`[META] og:url ("${val}") does not match canonical ("${canonicalUrl}") in ${rel}`);
+      errors++;
+    } else if (prop === 'og:image') {
+      checkSiteUrlExists(val, rel, 'META');
+    }
+  }
+
+  const requiredTwitter = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt'];
+  for (const name of requiredTwitter) {
+    const val = getMetaContent(content, 'name', name);
+    if (!val || !val.trim()) {
+      console.error(`[META] Missing meta name="${name}" in ${rel}`);
+      errors++;
+    } else if (name === 'twitter:image') {
+      checkSiteUrlExists(val, rel, 'META');
+    }
+  }
+
+  // Citation meta tags for scholarly/essay pages
+  if (CITATION_PAGES.has(rel)) {
+    for (const name of ['citation_title', 'citation_author', 'citation_publication_date', 'citation_public_url']) {
+      const val = getMetaContent(content, 'name', name);
+      if (!val || !val.trim()) {
+        console.error(`[CITATION] Missing meta name="${name}" in ${rel}`);
+        errors++;
+      } else if (name === 'citation_public_url' && canonicalUrl && val !== canonicalUrl) {
+        console.error(`[CITATION] citation_public_url ("${val}") does not match canonical ("${canonicalUrl}") in ${rel}`);
+        errors++;
+      }
+    }
   }
 
   const refRe = /(?:href|src)\s*=\s*"([^"]+)"/gi;
@@ -181,11 +306,26 @@ while ((sm = locRe.exec(sitemap)) !== null) {
   }
 }
 
+// 5. Verify llms.txt exists and all https://hansjio.dev/ links resolve locally
+const llmsPath = path.join(ROOT, 'llms.txt');
+if (!fs.existsSync(llmsPath)) {
+  console.error('[LLMS] Missing llms.txt at repository root');
+  errors++;
+} else {
+  const llmsText = fs.readFileSync(llmsPath, 'utf8');
+  const llmsUrlRe = /https:\/\/hansjio\.dev\/[^\s)>\]"'`,]*/g;
+  let lm;
+  while ((lm = llmsUrlRe.exec(llmsText)) !== null) {
+    llmsLinkCount++;
+    checkSiteUrlExists(lm[0], 'llms.txt', 'LLMS');
+  }
+}
+
 if (errors > 0) {
   console.error(`\nFAILED: ${errors} error(s) across ${allTextFiles.length} text files.`);
   process.exit(1);
 }
 
 console.log(
-  `PASS: ${allTextFiles.length} text files (${htmlFiles.length} HTML), ${checkedRefs} internal refs, ${sitemapCount} sitemap URLs, ${compiledPrivate.length} private denylist terms, 0 CSP violations, 0 forbidden hits.`
+  `PASS: ${allTextFiles.length} text files (${htmlFiles.length} HTML), ${checkedRefs} internal refs, ${sitemapCount} sitemap URLs, ${jsonLdCount} JSON-LD blocks, ${llmsLinkCount} llms.txt links, ${compiledPrivate.length} private denylist terms, 0 CSP violations, 0 forbidden hits.`
 );
