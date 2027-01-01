@@ -3,6 +3,24 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = process.cwd();
+const SITE_ORIGIN = 'https://hansjio.dev';
+const APPROVED_SAME_AS = new Set([
+  'https://github.com/hansjio',
+  'https://huggingface.co/hansjio'
+]);
+const CITATION_PAGES = new Set([
+  'projects/tsektxt.html',
+  'notes/bellhop-zero-pilot.html',
+  'notes/tsektxt-reversed-labels.html',
+  'notes/household-food-share.html'
+]);
+const TSEKTXT_AUTHORS = [
+  'Clark Amba',
+  'Hans Jio Arca',
+  'Samantha Nicole Fernandez',
+  'Christian Dysar Nuñezca'
+];
+
 const TEXT_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.md', '.xml', '.json', '.txt', '.svg', '.yml', '.yaml']);
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.local-screenshots', '.tmp']);
 const allFiles = [];
@@ -79,28 +97,182 @@ let checkedRefs = 0;
 let jsonLdCount = 0;
 let llmsLinkCount = 0;
 
-const CITATION_PAGES = new Set([
-  'projects/tsektxt.html',
-  'notes/bellhop-zero-pilot.html',
-  'notes/tsektxt-reversed-labels.html',
-  'notes/household-food-share.html'
-]);
-
-function getMetaContent(content, attrName, attrVal) {
-  const escaped = attrVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re1 = new RegExp(`<meta\\s+[^>]*${attrName}="${escaped}"[^>]*content="([^"]*)"[^>]*>`, 'i');
-  const re2 = new RegExp(`<meta\\s+[^>]*content="([^"]*)"[^>]*${attrName}="${escaped}"[^>]*>`, 'i');
-  const m = re1.exec(content) || re2.exec(content);
-  return m ? m[1] : null;
+function stripHtmlComments(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, '');
 }
 
-function checkSiteUrlExists(url, sourceLabel, errorTag) {
-  if (!url.startsWith('https://hansjio.dev/')) return;
-  const raw = url.slice('https://hansjio.dev/'.length).split('#')[0].split('?')[0];
-  const relPath = raw || 'index.html';
-  if (!fs.existsSync(path.join(ROOT, relPath))) {
-    console.error(`[${errorTag}] Missing local file for URL "${url}" in ${sourceLabel}`);
+function parseAttributes(raw) {
+  const attrs = [];
+  const attrRe = /([^\s"'=<>`/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  let m;
+  while ((m = attrRe.exec(raw)) !== null) {
+    const name = m[1].toLowerCase();
+    const value = m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : (m[4] !== undefined ? m[4] : ''));
+    const hasValue = m[2] !== undefined || m[3] !== undefined || m[4] !== undefined;
+    attrs.push({ name, value, hasValue });
+  }
+  return attrs;
+}
+
+function getAttr(attrs, name) {
+  const hit = attrs.find((a) => a.name === name);
+  return hit ? hit.value : null;
+}
+
+function parseStartTags(htmlNoComments) {
+  const tags = [];
+  const tagRe = /<([a-zA-Z][a-zA-Z0-9:-]*)(\s+(?:"[^"]*"|'[^']*'|[^'">])*)?\s*\/?>/g;
+  let m;
+  while ((m = tagRe.exec(htmlNoComments)) !== null) {
+    tags.push({
+      name: m[1].toLowerCase(),
+      rawAttrs: m[2] || '',
+      attrs: parseAttributes(m[2] || ''),
+      index: m.index,
+      end: tagRe.lastIndex
+    });
+  }
+  return tags;
+}
+
+function extractElementIds(htmlFilePath) {
+  const html = stripHtmlComments(fs.readFileSync(htmlFilePath, 'utf8'));
+  const ids = new Set();
+  for (const tag of parseStartTags(html)) {
+    const id = getAttr(tag.attrs, 'id');
+    if (id) ids.add(id);
+  }
+  return ids;
+}
+
+function isRegularFile(filePath) {
+  try {
+    return fs.statSync(filePath).isFile();
+  } catch {
+    return false;
+  }
+}
+
+function resolveLocalTarget(rawUrl, baseDir) {
+  if (rawUrl.startsWith('mailto:') || rawUrl.startsWith('data:') || rawUrl.startsWith('#')) {
+    return null;
+  }
+  let clean;
+  let fragment = null;
+  if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
+    if (!rawUrl.startsWith(`${SITE_ORIGIN}/`)) return null;
+    const afterOrigin = rawUrl.slice(`${SITE_ORIGIN}/`.length);
+    const hashIdx = afterOrigin.indexOf('#');
+    const pathPart = (hashIdx >= 0 ? afterOrigin.slice(0, hashIdx) : afterOrigin).split('?')[0];
+    fragment = hashIdx >= 0 ? afterOrigin.slice(hashIdx + 1) : null;
+    clean = pathPart || 'index.html';
+    return { resolved: path.resolve(ROOT, clean), fragment, sameOrigin: true };
+  }
+  const hashIdx = rawUrl.indexOf('#');
+  const pathPart = (hashIdx >= 0 ? rawUrl.slice(0, hashIdx) : rawUrl).split('?')[0];
+  fragment = hashIdx >= 0 ? rawUrl.slice(hashIdx + 1) : null;
+  if (!pathPart) return null;
+  const resolved = pathPart.startsWith('/')
+    ? path.resolve(ROOT, pathPart.slice(1) || 'index.html')
+    : path.resolve(baseDir, pathPart);
+  return { resolved, fragment, sameOrigin: true };
+}
+
+function checkLocalRef(rawUrl, baseDir, sourceLabel, errorTag, checkFragment = false) {
+  const target = resolveLocalTarget(rawUrl, baseDir);
+  if (!target) return false;
+  if (!isRegularFile(target.resolved)) {
+    console.error(`[${errorTag}] Missing local file for "${rawUrl}" in ${sourceLabel}`);
     errors++;
+    return false;
+  }
+  if (checkFragment && target.fragment && path.extname(target.resolved).toLowerCase() === '.html') {
+    const ids = extractElementIds(target.resolved);
+    if (!ids.has(target.fragment)) {
+      console.error(`[${errorTag}] Missing HTML fragment "#${target.fragment}" in "${rawUrl}" referenced from ${sourceLabel}`);
+      errors++;
+      return false;
+    }
+  }
+  return true;
+}
+
+function isValidSlashDate(str) {
+  const m = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(str);
+  if (!m) return false;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+}
+
+function validateJsonLdNode(node, rel, isRoot = false) {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) {
+    console.error(`[JSON-LD] Expected object node in ${rel}`);
+    errors++;
+    return;
+  }
+  if (isRoot && node['@context'] !== 'https://schema.org') {
+    console.error(`[JSON-LD] Invalid @context in ${rel}: ${String(node['@context'])}`);
+    errors++;
+  }
+  const hasType = '@type' in node;
+  const hasGraph = Array.isArray(node['@graph']);
+  if (hasType) {
+    const t = node['@type'];
+    const validType = (typeof t === 'string' && t.trim().length > 0)
+      || (Array.isArray(t) && t.length > 0 && t.every((x) => typeof x === 'string' && x.trim().length > 0));
+    if (!validType) {
+      console.error(`[JSON-LD] Invalid @type value (${JSON.stringify(t)}) in ${rel}`);
+      errors++;
+    }
+  } else if (isRoot) {
+    if (!hasGraph || node['@graph'].length === 0) {
+      console.error(`[JSON-LD] Root node missing @type or non-empty @graph in ${rel}`);
+      errors++;
+    }
+  }
+  if (hasGraph) {
+    for (const item of node['@graph']) {
+      if (!item || typeof item !== 'object' || Array.isArray(item) || !('@type' in item)) {
+        console.error(`[JSON-LD] Invalid @graph member in ${rel}`);
+        errors++;
+      } else {
+        validateJsonLdNode(item, rel, false);
+      }
+    }
+  }
+  if ('sameAs' in node) {
+    const vals = Array.isArray(node.sameAs) ? node.sameAs : [node.sameAs];
+    for (const u of vals) {
+      if (typeof u !== 'string' || !APPROVED_SAME_AS.has(u)) {
+        console.error(`[JSON-LD] Unapproved sameAs URL (${String(u)}) in ${rel}`);
+        errors++;
+      }
+    }
+  }
+  for (const urlKey of ['url', 'image', 'mainEntityOfPage']) {
+    if (urlKey in node) {
+      const vals = Array.isArray(node[urlKey]) ? node[urlKey] : [node[urlKey]];
+      for (const u of vals) {
+        if (typeof u === 'string' && u.startsWith(`${SITE_ORIGIN}/`)) {
+          checkLocalRef(u, ROOT, rel, 'JSON-LD');
+        }
+      }
+    }
+  }
+  for (const [k, v] of Object.entries(node)) {
+    if (k === '@context' || k === '@graph' || k === 'sameAs') continue;
+    if (Array.isArray(v)) {
+      for (const item of v) {
+        if (item && typeof item === 'object' && !Array.isArray(item)) {
+          validateJsonLdNode(item, rel, false);
+        }
+      }
+    } else if (v && typeof v === 'object') {
+      validateJsonLdNode(v, rel, false);
+    }
   }
 }
 
@@ -149,34 +321,103 @@ for (const file of allTextFiles) {
   }
 }
 
-// 3. HTML strict-CSP + internal link/asset checks
+// 3. HTML strict-CSP + metadata + JSON-LD + internal link/asset checks
 for (const file of htmlFiles) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  const content = fs.readFileSync(file, 'utf8');
+  const baseDir = path.dirname(file);
+  const rawContent = fs.readFileSync(file, 'utf8');
+  const noComments = stripHtmlComments(rawContent);
+  const tags = parseStartTags(noComments);
 
-  if (/\sstyle\s*=\s*["']/i.test(content)) {
-    console.error(`[CSP] Inline style attribute found in ${rel}`);
-    errors++;
-  }
-  if (/\son[a-z]+\s*=\s*["']/i.test(content)) {
-    console.error(`[CSP] Inline event handler found in ${rel}`);
-    errors++;
-  }
-  // Strict <script> inspection: allow external src scripts (empty body) or pure application/ld+json data blocks
-  const scriptRe = /<script([^>]*)>([\s\S]*?)<\/script>/gi;
-  let smScript;
+  const metaByProp = new Map();
+  const metaByName = new Map();
+  const canonicals = [];
   let pageJsonLdCount = 0;
-  while ((smScript = scriptRe.exec(content)) !== null) {
-    const attrs = smScript[1].trim();
-    const body = smScript[2];
-    if (/\bsrc\s*=/i.test(attrs)) {
+  let tsektxtJsonLdAuthors = null;
+
+  for (const tag of tags) {
+    if (tag.name === 'style') {
+      console.error(`[CSP] Inline <style> element found in ${rel}`);
+      errors++;
+    }
+    for (const attr of tag.attrs) {
+      if (attr.name === 'style') {
+        console.error(`[CSP] Inline style attribute found on <${tag.name}> in ${rel}`);
+        errors++;
+      }
+      if (/^on[a-z]+$/.test(attr.name)) {
+        console.error(`[CSP] Inline event handler (${attr.name}) found on <${tag.name}> in ${rel}`);
+        errors++;
+      }
+    }
+
+    if (tag.name === 'meta') {
+      const prop = getAttr(tag.attrs, 'property');
+      const name = getAttr(tag.attrs, 'name');
+      const content = getAttr(tag.attrs, 'content');
+      if (prop && content !== null) {
+        if (!metaByProp.has(prop)) metaByProp.set(prop, []);
+        metaByProp.get(prop).push(content);
+      }
+      if (name && content !== null) {
+        if (!metaByName.has(name)) metaByName.set(name, []);
+        metaByName.get(name).push(content);
+      }
+    }
+
+    if (tag.name === 'link') {
+      const relAttr = getAttr(tag.attrs, 'rel');
+      const hrefAttr = getAttr(tag.attrs, 'href');
+      if (relAttr && relAttr.toLowerCase() === 'canonical' && hrefAttr !== null) {
+        canonicals.push(hrefAttr);
+      }
+    }
+
+    // Check href / src attributes on all elements
+    for (const attr of tag.attrs) {
+      if (attr.name === 'href' || attr.name === 'src') {
+        const val = attr.value;
+        if (!val || val.startsWith('mailto:') || val.startsWith('data:') || val.startsWith('#')) continue;
+        if (val.startsWith('http://') || val.startsWith('https://')) {
+          if (val.startsWith(`${SITE_ORIGIN}/`)) {
+            checkedRefs++;
+            checkLocalRef(val, baseDir, rel, 'LINK');
+          } else if (tag.name === 'script' && attr.name === 'src') {
+            console.error(`[CSP] External cross-origin <script src="${val}"> disallowed in ${rel}`);
+            errors++;
+          }
+          continue;
+        }
+        checkedRefs++;
+        checkLocalRef(val, baseDir, rel, 'LINK');
+      }
+    }
+  }
+
+  // Strict <script> inspection allowing flexible whitespace in </script >
+  const scriptBlockRe = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+  let sm;
+  let scriptTagCount = 0;
+  while ((sm = scriptBlockRe.exec(noComments)) !== null) {
+    scriptTagCount++;
+    const attrs = parseAttributes(sm[1]);
+    const body = sm[2];
+    const srcAttr = attrs.find((a) => a.name === 'src');
+    if (srcAttr) {
       if (body.trim().length > 0) {
         console.error(`[CSP] External <script src> has non-empty inline body in ${rel}`);
         errors++;
       }
+      if (!srcAttr.value) {
+        console.error(`[CSP] Empty <script src> in ${rel}`);
+        errors++;
+      }
       continue;
     }
-    if (!/^type\s*=\s*"application\/ld\+json"$/i.test(attrs)) {
+    const isStrictJsonLd = attrs.length === 1
+      && attrs[0].name === 'type'
+      && attrs[0].value.toLowerCase() === 'application/ld+json';
+    if (!isStrictJsonLd) {
       console.error(`[CSP] Inline <script> tag without strict type="application/ld+json" found in ${rel}`);
       errors++;
       continue;
@@ -194,15 +435,9 @@ for (const file of htmlFiles) {
     }
     try {
       const parsed = JSON.parse(trimmed);
-      if (parsed['@context'] !== 'https://schema.org') {
-        console.error(`[JSON-LD] Invalid @context in ${rel}: ${parsed['@context']}`);
-        errors++;
-      }
-      const hasGraph = Array.isArray(parsed['@graph']) && parsed['@graph'].length > 0;
-      const hasType = typeof parsed['@type'] === 'string' && parsed['@type'].length > 0;
-      if (!hasGraph && !hasType) {
-        console.error(`[JSON-LD] Missing @type or non-empty @graph in ${rel}`);
-        errors++;
+      validateJsonLdNode(parsed, rel, true);
+      if (rel === 'projects/tsektxt.html' && Array.isArray(parsed.author)) {
+        tsektxtJsonLdAuthors = parsed.author.map((a) => (a && typeof a === 'object' ? a.name : null));
       }
       pageJsonLdCount++;
       jsonLdCount++;
@@ -211,25 +446,31 @@ for (const file of htmlFiles) {
       errors++;
     }
   }
+  const openScriptCount = tags.filter((t) => t.name === 'script').length;
+  if (openScriptCount !== scriptTagCount) {
+    console.error(`[CSP] Unmatched or malformed <script> tag count (${openScriptCount} open vs ${scriptTagCount} closed) in ${rel}`);
+    errors++;
+  }
   if (pageJsonLdCount === 0) {
     console.error(`[JSON-LD] Missing JSON-LD block in ${rel}`);
     errors++;
   }
 
-  // Canonical + OG/Twitter metadata checks
-  const canonicalMatch = /<link\s+[^>]*rel="canonical"[^>]*href="(https:\/\/hansjio\.dev\/[^"]*)"[^>]*>/i.exec(content)
-    || /<link\s+[^>]*href="(https:\/\/hansjio\.dev\/[^"]*)"[^>]*rel="canonical"[^>]*>/i.exec(content);
-  const canonicalUrl = canonicalMatch ? canonicalMatch[1] : null;
-  if (!canonicalUrl) {
-    console.error(`[META] Missing canonical https://hansjio.dev/... URL in ${rel}`);
+  // Canonical checks
+  const canonicalUrl = canonicals.length === 1 ? canonicals[0] : null;
+  if (!canonicalUrl || !canonicalUrl.startsWith(`${SITE_ORIGIN}/`)) {
+    console.error(`[META] Missing or invalid single canonical ${SITE_ORIGIN}/... URL in ${rel}`);
     errors++;
   } else {
-    checkSiteUrlExists(canonicalUrl, rel, 'META');
+    checkLocalRef(canonicalUrl, baseDir, rel, 'META');
   }
+
+  const getFirstProp = (k) => (metaByProp.get(k) || [null])[0];
+  const getFirstName = (k) => (metaByName.get(k) || [null])[0];
 
   const requiredOg = ['og:type', 'og:site_name', 'og:url', 'og:title', 'og:description', 'og:image', 'og:image:alt'];
   for (const prop of requiredOg) {
-    const val = getMetaContent(content, 'property', prop);
+    const val = getFirstProp(prop);
     if (!val || !val.trim()) {
       console.error(`[META] Missing meta property="${prop}" in ${rel}`);
       errors++;
@@ -237,62 +478,82 @@ for (const file of htmlFiles) {
       console.error(`[META] og:url ("${val}") does not match canonical ("${canonicalUrl}") in ${rel}`);
       errors++;
     } else if (prop === 'og:image') {
-      checkSiteUrlExists(val, rel, 'META');
-    }
-  }
-
-  const requiredTwitter = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt'];
-  for (const name of requiredTwitter) {
-    const val = getMetaContent(content, 'name', name);
-    if (!val || !val.trim()) {
-      console.error(`[META] Missing meta name="${name}" in ${rel}`);
-      errors++;
-    } else if (name === 'twitter:image') {
-      checkSiteUrlExists(val, rel, 'META');
-    }
-  }
-
-  // Citation meta tags for scholarly/essay pages
-  if (CITATION_PAGES.has(rel)) {
-    for (const name of ['citation_title', 'citation_author', 'citation_publication_date', 'citation_public_url']) {
-      const val = getMetaContent(content, 'name', name);
-      if (!val || !val.trim()) {
-        console.error(`[CITATION] Missing meta name="${name}" in ${rel}`);
+      if (!val.startsWith('https://')) {
+        console.error(`[META] og:image must be an absolute https:// URL ("${val}") in ${rel}`);
         errors++;
-      } else if (name === 'citation_public_url' && canonicalUrl && val !== canonicalUrl) {
-        console.error(`[CITATION] citation_public_url ("${val}") does not match canonical ("${canonicalUrl}") in ${rel}`);
+      } else {
+        checkLocalRef(val, baseDir, rel, 'META');
+      }
+    }
+  }
+
+  const ogType = getFirstProp('og:type');
+  if (ogType === 'article') {
+    const articleAuthor = getFirstProp('article:author');
+    if (!articleAuthor || !articleAuthor.trim()) {
+      console.error(`[META] og:type="article" requires article:author in ${rel}`);
+      errors++;
+    }
+  } else if (ogType === 'profile') {
+    for (const pk of ['profile:first_name', 'profile:last_name', 'profile:username']) {
+      const pv = getFirstProp(pk);
+      if (!pv || !pv.trim()) {
+        console.error(`[META] og:type="profile" requires ${pk} in ${rel}`);
         errors++;
       }
     }
   }
 
-  const refRe = /(?:href|src)\s*=\s*"([^"]+)"/gi;
-  let m;
-  while ((m = refRe.exec(content)) !== null) {
-    const target = m[1];
-    if (
-      target.startsWith('http://') ||
-      target.startsWith('https://') ||
-      target.startsWith('mailto:') ||
-      target.startsWith('#') ||
-      target.startsWith('data:')
-    ) {
-      continue;
-    }
-    const clean = target.split('#')[0].split('?')[0];
-    if (!clean) continue;
-    const resolved = clean.startsWith('/')
-      ? path.resolve(ROOT, clean.slice(1))
-      : path.resolve(path.dirname(file), clean);
-    checkedRefs++;
-    if (!fs.existsSync(resolved)) {
-      console.error(`[LINK] Missing target "${target}" referenced in ${rel}`);
+  const requiredTwitter = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt'];
+  for (const name of requiredTwitter) {
+    const val = getFirstName(name);
+    if (!val || !val.trim()) {
+      console.error(`[META] Missing meta name="${name}" in ${rel}`);
       errors++;
+    } else if (name === 'twitter:image') {
+      if (!val.startsWith('https://')) {
+        console.error(`[META] twitter:image must be an absolute https:// URL ("${val}") in ${rel}`);
+        errors++;
+      } else {
+        checkLocalRef(val, baseDir, rel, 'META');
+      }
+    }
+  }
+
+  // Citation meta checks
+  if (CITATION_PAGES.has(rel)) {
+    for (const name of ['citation_title', 'citation_author', 'citation_publication_date', 'citation_public_url']) {
+      const vals = metaByName.get(name) || [];
+      if (vals.length === 0 || !vals[0].trim()) {
+        console.error(`[CITATION] Missing meta name="${name}" in ${rel}`);
+        errors++;
+      } else if (name === 'citation_public_url' && canonicalUrl && vals[0] !== canonicalUrl) {
+        console.error(`[CITATION] citation_public_url ("${vals[0]}") does not match canonical ("${canonicalUrl}") in ${rel}`);
+        errors++;
+      } else if (name === 'citation_publication_date' && !isValidSlashDate(vals[0])) {
+        console.error(`[CITATION] Invalid citation_publication_date ("${vals[0]}", expected YYYY/MM/DD) in ${rel}`);
+        errors++;
+      }
+    }
+    if (rel === 'projects/tsektxt.html') {
+      const authors = metaByName.get('citation_author') || [];
+      if (JSON.stringify(authors) !== JSON.stringify(TSEKTXT_AUTHORS)) {
+        console.error(`[CITATION] TsekTxt citation_author list mismatch: ${JSON.stringify(authors)}`);
+        errors++;
+      }
+      if (tsektxtJsonLdAuthors && JSON.stringify(tsektxtJsonLdAuthors) !== JSON.stringify(TSEKTXT_AUTHORS)) {
+        console.error(`[CITATION] TsekTxt JSON-LD author list mismatch: ${JSON.stringify(tsektxtJsonLdAuthors)}`);
+        errors++;
+      }
+      if (metaByName.has('citation_pdf_url') || metaByName.has('citation_doi')) {
+        console.error('[CITATION] Unexpected citation_pdf_url or citation_doi on projects/tsektxt.html');
+        errors++;
+      }
     }
   }
 }
 
-// 4. Verify sitemap.xml URLs correspond to existing files
+// 4. Verify sitemap.xml URLs correspond to existing regular files
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const locRe = /<loc>https:\/\/hansjio\.dev\/([^<]*)<\/loc>/g;
 let sm;
@@ -300,24 +561,36 @@ let sitemapCount = 0;
 while ((sm = locRe.exec(sitemap)) !== null) {
   sitemapCount++;
   const relPath = sm[1] || 'index.html';
-  if (!fs.existsSync(path.join(ROOT, relPath))) {
+  if (!isRegularFile(path.join(ROOT, relPath))) {
     console.error(`[SITEMAP] Missing file for URL: ${relPath}`);
     errors++;
   }
 }
 
-// 5. Verify llms.txt exists and all https://hansjio.dev/ links resolve locally
+// 5. Verify llms.txt exists, is non-empty, and all links/fragments resolve locally
 const llmsPath = path.join(ROOT, 'llms.txt');
-if (!fs.existsSync(llmsPath)) {
+if (!isRegularFile(llmsPath)) {
   console.error('[LLMS] Missing llms.txt at repository root');
   errors++;
 } else {
   const llmsText = fs.readFileSync(llmsPath, 'utf8');
-  const llmsUrlRe = /https:\/\/hansjio\.dev\/[^\s)>\]"'`,]*/g;
-  let lm;
-  while ((lm = llmsUrlRe.exec(llmsText)) !== null) {
-    llmsLinkCount++;
-    checkSiteUrlExists(lm[0], 'llms.txt', 'LLMS');
+  if (!llmsText.trim()) {
+    console.error('[LLMS] llms.txt is empty');
+    errors++;
+  } else {
+    const mdLinkRe = /\[[^\]]+\]\(([^)\s]+)\)/g;
+    let lm;
+    while ((lm = mdLinkRe.exec(llmsText)) !== null) {
+      llmsLinkCount++;
+      const url = lm[1];
+      if (url.startsWith(`${SITE_ORIGIN}/`) || (!url.startsWith('http://') && !url.startsWith('https://'))) {
+        checkLocalRef(url, ROOT, 'llms.txt', 'LLMS', true);
+      }
+    }
+    if (llmsLinkCount === 0) {
+      console.error('[LLMS] llms.txt contains no Markdown links');
+      errors++;
+    }
   }
 }
 
