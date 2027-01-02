@@ -1734,7 +1734,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .tsek-chart .tc-halo { fill: #FFFFFF; }
 
   /* Pagination hygiene */
-  h1, h2, h3, h4, .sec-head, .entry-top, figcaption {
+  h1, h2, h3, h4, .sec-head, .entry-top {
     break-after: avoid-page;
     page-break-after: avoid;
   }
@@ -1781,5 +1781,18 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
     font-size: 9pt;
     break-before: avoid-page;
     page-break-before: avoid;
+  }
+
+  /* Never print the site footer alone on a last page. Chromium ignores the footer's
+     break-before when <main> began on an earlier page, so drop the wrapper boxes to make
+     the footer a sibling of the appendix, and move the appendix as one block. */
+  main:has(> .page-band > .art-sec > .appendix-list),
+  .page-band:has(> .art-sec > .appendix-list) {
+    display: contents;
+  }
+  .page-band:has(> .art-sec > .appendix-list) > :first-child { padding-top: 12pt; }
+  .page-band > .art-sec:has(> .appendix-list) {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
   }
 }
