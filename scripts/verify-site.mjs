@@ -15,6 +15,7 @@ const APPROVED_SAME_AS = new Set([
 ]);
 const CITATION_PAGES = new Set([
   'projects/tsektxt.html',
+  'notes/local-llm-assistants.html',
   'notes/bellhop-zero-pilot.html',
   'notes/tsektxt-reversed-labels.html',
   'notes/household-food-share.html'

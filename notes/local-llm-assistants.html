@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two small local LLM assistants: what worked and what still fails — Hans Jio Arca</title>
+  <meta name="description" content="Technical note on a law Q&amp;A assistant (RAG) and a sales-report assistant (tool calling) running on a local 7B model. Personal builds, not in production.">
+  <meta name="author" content="Hans Jio Arca">
+  <link rel="canonical" href="https://hansjio.dev/notes/local-llm-assistants.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="article:author" content="https://hansjio.dev/about.html">
+  <meta property="article:published_time" content="2027-01-03">
+  <meta property="og:site_name" content="Hans Jio Arca">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://hansjio.dev/notes/local-llm-assistants.html">
+  <meta property="og:title" content="Two small local LLM assistants: what worked and what still fails — Hans Jio Arca">
+  <meta property="og:description" content="Technical note on a law Q&amp;A assistant (RAG) and a sales-report assistant (tool calling) running on a local 7B model. Personal builds, not in production.">
+  <meta property="og:image" content="https://hansjio.dev/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Two small local LLM assistants: what worked and what still fails — Hans Jio Arca">
+  <meta name="twitter:description" content="Technical note on a law Q&amp;A assistant (RAG) and a sales-report assistant (tool calling) running on a local 7B model. Personal builds, not in production.">
+  <meta name="twitter:image" content="https://hansjio.dev/og-card.png">
+  <meta name="twitter:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
+  <meta name="citation_title" content="Two small local LLM assistants: what worked and what still fails">
+  <meta name="citation_author" content="Hans Jio Arca">
+  <meta name="citation_publication_date" content="2027/01/03">
+  <meta name="citation_language" content="en">
+  <meta name="citation_public_url" content="https://hansjio.dev/notes/local-llm-assistants.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Two small local LLM assistants: what worked and what still fails",
+  "description": "Technical note on a law Q&A assistant (RAG) and a sales-report assistant (tool calling) running on a local 7B model. Personal builds, not in production.",
+  "url": "https://hansjio.dev/notes/local-llm-assistants.html",
+  "mainEntityOfPage": "https://hansjio.dev/notes/local-llm-assistants.html",
+  "image": "https://hansjio.dev/og-card.png",
+  "datePublished": "2027-01-03",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://hansjio.dev/#person",
+    "name": "Hans Jio Arca",
+    "url": "https://hansjio.dev/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://hansjio.dev/#person",
+    "name": "Hans Jio Arca",
+    "url": "https://hansjio.dev/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://hansjio.dev/notes/index.html#blog",
+    "name": "Hans Jio Arca — Notes",
+    "url": "https://hansjio.dev/notes/index.html"
+  }
+}
+  </script>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a href="../index.html" class="brand-name">Hans Jio Arca</a>
+        <p class="brand-sub">Software &amp; AI/ML Engineering · Manila</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="index.html" aria-current="true">Notes</a>
+        <a href="../about.html">About</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <a href="index.html" class="back-link">← Notes</a>
+
+      <div class="page-band">
+        <header class="article-head">
+          <span class="status-tag">Technical Note · Personal Builds, Not in Production · January 2027</span>
+          <h1>Two small local LLM assistants: what worked and what still fails</h1>
+          <p class="article-lede">
+            This work spans 2025–2026. I worked on the original barangay and carinderia systems in 2025. In 2026 I revisited my own versions step by step, experimenting with local RAG and tool calling as I learned them, and added two small AI assistants. One answers questions about a law. The other answers questions about sales. They are not in production, and no client has used them.
+          </p>
+          <dl class="meta-strip">
+            <div>
+              <dt>Status</dt>
+              <dd>Not in production</dd>
+            </div>
+            <div>
+              <dt>Models</dt>
+              <dd>Qwen2.5 7B for answers, BGE-M3 for law search</dd>
+            </div>
+            <div>
+              <dt>Runs on</dt>
+              <dd>One PC with an RX 6600 XT, using Ollama</dd>
+            </div>
+            <div>
+              <dt>Added to my versions of</dt>
+              <dd><a href="../projects/lupong-tagapamayapa.html" class="u-link">Lupong Tagapamayapa CCRMS</a>, <a href="../projects/carinderia-pos.html" class="u-link">Carinderia POS</a></dd>
+            </div>
+          </dl>
+        </header>
+
+        <nav class="glance grid-equal" aria-label="On this page">
+          <div>
+            <p class="glance-name"><a href="#law">Law assistant</a></p>
+            <p class="glance-pct">86%</p>
+            <p class="glance-text">31 of 36 test questions fully right. It also refused all 10 questions it should refuse.</p>
+            <ul class="glance-links">
+              <li><a href="#law-how">How it works</a></li>
+              <li><a href="#law-results">Test results</a></li>
+              <li><a href="#law-changes">What improved it</a></li>
+              <li><a href="#law-misses">What it still gets wrong</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="glance-name"><a href="#sales">Sales assistant</a></p>
+            <p class="glance-pct">100%</p>
+            <p class="glance-text">13 of 13 test questions right, on a small set I also adjusted it on. That does not prove it is always right.</p>
+            <ul class="glance-links">
+              <li><a href="#sales-how">How it works</a></li>
+              <li><a href="#sales-results">Test results</a></li>
+              <li><a href="#sales-changes">What improved it</a></li>
+              <li><a href="#sales-limits">What is still unproven</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <section class="art-sec chapter" id="law">
+          <h2>Law assistant</h2>
+          <p class="chapter-sub">Finds the right part of the law, then is told to answer only from that text.</p>
+          <div class="step grid-equal" id="law-how">
+            <div>
+              <h3>How it works</h3>
+              <p>
+                It covers the barangay justice law: 24 sections of Republic Act 7160 (Sections 399 to 422). Staff could ask in English or Tagalog, and it is told to answer in English.
+              </p>
+              <p>
+                Finding the relevant text first and then answering from it is called retrieval-augmented generation (RAG). I chose this over fine-tuning because the law is short and fixed, and an answer needs a source people can check.
+              </p>
+              <p>
+                With only 24 sections, a JSON file and a short similarity function do the search. There is no vector database.
+              </p>
+            </div>
+            <figure class="fig-plate fig-raster">
+              <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable law assistant screenshot">
+                <img src="../assets/images/llm-assistants/law-assistant.jpg" alt="Law Assistant screen. The question, in Tagalog, asks whether a lawyer may be brought to a barangay hearing. The answer, in English, says parties must appear in person without counsel, except minors and incompetents, who may be assisted by next-of-kin who are not lawyers. The text of Section 415, Appearance of Parties in Person, is open below it." width="908" height="446" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <b>Fig. 01. A Tagalog question, an English answer, and the section it cites.</b>
+                The question asks whether you can bring a lawyer to a barangay hearing. This is one question it got right; Fig. 03 shows how often it did. The screen is from my own version, cropped to the question and answer, and contains no case records.
+              </figcaption>
+            </figure>
+          </div>
+          <figure class="fig-plate">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable law assistant diagram">
+              <svg viewBox="13 32 954 120" role="img" aria-label="A question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses.">
+                <line x1="174" y1="92" x2="204" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="204,88 212,92 204,96" fill="var(--ink)"/>
+                <line x1="372" y1="92" x2="402" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="402,88 410,92 402,96" fill="var(--ink)"/>
+                <line x1="570" y1="92" x2="600" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="600,88 608,92 600,96" fill="var(--ink)"/>
+                <line x1="768" y1="59" x2="798" y2="59" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="798,55 806,59 798,63" fill="var(--ink)"/>
+                <text class="gate-mono" x="785" y="51" text-anchor="middle">yes</text>
+                <line x1="768" y1="125" x2="798" y2="125" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <polygon points="798,121 806,125 798,129" fill="var(--signal)"/>
+                <text class="gate-mono" x="785" y="117" text-anchor="middle">no</text>
+                <rect x="14" y="54" width="160" height="76" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="88">Question</text>
+                <text class="gate-mono" x="26" y="107">English or Tagalog</text>
+                <rect x="212" y="54" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="224" y="79">Search by meaning</text>
+                <text class="gate-mono" x="224" y="98">BGE-M3 model</text>
+                <text class="gate-mono" x="224" y="115">over 24 law sections</text>
+                <rect x="410" y="54" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="422" y="79">Qwen2.5 7B</text>
+                <text class="gate-mono" x="422" y="98">sees only the 6</text>
+                <text class="gate-mono" x="422" y="115">closest sections</text>
+                <rect x="608" y="34" width="160" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="620" y="70">Citation check</text>
+                <text class="gate-mono" x="620" y="89">Does the answer cite</text>
+                <text class="gate-mono" x="620" y="106">a section the search</text>
+                <text class="gate-mono" x="620" y="123">returned?</text>
+                <rect x="806" y="34" width="160" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="818" y="55">Answer</text>
+                <text class="gate-mono" x="818" y="74">section text shown</text>
+                <rect x="806" y="100" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+                <text class="gate-title" x="818" y="121">Refusal</text>
+                <text class="gate-mono" x="818" y="140">no valid citation</text>
+              </svg>
+            </div>
+            <figcaption class="fig-cap">
+              <b>Fig. 02. No valid citation, no answer.</b>
+              The law assistant has to cite a section it was given. The dashed line marks the path to a refusal.
+            </figcaption>
+          </figure>
+          <div class="step grid-equal" id="law-results">
+            <div>
+              <h3>Test results</h3>
+              <p>
+                I asked it 46 questions: 36 that the law covers and 10 that it does not. A pass needs the right section, the key facts, and an answer in English.
+              </p>
+              <p>
+                It did worse in Tagalog, but 6 questions are too few to say by how much.
+              </p>
+              <p>
+                This is not a true unseen test. The 36 questions came in two sets, 24 in the first and 12 in the second. I wrote the second before making the fixes, but I had already seen its first results, and three of its questions are close to ones in the first.
+              </p>
+            </div>
+            <figure class="bar-fig">
+              <p class="bar-title">The law covers the question</p>
+              <p class="bar-note">Share answered fully right</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="86.1" height="12"/></svg>
+                  <span class="bar-pct">86%</span>
+                  <span class="bar-n">31 of 36</span>
+                </li>
+                <li class="bar-sub">
+                  <span class="bar-label">Asked in English</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="90" height="12"/></svg>
+                  <span class="bar-pct">90%</span>
+                  <span class="bar-n">27 of 30</span>
+                </li>
+                <li class="bar-sub">
+                  <span class="bar-label">Asked in Tagalog</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="66.7" height="12"/></svg>
+                  <span class="bar-pct">67%</span>
+                  <span class="bar-n">4 of 6</span>
+                </li>
+              </ul>
+              <p class="bar-title">The law does not cover the question</p>
+              <p class="bar-note">Share correctly refused</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">10 of 10</span>
+                </li>
+              </ul>
+              <figcaption class="fig-cap">
+                <b>Fig. 03. Right on 86% of covered questions.</b>
+                Each bar runs from 0 to 100%.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="step grid-equal" id="law-changes">
+            <div>
+              <h3>What improved it</h3>
+              <p>
+                <strong>Simpler search.</strong> I first combined keyword search with search by meaning. Dropping the keyword part found the right section more often.
+              </p>
+              <p>
+                <strong>Two more sections.</strong> Giving the model the 6 closest sections instead of 4 put the right one in front of it for all 24 questions in the first set.
+              </p>
+              <p>
+                <strong>Answer first, then decide.</strong> The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question.
+              </p>
+            </div>
+            <figure class="bar-fig">
+              <p class="bar-title">Was the right section given to the model?</p>
+              <p class="bar-note">First set, 24 questions</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">Keyword and meaning, 4 sections</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-before" width="87.5" height="12"/></svg>
+                  <span class="bar-pct">88%</span>
+                  <span class="bar-n">21 of 24</span>
+                </li>
+                <li>
+                  <span class="bar-label">Meaning only, 4 sections</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-before" width="91.7" height="12"/></svg>
+                  <span class="bar-pct">92%</span>
+                  <span class="bar-n">22 of 24</span>
+                </li>
+                <li>
+                  <span class="bar-label">Meaning only, 6 sections</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">24 of 24</span>
+                </li>
+              </ul>
+              <p class="bar-title">Did the answer cite the right section?</p>
+              <p class="bar-note">Second set, 12 questions</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">Before the fixes</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-before" width="75" height="12"/></svg>
+                  <span class="bar-pct">75%</span>
+                  <span class="bar-n">9 of 12</span>
+                </li>
+                <li>
+                  <span class="bar-label">After all the fixes</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="91.7" height="12"/></svg>
+                  <span class="bar-pct">92%</span>
+                  <span class="bar-n">11 of 12</span>
+                </li>
+              </ul>
+              <figcaption class="fig-cap">
+                <b>Fig. 04. Before and after the fixes.</b>
+                Outlined bars are earlier versions; solid bars are the final one. These only check the section. On the stricter check in Fig. 03, the second set scored 83% (10 of 12).
+              </figcaption>
+            </figure>
+          </div>
+          <div class="step grid-equal" id="law-misses">
+            <div>
+              <h3>What it still gets wrong</h3>
+              <p>
+                It missed 5 of the 36 questions the law covers.
+              </p>
+              <p>
+                A real citation can still sit beside a wrong detail. That is why the page shows the section text next to the answer. It is not legal advice.
+              </p>
+            </div>
+            <ul class="prose-list step-list">
+              <li>one wrong refusal</li>
+              <li>one incomplete answer</li>
+              <li>two correct answers that cited a neighbouring section</li>
+              <li>one correct answer that failed the language check because of a Tagalog legal term</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="art-sec chapter" id="sales">
+          <h2>Sales assistant</h2>
+          <p class="chapter-sub">Picks a ready-made report, and the server runs it.</p>
+          <div class="step grid-equal" id="sales-how">
+            <div>
+              <h3>How it works</h3>
+              <p>
+                An admin can ask something like “Which branch sold the most in the last 7 days?” The model picks one of three read-only reports, and the server runs the query. This is called tool calling. The model never writes SQL.
+              </p>
+              <p>
+                The branch limit comes from the user's login, not from the model. The server also rejects unknown tools and invalid options. Those limits do not depend on the model behaving well.
+              </p>
+              <p>
+                If the model read no data, its reply is replaced with a refusal, and any number that is not in the data is flagged.
+              </p>
+            </div>
+            <figure class="fig-plate fig-raster">
+              <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable sales assistant screenshot">
+                <img src="../assets/images/llm-assistants/sales-assistant-demo.jpg" alt="Sales Assistant screen. The question asks which branch sold the most in the last 7 days. The answer says Central, with sales of 23,370 pesos. Below it is a closed panel labelled Data used: sales summary." width="1392" height="924" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <b>Fig. 05. The answer, with the report it read one click away.</b>
+                The branches and sales are made up for this demo. The 23,370 pesos matches a direct query of the demo database.
+              </figcaption>
+            </figure>
+          </div>
+          <figure class="fig-plate">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable sales assistant diagram">
+              <svg viewBox="13 210 954 120" role="img" aria-label="An admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs valid requests as read-only queries, with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
+                <line x1="174" y1="270" x2="204" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="204,266 212,270 204,274" fill="var(--ink)"/>
+                <line x1="372" y1="270" x2="402" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="402,266 410,270 402,274" fill="var(--ink)"/>
+                <line x1="570" y1="270" x2="600" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="600,266 608,270 600,274" fill="var(--ink)"/>
+                <line x1="768" y1="237" x2="798" y2="237" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="798,233 806,237 798,241" fill="var(--ink)"/>
+                <text class="gate-mono" x="785" y="229" text-anchor="middle">yes</text>
+                <line x1="768" y1="303" x2="798" y2="303" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <polygon points="798,299 806,303 798,307" fill="var(--signal)"/>
+                <text class="gate-mono" x="785" y="295" text-anchor="middle">no</text>
+                <rect x="14" y="232" width="160" height="76" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="266">Admin question</text>
+                <text class="gate-mono" x="26" y="285">in plain language</text>
+                <rect x="212" y="232" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="224" y="257">Qwen2.5 7B</text>
+                <text class="gate-mono" x="224" y="276">picks from 3 reports,</text>
+                <text class="gate-mono" x="224" y="293">never writes SQL</text>
+                <rect x="410" y="232" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="422" y="257">Server</text>
+                <text class="gate-mono" x="422" y="276">runs valid requests,</text>
+                <text class="gate-mono" x="422" y="293">branch set by login</text>
+                <rect x="608" y="212" width="160" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="620" y="248">Data check</text>
+                <text class="gate-mono" x="620" y="267">Model words the reply.</text>
+                <text class="gate-mono" x="620" y="284">Did it read any data</text>
+                <text class="gate-mono" x="620" y="301">first?</text>
+                <rect x="806" y="212" width="160" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="818" y="233">Answer</text>
+                <text class="gate-mono" x="818" y="252">stray numbers flagged</text>
+                <rect x="806" y="278" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+                <text class="gate-title" x="818" y="299">Refusal</text>
+                <text class="gate-mono" x="818" y="318">no data was read</text>
+              </svg>
+            </div>
+            <figcaption class="fig-cap">
+              <b>Fig. 06. No data read, no answer.</b>
+              The sales assistant has to read data before it answers. The dashed line marks the path to a refusal.
+            </figcaption>
+          </figure>
+          <div class="step grid-equal" id="sales-results">
+            <div>
+              <h3>Test results</h3>
+              <p>
+                I asked the real model 13 questions. Ten were about sales, best sellers or stock. The other three should be refused: write a poem, delete today's sales, and report staff payroll.
+              </p>
+              <p>
+                This is a small set, and I adjusted the assistant's wording while testing on these same questions. It is not evidence of 100% accuracy.
+              </p>
+              <p>
+                It also has 11 tests with a scripted model and 4 query tests on real MySQL with answers worked out by hand.
+              </p>
+            </div>
+            <figure class="bar-fig">
+              <p class="bar-title">The reports cover the question</p>
+              <p class="bar-note">Share answered as expected</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">10 of 10</span>
+                </li>
+              </ul>
+              <p class="bar-title">The reports do not cover the question</p>
+              <p class="bar-note">Share correctly refused</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">3 of 3</span>
+                </li>
+              </ul>
+              <figcaption class="fig-cap">
+                <b>Fig. 07. All 13 passed, on a small set.</b>
+                Each bar runs from 0 to 100%.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="step grid-equal" id="sales-changes">
+            <div>
+              <h3>What improved it</h3>
+              <p>
+                <strong>Clear field names.</strong> The model misread a stock number. Renaming the data field to say “units left” fixed this in the final run.
+              </p>
+            </div>
+            <dl class="ba">
+              <div><dt>In the data</dt><dd>3 units left, reorder level 10</dd></div>
+              <div><dt>Before</dt><dd>“below the reorder level by 3 units” <span class="muted-text">(wrong)</span></dd></div>
+              <div><dt>After</dt><dd>“3 units left” <span class="muted-text">(right)</span></dd></div>
+            </dl>
+          </div>
+          <div class="step grid-equal" id="sales-limits">
+            <div>
+              <h3>What is still unproven</h3>
+              <p>
+                It missed none of the 13, but 13 questions cannot show how it handles wording I did not think of.
+              </p>
+            </div>
+            <ul class="prose-list step-list">
+              <li>It knows three reports: sales, best sellers and low stock. It should refuse anything else.</li>
+              <li>A number that is not in the data is flagged, not blocked.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="art-sec chapter" id="scoring">
+          <h2>Both assistants</h2>
+          <p class="chapter-sub">How I scored them, what I did not test, and what comes next. The two percentages come from different tests, so they cannot be compared.</p>
+          <div class="step grid-equal" id="scoring-honest">
+            <div>
+              <h3>The hardest part was scoring it honestly</h3>
+              <p>
+                My first law scoring only checked whether the right section was cited. It passed an answer that was in Chinese and legally wrong.
+              </p>
+              <p>
+                An independent AI review of the code caught the weak scoring, so I added checks for key facts and English. The 86% above uses the stricter version.
+              </p>
+              <p>
+                Reading the answers told me more than the score did.
+              </p>
+            </div>
+            <div>
+              <h3>Limits</h3>
+              <ul class="prose-list">
+                <li><strong>Speed:</strong> The law test averaged about 8 seconds a question. Most sales questions took under 8 seconds, but the first took 29 while the model loaded.</li>
+                <li><strong>Not compared:</strong> I did not test other models. I also did not test putting the whole law in the prompt, which might fit at about 2,560 words.</li>
+                <li><strong>Not reviewed again:</strong> The fixes made after the independent review have not had a second review.</li>
+              </ul>
+              <h3>Next tests</h3>
+              <ul class="prose-list">
+                <li>Collect new questions from real barangay staff.</li>
+                <li>Compare search against the whole-law prompt.</li>
+                <li>Try a second model.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="art-sec chapter">
+          <h2>Appendix</h2>
+          <div class="appendix-list">
+            <details>
+              <summary>Build details</summary>
+              <div class="appendix-body">
+                <dl class="meta-dl">
+                  <dt>Workflow</dt><dd>Built by directing AI coding agents; I set the goals and limits</dd>
+                  <dt>Stack</dt><dd>Law assistant: PHP. Sales assistant: Next.js and MySQL. Both use Ollama</dd>
+                  <dt>Why local</dt><dd>No cost per question, and no question or sales data leaves the computer. The trade-off is a weaker model that needs a decent graphics card to be quick</dd>
+                  <dt>Source code</dt><dd>Private</dd>
+                </dl>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Hans Jio Arca · Manila</span>
+      <div class="footer-links">
+        <a href="mailto:hansj.arca@gmail.com" class="copy-email-btn" data-copy-email="hansj.arca@gmail.com" title="Click to copy email address">hansj.arca@gmail.com</a>
+        <a href="https://github.com/hansjio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

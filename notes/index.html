@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Journal — Hans Jio Arca</title>
+  <title>Notes — Hans Jio Arca</title>
   <meta name="description" content="Field notes, build logs, and essays from software projects, ML experiments, and data studies by Hans Jio Arca.">
   <meta name="author" content="Hans Jio Arca">
   <link rel="canonical" href="https://hansjio.dev/notes/index.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="alternate" type="application/rss+xml" title="Hans Jio Arca — Journal" href="../rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="Hans Jio Arca — Notes" href="../rss.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hans Jio Arca">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hansjio.dev/notes/index.html">
-  <meta property="og:title" content="Journal — Hans Jio Arca">
+  <meta property="og:title" content="Notes — Hans Jio Arca">
   <meta property="og:description" content="Field notes, build logs, and essays from software projects, ML experiments, and data studies by Hans Jio Arca.">
   <meta property="og:image" content="https://hansjio.dev/og-card.png">
   <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Journal — Hans Jio Arca">
+  <meta name="twitter:title" content="Notes — Hans Jio Arca">
   <meta name="twitter:description" content="Field notes, build logs, and essays from software projects, ML experiments, and data studies by Hans Jio Arca.">
   <meta name="twitter:image" content="https://hansjio.dev/og-card.png">
   <meta name="twitter:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "Blog",
   "@id": "https://hansjio.dev/notes/index.html#blog",
-  "name": "Hans Jio Arca — Journal",
+  "name": "Hans Jio Arca — Notes",
   "url": "https://hansjio.dev/notes/index.html",
   "description": "Field notes, build logs, and essays from software projects, ML experiments, and data studies by Hans Jio Arca.",
   "inLanguage": "en",
@@ -44,6 +44,12 @@
     "@id": "https://hansjio.dev/#website"
   },
   "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Two small local LLM assistants: what worked and what still fails",
+      "url": "https://hansjio.dev/notes/local-llm-assistants.html",
+      "datePublished": "2027-01-03"
+    },
     {
       "@type": "BlogPosting",
       "headline": "Stopping Bellhop after 0/328 real bot pull requests",
@@ -78,7 +84,7 @@
       </div>
       <nav class="site-nav" aria-label="Primary">
         <a href="../index.html">Home</a>
-        <a href="index.html" aria-current="page">Journal</a>
+        <a href="index.html" aria-current="page">Notes</a>
         <a href="../about.html">About</a>
         <span class="nav-sep" aria-hidden="true"></span>
         <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
@@ -94,36 +100,43 @@
     <main id="main">
       <a href="../index.html" class="back-link">← Home</a>
 
-      <div class="page-band journal-index">
+      <div class="page-band">
         <header class="article-head essay-head">
-          <h1>Journal</h1>
+          <h1>Notes</h1>
           <p class="article-lede">
-            Notes on what I build, measure, and test, including the ones that did not work out. <a href="../rss.xml" class="u-link">RSS</a>
+            Write-ups of what I build, measure, and test, including the ones that did not work out. <a href="../rss.xml" class="u-link">RSS</a>
           </p>
         </header>
 
         <section class="sec" aria-label="Chronological entries">
           <ul>
             <li class="log-row">
-              <time class="log-date" datetime="2026-12-20">20 Dec 2026</time>
               <div>
+                <time class="log-date" datetime="2027-01-03">3 Jan 2027</time>
+                <h2 class="log-title"><a href="local-llm-assistants.html">Two small local LLM assistants: what worked and what still fails</a></h2>
+              </div>
+              <p class="log-gloss">A law assistant got 86% of covered questions fully right (31 of 36), and a sales assistant passed a small set of 13. How each works, what improved it, and what still goes wrong.</p>
+            </li>
+            <li class="log-row">
+              <div>
+                <time class="log-date" datetime="2026-12-20">20 Dec 2026</time>
                 <h2 class="log-title"><a href="bellhop-zero-pilot.html">Stopping Bellhop after 0/328 real bot pull requests</a></h2>
-                <p class="log-gloss">Before launch, I decided Bellhop needed to find cheating in at least 1% of real bot pull requests. It found none in 328, which made parking the tool straightforward.</p>
               </div>
+              <p class="log-gloss">Before launch, I decided Bellhop needed to find cheating in at least 1% of real bot pull requests. It found none in 328, so I parked the launch.</p>
             </li>
             <li class="log-row">
-              <time class="log-date" datetime="2026-12-08">8 Dec 2026</time>
               <div>
+                <time class="log-date" datetime="2026-12-08">8 Dec 2026</time>
                 <h2 class="log-title"><a href="tsektxt-reversed-labels.html">What 3,005 reversed news labels taught us about domain transfer</a></h2>
-                <p class="log-gloss">We caught inverted training labels after our thesis defense. This covers the fix and why models that score well on formal news still struggle on Taglish social posts.</p>
               </div>
+              <p class="log-gloss">We found reversed training labels after our thesis defense. This covers the fix, and why models that score well on news still struggle on Taglish posts.</p>
             </li>
             <li class="log-row">
-              <time class="log-date" datetime="2025-12-15">15 Dec 2025</time>
               <div>
+                <time class="log-date" datetime="2025-12-15">15 Dec 2025</time>
                 <h2 class="log-title"><a href="household-food-share.html">Beyond the data: household food share and Senior High School tracks</a></h2>
-                <p class="log-gloss">Looking back on a solo study pairing PSA household income surveys with DepEd enrollment totals covering 26.24M students.</p>
               </div>
+              <p class="log-gloss">Looking back on a solo study pairing PSA household income surveys with DepEd enrollment totals covering 26.24M students.</p>
             </li>
           </ul>
         </section>

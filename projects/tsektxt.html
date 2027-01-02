@@ -36,7 +36,7 @@
   <meta name="citation_language" content="en">
   <meta name="citation_public_url" content="https://hansjio.dev/projects/tsektxt.html">
   <meta name="citation_keywords" content="Taglish; Philippine misinformation detection; domain transfer; RoBERTa-Tagalog; mBERT; XLM-RoBERTa; calibration; Integrated Gradients">
-  <meta name="citation_abstract" content="Across three random seeds on a leakage-free split of 25,339 Philippine news articles after correcting 3,005 reversed source labels, RoBERTa-Tagalog, mBERT, and XLM-RoBERTa reached 93.3-94.3% accuracy. On 245 adjudicated Taglish election posts (kappa = 0.9246), 3-seed macro-F1 dropped to 0.492-0.544, showing no clear gain over a 128-word TF-IDF baseline (0.534).">
+  <meta name="citation_abstract" content="Across three random seeds on a leakage-free split of 25,339 Philippine news articles after correcting 3,005 reversed source labels, RoBERTa-Tagalog, mBERT, and XLM-RoBERTa reached 93.3-94.3% accuracy. On 245 adjudicated Taglish election posts, 3-seed macro-F1 dropped to 0.492-0.544, showing no clear gain over a 128-word TF-IDF baseline (0.534).">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
   "headline": "TsekTxt: Taglish Election Misinformation Benchmark",
   "name": "TsekTxt: Taglish Election Misinformation Benchmark",
   "description": "Undergraduate NLP thesis comparing RoBERTa-Tagalog, mBERT, and XLM-RoBERTa on 25,339 formal Philippine news articles and 245 adjudicated Taglish election posts.",
-  "abstract": "Across three random seeds on a leakage-free split of 25,339 Philippine news articles after correcting 3,005 reversed source labels, RoBERTa-Tagalog, mBERT, and XLM-RoBERTa reached 93.3-94.3% accuracy. On 245 adjudicated Taglish election posts (kappa = 0.9246), 3-seed macro-F1 dropped to 0.492-0.544, showing no clear gain over a 128-word TF-IDF baseline (0.534).",
+  "abstract": "Across three random seeds on a leakage-free split of 25,339 Philippine news articles after correcting 3,005 reversed source labels, RoBERTa-Tagalog, mBERT, and XLM-RoBERTa reached 93.3-94.3% accuracy. On 245 adjudicated Taglish election posts, 3-seed macro-F1 dropped to 0.492-0.544, showing no clear gain over a 128-word TF-IDF baseline (0.534).",
   "url": "https://hansjio.dev/projects/tsektxt.html",
   "mainEntityOfPage": "https://hansjio.dev/projects/tsektxt.html",
   "image": "https://hansjio.dev/og-card.png",
@@ -107,7 +107,7 @@
       </div>
       <nav class="site-nav" aria-label="Primary">
         <a href="../index.html" aria-current="true">Home</a>
-        <a href="../notes/index.html">Journal</a>
+        <a href="../notes/index.html">Notes</a>
         <a href="../about.html">About</a>
         <span class="nav-sep" aria-hidden="true"></span>
         <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
@@ -165,7 +165,7 @@
           <section class="art-sec">
             <h2>Main Finding</h2>
             <p>
-              Across three random seeds on a leakage-free split of 25,339 Philippine news articles, all three transformers hit 93.3–94.3% accuracy (no significant pair difference after Holm correction). On 245 researcher-adjudicated Taglish social posts (96.7% agreement, κ = 0.9246), 3-seed macro-F1 drops to 0.492–0.544: only mBERT scores numerically above the 128-word trigram TF-IDF baseline (0.544 ± 0.021 vs. 0.534; not separately McNemar-tested), and no transformer clearly improves on TF-IDF. On paired Taglish accuracy (seed 42), RoBERTa-Tagalog is indistinguishable from TF-IDF (Holm p = 0.4050) while XLM-RoBERTa is significantly worse (Holm p = 0.0041).
+              On held-out news articles, all three transformers reached 93.3–94.3% accuracy, averaged over three training seeds. On 245 Taglish posts labeled by our own team, their macro-F1 fell from about 0.93 to 0.49–0.54. Only mBERT scored above the TF-IDF baseline (0.544 vs. 0.534), and that gap is smaller than its spread between seeds. No transformer clearly improves on TF-IDF.
             </p>
           </section>
         </div>
@@ -173,16 +173,16 @@
         <figure class="fig-plate">
           <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable benchmark comparison chart">
             <div class="chart-head">
-              <div class="chart-title">In-domain news accuracy vs. external Taglish macro-F1</div>
-              <div class="chart-sub">Transformers: 3-seed mean, with ±1 SD whiskers and each seed as a dot on Taglish F1 · TF-IDF: 1 deterministic run</div>
+              <div class="chart-title">Macro-F1 on news and on Taglish posts</div>
+              <div class="chart-sub">Mean of 3 training seeds, ± 1 standard deviation. 1.00 is perfect.</div>
               <ul class="chart-legend" aria-label="Chart legend">
-                <li><span class="swatch swatch-ink" aria-hidden="true"></span>Held-out News Accuracy (n = 3,798)</li>
-                <li><span class="swatch swatch-sig" aria-hidden="true"></span>External Taglish Macro-F1 (n = 245, mean ± 1 SD)</li>
-                <li><span class="swatch swatch-seed" aria-hidden="true"></span>One training seed</li>
+                <li><span class="swatch swatch-ink" aria-hidden="true"></span>News (3,798 articles)</li>
+                <li><span class="swatch swatch-sig" aria-hidden="true"></span>Taglish (245 posts)</li>
+                <li><span class="swatch swatch-seed" aria-hidden="true"></span>One training seed (Taglish)</li>
                 <li><span class="swatch swatch-ref" aria-hidden="true"></span>TF-IDF Taglish baseline (0.534)</li>
               </ul>
             </div>
-            <svg class="tsek-chart" viewBox="0 0 820 204" role="img" aria-label="Zero-baseline horizontal bar chart comparing held-out news accuracy (93.0 to 94.3 percent) against external Taglish macro-F1 with plus-or-minus 1 SD whiskers (XLM-RoBERTa 0.517 plus-or-minus 0.010, RoBERTa-Tagalog 0.492 plus-or-minus 0.046, mBERT 0.544 plus-or-minus 0.021), one dot per training seed (XLM-RoBERTa 0.512, 0.511, 0.528; RoBERTa-Tagalog 0.545, 0.459, 0.473; mBERT 0.554, 0.520, 0.557), and a vertical dashed reference line for the single-run TF-IDF baseline at 0.534.">
+            <svg class="tsek-chart tsek-wide" viewBox="0 0 820 204" role="img" aria-label="Bar chart of macro-F1 on news and on Taglish posts. mBERT 0.928 and 0.544, XLM-RoBERTa 0.938 and 0.517, RoBERTa-Tagalog 0.932 and 0.492, TF-IDF baseline 0.924 and 0.534. Dots show each training seed on Taglish: mBERT 0.554, 0.520, 0.557; XLM-RoBERTa 0.512, 0.511, 0.528; RoBERTa-Tagalog 0.545, 0.459, 0.473.">
               <defs>
                 <pattern id="tsek-hatch-sig" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <rect x="0" y="0" width="6" height="6" class="tc-sig-bg"/>
@@ -205,60 +205,50 @@
               <line class="tc-ref" x1="459" y1="20" x2="459" y2="184"/>
               <text class="tc-muted tc-mono" x="465" y="15" font-size="12">TF-IDF 0.534</text>
 
-              <!-- XLM-RoBERTa: News 94.3% (528px) | Taglish 0.517 ± 0.010 (290px, whiskers 444..455) -->
-              <text class="tc-ink" x="8" y="51" font-size="13">XLM-RoBERTa</text>
-              <rect class="tc-ink" x="160" y="34" width="528" height="11"/>
-              <rect class="tc-halo" x="692" y="32" width="48" height="15"/>
-              <text class="tc-ink tc-mono" x="696" y="44" font-size="12">94.3%</text>
-              <rect class="tc-sig-bar" x="160" y="49" width="290" height="11"/>
-              <line class="tc-whisker" x1="444" y1="54.5" x2="455" y2="54.5"/>
-              <line class="tc-whisker" x1="444" y1="50.5" x2="444" y2="58.5"/>
-              <line class="tc-whisker" x1="455" y1="50.5" x2="455" y2="58.5"/>
-              <circle class="tc-seed" cx="446.6" cy="54.5" r="2.6"/>
-              <circle class="tc-seed" cx="446.4" cy="54.5" r="2.6"/>
-              <circle class="tc-seed" cx="455.8" cy="54.5" r="2.6"/>
-              <rect class="tc-halo" x="464" y="47" width="102" height="15"/>
-              <text class="tc-sig tc-mono" x="468" y="59" font-size="12">0.517 ± 0.010</text>
+              <!-- mBERT: macro-F1, news then Taglish; dots are the three seeds -->
+              <text class="tc-ink" x="8" y="51" font-size="13">mBERT</text>
+              <rect class="tc-ink" x="160" y="34" width="520" height="11"/>
+              <rect class="tc-halo" x="684" y="32" width="108" height="15"/>
+              <text class="tc-ink tc-mono" x="688" y="44" font-size="12">0.928 ± 0.008</text>
+              <rect class="tc-sig-bar" x="160" y="49" width="305" height="11"/>
+              <circle class="tc-seed" cx="470.2" cy="54.5" r="2.6"/>
+              <circle class="tc-seed" cx="451.2" cy="54.5" r="2.6"/>
+              <circle class="tc-seed" cx="471.9" cy="54.5" r="2.6"/>
+              <rect class="tc-halo" x="481" y="47" width="102" height="15"/>
+              <text class="tc-sig tc-mono" x="485" y="59" font-size="12">0.544 ± 0.021</text>
 
-              <!-- RoBERTa-Tagalog: News 93.7% (525px) | Taglish 0.492 ± 0.046 (276px, whiskers 410..461) -->
-              <text class="tc-ink" x="8" y="91" font-size="13">RoBERTa-Tagalog</text>
+              <!-- XLM-RoBERTa: macro-F1, news then Taglish; dots are the three seeds -->
+              <text class="tc-ink" x="8" y="91" font-size="13">XLM-RoBERTa</text>
               <rect class="tc-ink" x="160" y="74" width="525" height="11"/>
-              <rect class="tc-halo" x="689" y="72" width="48" height="15"/>
-              <text class="tc-ink tc-mono" x="693" y="84" font-size="12">93.7%</text>
-              <rect class="tc-sig-bar" x="160" y="89" width="276" height="11"/>
-              <line class="tc-whisker" x1="410" y1="94.5" x2="461" y2="94.5"/>
-              <line class="tc-whisker" x1="410" y1="90.5" x2="410" y2="98.5"/>
-              <line class="tc-whisker" x1="461" y1="90.5" x2="461" y2="98.5"/>
-              <circle class="tc-seed" cx="465.1" cy="94.5" r="2.6"/>
-              <circle class="tc-seed" cx="416.9" cy="94.5" r="2.6"/>
-              <circle class="tc-seed" cx="424.7" cy="94.5" r="2.6"/>
-              <rect class="tc-halo" x="470" y="87" width="102" height="15"/>
-              <text class="tc-sig tc-mono" x="474" y="99" font-size="12">0.492 ± 0.046</text>
+              <rect class="tc-halo" x="689" y="72" width="108" height="15"/>
+              <text class="tc-ink tc-mono" x="693" y="84" font-size="12">0.938 ± 0.005</text>
+              <rect class="tc-sig-bar" x="160" y="89" width="290" height="11"/>
+              <circle class="tc-seed" cx="446.7" cy="94.5" r="2.6"/>
+              <circle class="tc-seed" cx="446.2" cy="94.5" r="2.6"/>
+              <circle class="tc-seed" cx="455.7" cy="94.5" r="2.6"/>
+              <rect class="tc-halo" x="468" y="87" width="102" height="15"/>
+              <text class="tc-sig tc-mono" x="472" y="99" font-size="12">0.517 ± 0.010</text>
 
-              <!-- mBERT: News 93.3% (522px) | Taglish 0.544 ± 0.021 (305px, whiskers 453..476) -->
-              <text class="tc-ink" x="8" y="131" font-size="13">mBERT</text>
+              <!-- RoBERTa-Tagalog: macro-F1, news then Taglish; dots are the three seeds -->
+              <text class="tc-ink" x="8" y="131" font-size="13">RoBERTa-Tagalog</text>
               <rect class="tc-ink" x="160" y="114" width="522" height="11"/>
-              <rect class="tc-halo" x="686" y="112" width="48" height="15"/>
-              <text class="tc-ink tc-mono" x="690" y="124" font-size="12">93.3%</text>
-              <rect class="tc-sig-bar" x="160" y="129" width="305" height="11"/>
-              <line class="tc-whisker" x1="453" y1="134.5" x2="476" y2="134.5"/>
-              <line class="tc-whisker" x1="453" y1="130.5" x2="453" y2="138.5"/>
-              <line class="tc-whisker" x1="476" y1="130.5" x2="476" y2="138.5"/>
-              <circle class="tc-seed" cx="470.4" cy="134.5" r="2.6"/>
-              <circle class="tc-seed" cx="451.3" cy="134.5" r="2.6"/>
-              <circle class="tc-seed" cx="472.1" cy="134.5" r="2.6"/>
-              <rect class="tc-halo" x="481" y="127" width="102" height="15"/>
-              <text class="tc-sig tc-mono" x="485" y="139" font-size="12">0.544 ± 0.021</text>
+              <rect class="tc-halo" x="686" y="112" width="108" height="15"/>
+              <text class="tc-ink tc-mono" x="690" y="124" font-size="12">0.932 ± 0.003</text>
+              <rect class="tc-sig-bar" x="160" y="129" width="276" height="11"/>
+              <circle class="tc-seed" cx="465.2" cy="134.5" r="2.6"/>
+              <circle class="tc-seed" cx="417.0" cy="134.5" r="2.6"/>
+              <circle class="tc-seed" cx="424.9" cy="134.5" r="2.6"/>
+              <rect class="tc-halo" x="474" y="127" width="102" height="15"/>
+              <text class="tc-sig tc-mono" x="478" y="139" font-size="12">0.492 ± 0.046</text>
 
-              <!-- TF-IDF baseline (1 run): News 93.0% (521px) | Taglish 0.534 (299px, deterministic) -->
+              <!-- TF-IDF baseline: one deterministic run -->
               <text class="tc-muted" x="8" y="171" font-size="13">TF-IDF (1 run)</text>
-              <rect class="tc-base-ink" x="160" y="154" width="521" height="11"/>
-              <rect class="tc-halo" x="685" y="152" width="48" height="15"/>
-              <text class="tc-muted tc-mono" x="689" y="164" font-size="12">93.0%</text>
+              <rect class="tc-base-ink" x="160" y="154" width="518" height="11"/>
+              <rect class="tc-halo" x="682" y="152" width="48" height="15"/>
+              <text class="tc-muted tc-mono" x="686" y="164" font-size="12">0.924</text>
               <rect class="tc-base-sig-bar" x="160" y="169" width="299" height="11"/>
               <rect class="tc-halo" x="464" y="167" width="46" height="15"/>
               <text class="tc-muted tc-mono" x="468" y="179" font-size="12">0.534</text>
-
               <!-- Axis tick labels -->
               <text class="tc-muted tc-mono" x="160" y="199" text-anchor="middle" font-size="12">0.00</text>
               <text class="tc-muted tc-mono" x="300" y="199" text-anchor="middle" font-size="12">0.25</text>
@@ -266,10 +256,68 @@
               <text class="tc-muted tc-mono" x="580" y="199" text-anchor="middle" font-size="12">0.75</text>
               <text class="tc-muted tc-mono" x="720" y="199" text-anchor="middle" font-size="12">1.00</text>
             </svg>
+            <svg class="tsek-chart tsek-tall" viewBox="0 0 330 262" role="img" aria-label="Bar chart of macro-F1 on news and on Taglish posts. mBERT 0.928 and 0.544, XLM-RoBERTa 0.938 and 0.517, RoBERTa-Tagalog 0.932 and 0.492, TF-IDF baseline 0.924 and 0.534. Dots show each training seed on Taglish: mBERT 0.554, 0.520, 0.557; XLM-RoBERTa 0.512, 0.511, 0.528; RoBERTa-Tagalog 0.545, 0.459, 0.473.">
+              <defs>
+                <pattern id="tsek-hatch-sig-tall" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect x="0" y="0" width="6" height="6" class="tc-sig-bg"/>
+                  <line x1="3" y1="0" x2="3" y2="6" class="tc-sig-stripe" stroke-width="2"/>
+                </pattern>
+                <pattern id="tsek-hatch-base-tall" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect x="0" y="0" width="6" height="6" class="tc-base-sig-bg"/>
+                  <line x1="3" y1="0" x2="3" y2="6" class="tc-base-sig-stripe" stroke-width="1.5"/>
+                </pattern>
+              </defs>
+              <line class="tc-grid" x1="76.5" y1="4" x2="76.5" y2="238" stroke-width="1" stroke-dasharray="3 3"/>
+              <line class="tc-grid" x1="149.0" y1="4" x2="149.0" y2="238" stroke-width="1" stroke-dasharray="3 3"/>
+              <line class="tc-grid" x1="221.5" y1="4" x2="221.5" y2="238" stroke-width="1" stroke-dasharray="3 3"/>
+              <line class="tc-grid" x1="294.0" y1="4" x2="294.0" y2="238" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect class="tc-halo" x="7" y="6" width="130" height="17"/>
+              <text class="tc-ink" x="9" y="19" font-size="13.5">mBERT</text>
+              <rect class="tc-ink" x="4" y="24" width="269.1" height="12"/>
+              <text class="tc-ink tc-mono" x="277.1" y="34.5" font-size="12">0.928</text>
+              <rect class="tc-sig-bar" x="4" y="39" width="157.7" height="12"/>
+              <circle class="tc-seed" cx="164.7" cy="45" r="2.6"/>
+              <circle class="tc-seed" cx="154.8" cy="45" r="2.6"/>
+              <circle class="tc-seed" cx="165.5" cy="45" r="2.6"/>
+              <rect class="tc-halo" x="171.5" y="38" width="99" height="14"/>
+              <text class="tc-sig tc-mono" x="173.5" y="49.5" font-size="12">0.544 ± 0.021</text>
+              <rect class="tc-halo" x="7" y="64" width="130" height="17"/>
+              <text class="tc-ink" x="9" y="77" font-size="13.5">XLM-RoBERTa</text>
+              <rect class="tc-ink" x="4" y="82" width="271.9" height="12"/>
+              <text class="tc-ink tc-mono" x="279.9" y="92.5" font-size="12">0.938</text>
+              <rect class="tc-sig-bar" x="4" y="97" width="150.0" height="12"/>
+              <circle class="tc-seed" cx="152.5" cy="103" r="2.6"/>
+              <circle class="tc-seed" cx="152.2" cy="103" r="2.6"/>
+              <circle class="tc-seed" cx="157.1" cy="103" r="2.6"/>
+              <rect class="tc-halo" x="164.9" y="96" width="99" height="14"/>
+              <text class="tc-sig tc-mono" x="166.9" y="107.5" font-size="12">0.517 ± 0.010</text>
+              <rect class="tc-halo" x="7" y="122" width="130" height="17"/>
+              <text class="tc-ink" x="9" y="135" font-size="13.5">RoBERTa-Tagalog</text>
+              <rect class="tc-ink" x="4" y="140" width="270.3" height="12"/>
+              <text class="tc-ink tc-mono" x="278.3" y="150.5" font-size="12">0.932</text>
+              <rect class="tc-sig-bar" x="4" y="155" width="142.7" height="12"/>
+              <circle class="tc-seed" cx="162.1" cy="161" r="2.6"/>
+              <circle class="tc-seed" cx="137.1" cy="161" r="2.6"/>
+              <circle class="tc-seed" cx="141.2" cy="161" r="2.6"/>
+              <rect class="tc-halo" x="168.1" y="154" width="99" height="14"/>
+              <text class="tc-sig tc-mono" x="170.1" y="165.5" font-size="12">0.492 ± 0.046</text>
+              <rect class="tc-halo" x="7" y="180" width="130" height="17"/>
+              <text class="tc-muted" x="9" y="193" font-size="13.5">TF-IDF (1 run)</text>
+              <rect class="tc-base-ink" x="4" y="198" width="268.0" height="12"/>
+              <text class="tc-muted tc-mono" x="276.0" y="208.5" font-size="12">0.924</text>
+              <rect class="tc-base-sig-bar" x="4" y="213" width="154.9" height="12"/>
+              <rect class="tc-halo" x="164.9" y="212" width="40" height="14"/>
+              <text class="tc-muted tc-mono" x="166.9" y="223.5" font-size="12">0.534</text>
+              <line class="tc-ref" x1="158.9" y1="36" x2="158.9" y2="238"/>
+              <line class="tc-axis" x1="4" y1="4" x2="4" y2="238" stroke-width="1.2"/>
+              <text class="tc-muted tc-mono" x="4.0" y="254" font-size="12" text-anchor="start">0</text>
+              <text class="tc-muted tc-mono" x="149.0" y="254" font-size="12" text-anchor="middle">0.50</text>
+              <text class="tc-muted tc-mono" x="294.0" y="254" font-size="12" text-anchor="middle">1.00</text>
+            </svg>
           </div>
           <figcaption class="fig-cap">
-            <b>Fig. 01. Domain shift erases transformer gains over a simple bag-of-words baseline.</b>
-            Zero-baseline horizontal bars compare held-out news accuracy (solid dark, n = 3,798) with external Taglish macro-F1 (hatched vermilion, n = 245, κ = 0.9246); dots mark the 3 individual training seeds and whiskers mark ±1 SD across them (spread, not a confidence interval), while the dashed vertical reference line marks the single-run TF-IDF Taglish baseline (0.534). Mounted on a light paper mat in dark mode.
+            <b>Fig. 01. Every model drops by about 0.4 on Taglish, and none clearly beats the simple TF-IDF baseline.</b>
+            Macro-F1 averages the score for credible and not-credible posts, so a model cannot do well by favoring one of them. The dashed line marks TF-IDF on Taglish.
           </figcaption>
         </figure>
 
@@ -279,17 +327,19 @@
           <table class="tbl">
             <thead>
               <tr>
-                <th>Model (3-seed mean)</th>
-                <th class="num">News Acc.</th>
-                <th class="num">Taglish F1</th>
-                <th class="num">News ECE (scaled)</th>
-                <th class="num">Taglish ECE (scaled)</th>
+                <th>Model</th>
+                <th class="num">News accuracy</th>
+                <th class="num">News macro-F1</th>
+                <th class="num">Taglish macro-F1</th>
+                <th class="num">News calibration error*</th>
+                <th class="num">Taglish calibration error*</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>mBERT</td>
                 <td class="num">93.3%</td>
+                <td class="num">0.928</td>
                 <td class="num win">0.544</td>
                 <td class="num win">0.013</td>
                 <td class="num">0.235</td>
@@ -297,6 +347,7 @@
               <tr>
                 <td>XLM-RoBERTa</td>
                 <td class="num win">94.3%</td>
+                <td class="num win">0.938</td>
                 <td class="num">0.517</td>
                 <td class="num">0.017</td>
                 <td class="num">0.394</td>
@@ -304,13 +355,15 @@
               <tr>
                 <td>RoBERTa-Tagalog</td>
                 <td class="num">93.7%</td>
+                <td class="num">0.932</td>
                 <td class="num">0.492</td>
                 <td class="num">0.016</td>
                 <td class="num win">0.184</td>
               </tr>
               <tr class="baseline">
-                <td>TF-IDF baseline (128w, 1 run)</td>
+                <td>TF-IDF baseline (1 run)</td>
                 <td class="num">93.0%</td>
+                <td class="num">0.924</td>
                 <td class="num">0.534</td>
                 <td class="num">—</td>
                 <td class="num">—</td>
@@ -319,20 +372,22 @@
           </table>
         </div>
         <p class="tbl-note">
-          Paired McNemar significance (Holm-corrected, seed 42): no transformer pair differs significantly on formal news accuracy; on Taglish accuracy (n = 245), RoBERTa-Tagalog is statistically indistinguishable from TF-IDF (Holm p = 0.4050) and from mBERT (Holm p = 0.1067), while XLM-RoBERTa is significantly worse than TF-IDF (Holm p = 0.0041; mBERT vs. TF-IDF was not separately McNemar-tested). Counterfactual negation retraining restored short-assertion negation flips (0/3 to 2/3–3/3) without moving past the ~0.60 Taglish ROC-AUC ceiling.
+          For the transformers, accuracy and macro-F1 are means over three seeds; TF-IDF is one run. *Calibration error (ECE, 15 bins, after temperature scaling) is from seed 42 only; lower is better.</p>
+        <p class="tbl-note">Significance tests (McNemar, Holm-corrected, seed 42): no statistically significant difference between any two transformers on news accuracy. On Taglish accuracy, RoBERTa-Tagalog is not distinguishable from TF-IDF (p = 0.4050) or mBERT (p = 0.1067), and XLM-RoBERTa is worse than TF-IDF (p = 0.0041). mBERT was not tested against TF-IDF. Two team members labeled all 300 collected posts separately, 245 of them Taglish, and agreed on 96.7% (κ = 0.9246).</p>
+        <p class="tbl-note">Retraining with negated examples fixed 2 to 3 of 3 short negation tests (0 of 3 before), but Taglish ROC-AUC stayed near 0.60.
         </p>
       </section>
 
         <section class="art-sec">
-          <h2>Calibration &amp; Phrase Attribution Diagnostics</h2>
+          <h2>Confidence &amp; What Drives the Predictions</h2>
 
           <figure class="fig-plate fig-raster">
             <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable calibration figure">
-              <img src="../assets/images/tsektxt/fig4_calibration_reliability_v2.png" alt="Reliability diagrams comparing raw and temperature-scaled calibration error on internal news versus external Taglish-245 posts across RoBERTa-Tagalog, mBERT, and XLM-RoBERTa" width="3504" height="2279" loading="lazy">
+              <img src="../assets/images/tsektxt/fig4_calibration_news_vs_taglish.png" alt="Model confidence against the share actually right, for three models. On news the largest dots sit on the line where confidence equals accuracy. On Taglish the largest squares sit well below it: at about 95 percent confidence, mBERT is right 66 percent of the time, XLM-RoBERTa 52 percent and RoBERTa-Tagalog 77 percent." width="2080" height="950" loading="lazy">
             </div>
             <figcaption class="fig-cap">
-              <b>Fig. 02. News-fitted temperature scaling halves in-domain calibration error while leaving Taglish severely miscalibrated.</b>
-              Reliability diagrams across 15 confidence bins show ECE-15 dropping to 0.013–0.017 on held-out news (top) yet staying at 0.184–0.394 on external Taglish posts (bottom) when freezing validation temperature T. With only 245 Taglish posts, single bins on the bottom row swing widely. <a href="../assets/images/tsektxt/fig4_calibration_reliability_v2.png" class="u-link">Full-size figure</a>
+              <b>Fig. 02. On news, the models are about as sure as they should be. On Taglish, they are far too sure.</b>
+              Bigger marks hold more posts; the small ones rest on a handful and swing widely. The numbers above each panel are calibration error before and after temperature scaling, which was tuned on news only (seed 42). <a href="../assets/images/tsektxt/fig4_calibration_news_vs_taglish.png" class="u-link">Full-size figure</a>
             </figcaption>
           </figure>
 
@@ -351,9 +406,9 @@
           <section class="art-sec">
             <h2>Known Limits</h2>
             <ul class="prose-list">
-              <li><strong>Publisher-level proxy labels:</strong> Training labels follow the credibility of the publishing site rather than claim-level fact-checking, so classifiers learn outlet style shortcuts.</li>
-              <li><strong>Poor out-of-domain transfer and calibration:</strong> No fine-tuned model clearly improves on the 0.534 TF-IDF baseline on Taglish election posts (mBERT 0.544 ± 0.021; XLM-RoBERTa 0.517 ± 0.010; RoBERTa-Tagalog 0.492 ± 0.046), and confidence scores remain poorly calibrated under domain shift.</li>
-              <li><strong>Local demo only:</strong> The FastAPI + Next.js two-layer screening interface runs locally and is not deployed as a public fact-checking service.</li>
+              <li><strong>Labels follow the publisher:</strong> Training articles are labeled by the site that published them, not by checking each claim, so the models can learn a site's writing style instead.</li>
+              <li><strong>Not usable on Taglish posts:</strong> Scores are low and the confidence values cannot be trusted there.</li>
+              <li><strong>Local demo only:</strong> The FastAPI and Next.js demo runs on one computer. It is not a public fact-checking service.</li>
             </ul>
           </section>
 
@@ -362,7 +417,7 @@
             <div class="errata-box">
               <span class="mono">POST-DEFENSE AUDIT · 2026-12-06 TO 2026-12-08</span>
               <p>
-                A post-defense forensic audit found that the earlier v1 models had been trained with <strong>3,005 reversed source labels</strong> and non-grouped near-duplicate splits. Our 4-person thesis team corrected every inverted label, clustered exact and fuzzy duplicates before splitting atomically into 17,739 train / 3,802 validation / 3,798 test records (25,339 kept), retrained all three models across three seeds, republished corrected weights to Hugging Face, and replaced every v1 table and figure.
+                After the defense, an audit found that the first models had been trained with <strong>3,005 reversed source labels</strong> and with near-duplicate articles on both sides of the train/test split. Our team corrected every reversed label, grouped duplicates before splitting into 17,739 train / 3,802 validation / 3,798 test records (25,339 kept), retrained all three models across three seeds, republished corrected weights to Hugging Face, and replaced every v1 table and figure.
               </p>
             </div>
           </section>

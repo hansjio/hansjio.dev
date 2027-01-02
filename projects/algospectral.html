@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AlgoSpectral — Hans Jio Arca</title>
-  <meta name="description" content="Fail-closed startup reconciliation, centralized risk layer, and survivorship-bias backtest audit for an Interactive Brokers paper-trading system.">
+  <meta name="description" content="Fail-closed startup reconciliation, centralized risk layer, and backtest bias checks for an Interactive Brokers paper-trading system.">
   <meta name="author" content="Hans Jio Arca">
   <link rel="canonical" href="https://hansjio.dev/projects/algospectral.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hansjio.dev/projects/algospectral.html">
   <meta property="og:title" content="AlgoSpectral — Hans Jio Arca">
-  <meta property="og:description" content="Fail-closed startup reconciliation, centralized risk layer, and survivorship-bias backtest audit for an Interactive Brokers paper-trading system.">
+  <meta property="og:description" content="Fail-closed startup reconciliation, centralized risk layer, and backtest bias checks for an Interactive Brokers paper-trading system.">
   <meta property="og:image" content="https://hansjio.dev/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AlgoSpectral — Hans Jio Arca">
-  <meta name="twitter:description" content="Fail-closed startup reconciliation, centralized risk layer, and survivorship-bias backtest audit for an Interactive Brokers paper-trading system.">
+  <meta name="twitter:description" content="Fail-closed startup reconciliation, centralized risk layer, and backtest bias checks for an Interactive Brokers paper-trading system.">
   <meta name="twitter:image" content="https://hansjio.dev/og-card.png">
   <meta name="twitter:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "AlgoSpectral",
-  "description": "Fail-closed startup reconciliation, centralized risk layer, and survivorship-bias backtest audit for an Interactive Brokers paper-trading system.",
+  "description": "Fail-closed startup reconciliation, centralized risk layer, and backtest bias checks for an Interactive Brokers paper-trading system.",
   "url": "https://hansjio.dev/projects/algospectral.html",
   "mainEntityOfPage": "https://hansjio.dev/projects/algospectral.html",
   "image": "https://hansjio.dev/og-card.png",
@@ -67,7 +67,7 @@
       </div>
       <nav class="site-nav" aria-label="Primary">
         <a href="../index.html" aria-current="true">Home</a>
-        <a href="../notes/index.html">Journal</a>
+        <a href="../notes/index.html">Notes</a>
         <a href="../about.html">About</a>
         <span class="nav-sep" aria-hidden="true"></span>
         <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
@@ -88,7 +88,7 @@
           <span class="status-tag">Contract · Paper-Only · Closed Source · Sole Contractor</span>
           <h1>AlgoSpectral</h1>
           <p class="article-lede">
-            An autonomous paper-trading system for US and Hong Kong equities that refuses to place an order until its own ledger agrees with the broker's records.
+            An automated paper-trading system for US and Hong Kong stocks and ETFs that refuses to place an order until its own ledger agrees with the broker's records.
           </p>
           <dl class="meta-strip">
             <div>
@@ -124,7 +124,7 @@
           <section class="art-sec">
             <h2>Fail-Closed Startup Gate</h2>
             <p>
-              Instead of reading broker state and mutating local records in one pass, the startup path runs read-only checks first: (1) fetch broker positions, open orders, and fills; (2) verify permanent broker order IDs (<code>permId</code>) rather than temporary session <code>orderId</code> values; (3) confirm every open position carries a linked type-2 grouped exit stop; and (4) commit missed fills and daily realized loss caps in one atomic SQLite transaction. Any unproven state halts startup with zero orders sent.
+              Instead of reading broker state and mutating local records in one pass, the startup path runs read-only checks first: (1) fetch broker positions, open orders, and fills; (2) verify permanent broker order IDs (<code>permId</code>) rather than temporary session <code>orderId</code> values; (3) confirm every open position has a protective stop linked to it at the broker; and (4) commit missed fills and daily realized loss caps in one atomic SQLite transaction. If any check fails, startup halts and no orders are sent.
             </p>
           </section>
         </div>
@@ -134,9 +134,9 @@
             <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable startup reconciliation gate diagram">
             <div class="chart-head">
               <div class="chart-title">Fail-closed startup reconciliation gate · verify before arming</div>
-              <div class="chart-sub">Active fault path highlights solid; switch synthetic startup conditions below</div>
+              <div class="chart-sub">The solid line is the path taken. Pick a startup case below to change it.</div>
             </div>
-            <svg class="gate-svg-wide" viewBox="0 10 900 250" role="img" aria-label="Orthogonal flowchart: broker snapshot and SQLite records pass three sequential checks (permId match, grouped type-2 stop, atomic loss cap) leading to Armed, or halt on any failure with zero orders sent.">
+            <svg class="gate-svg-wide" viewBox="0 10 900 250" role="img" aria-label="Orthogonal flowchart: broker snapshot and SQLite records pass three sequential checks (permId match, linked stop, saved loss cap) leading to Armed, or halt on any failure with zero orders sent.">
               <path class="gate-wire gate-again" d="M820 226 V246 H16 V62 H30 M16 174 H30"/>
               <path class="gate-wire-fail" d="M294 118 V198 H738 M464 118 V198 M634 118 V198"/>
 
@@ -163,7 +163,7 @@
               <text class="gate-mono" x="294" y="130" text-anchor="middle">match?</text>
 
               <polygon class="gate-node" points="464,86 510,118 464,150 418,118"/>
-              <text class="gate-title" x="464" y="114" text-anchor="middle">type-2</text>
+              <text class="gate-title" x="464" y="114" text-anchor="middle">linked</text>
               <text class="gate-mono" x="464" y="130" text-anchor="middle">stop?</text>
 
               <polygon class="gate-node" points="634,86 680,118 634,150 588,118"/>
@@ -222,18 +222,18 @@
           </div>
             <figcaption class="fig-cap">
               <b>Fig. 01. One mismatch between broker and local records halts startup with zero orders sent.</b>
-              Simplified synthetic model: every check must pass in order to reach Armed, and any "no" routes to Halt until the next snapshot is read. No client symbols, account IDs, or production code are shown.
+              Simplified, with made-up values. Every check must pass to reach Armed; any "no" goes to Halt until the next snapshot is read.
             </figcaption>
           </figure>
 
           <div class="gate-inspect-band">
             <div>
               <fieldset class="fault-controls">
-                <legend>Inspect a synthetic startup condition</legend>
+                <legend>Pick a startup case (made-up values)</legend>
                 <div class="fault-options">
                   <label><input type="radio" name="gate-case" value="match" autocomplete="off">All match</label>
-                  <label><input type="radio" name="gate-case" value="id" autocomplete="off" checked>Legacy orderId in permId</label>
-                  <label><input type="radio" name="gate-case" value="stop" autocomplete="off">Missing type-2 stop</label>
+                  <label><input type="radio" name="gate-case" value="id" autocomplete="off" checked>Temporary ID saved as permanent</label>
+                  <label><input type="radio" name="gate-case" value="stop" autocomplete="off">Missing stop</label>
                 </div>
               </fieldset>
 
@@ -244,10 +244,10 @@
             </div>
 
             <div class="tbl-wrap" tabindex="0" role="region" aria-label="Startup condition comparison table">
-              <table class="tbl" aria-label="Synthetic local record compared with broker snapshot">
+              <table class="tbl" aria-label="Made-up local record compared with broker snapshot">
                 <thead>
                   <tr>
-                    <th>Field (Synthetic Example)</th>
+                    <th>Field (made-up example)</th>
                     <th>Local SQLite</th>
                     <th>Broker Snapshot</th>
                   </tr>
@@ -270,8 +270,8 @@
                   </tr>
                   <tr>
                     <td>Protective stop</td>
-                    <td class="mono">40 @ 112.00, type 2</td>
-                    <td class="mono"><span id="broker-stop">40 @ 112.00, type 2</span></td>
+                    <td class="mono">40 @ 112.00</td>
+                    <td class="mono"><span id="broker-stop">40 @ 112.00</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -283,7 +283,7 @@
           <section class="art-sec">
             <h2>Backtest &amp; Bias Audit (Not Live Results)</h2>
         <p>
-          All figures below are historical backtests net of modeled commissions, Hong Kong stamp duty, and slippage, not live capital performance. Testing the headline in-sample run against separate historical constituent lists and multiple-testing checks showed how fragile apparent backtest alpha is once assumptions tighten.
+          These are backtests, not live results. They include modeled commissions, Hong Kong stamp duty, and slippage. The bots had a smoother ride than simply holding SPY but earned slightly less per year, and stricter tests weakened the result further.
         </p>
 
         <div class="tbl-wrap" tabindex="0" role="region" aria-label="Backtest results table">
@@ -307,13 +307,13 @@
                 <td>SPY benchmark (same 15-year window)</td>
                 <td class="num">0.92</td>
                 <td class="num">33.7%</td>
-                <td class="num">14.8%</td>
+                <td class="num win">14.8%</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="tbl-note">
-          <strong>Separate bias &amp; multiple-testing checks:</strong> In a separate sensitivity test using month-by-month historical S&amp;P constituent lists (2011–2026 and 2000–2011) with different settings, doubled modeled costs, and a different instrument universe, annualized returns roughly halved (and flattened across 2000–2011). Because universe, settings, and cost assumptions also changed, that test does not isolate survivorship bias alone. Separately, a multiple-testing check across 413 tested variants found 0 of 16 Sharpe ratios surviving correction; no market edge is claimed.
+          <strong>Stricter tests:</strong> Replacing the 30 hand-picked instruments with the S&amp;P stocks listed in each month, in a run with other settings and doubled costs, cut yearly returns by about half for 2011–2026 and left them near zero for 2000–2011. That list also leaves out ETFs, Hong Kong stocks, and failed companies, so this test cannot say how much of the gap comes from hindsight in picking the 30. Separately, none of the 16 Sharpe ratios checked held up after correcting for the 413 variants tried.
         </p>
       </section>
 
@@ -321,9 +321,9 @@
             <h2>Known Limits</h2>
             <ul class="prose-list">
               <li><strong>Paper trading only:</strong> The system has never managed live capital.</li>
-              <li><strong>No proven market edge:</strong> A separate sensitivity test on historical S&amp;P constituent lists (also changing settings, universe, and modeled costs) roughly halved annualized returns, and zero Sharpe ratios survived multiple-testing correction across 413 variants.</li>
-              <li><strong>Scope of reconciliation:</strong> Matching broker records proves ledger agreement at startup; it does not improve strategy returns or prevent overnight gap slippage.</li>
-              <li><strong>Closed client source:</strong> Built under contract for a private client; no production code, client details, or live account records are public.</li>
+              <li><strong>No proven market edge:</strong> The stricter tests here give no evidence that the bots beat holding SPY.</li>
+              <li><strong>What the startup check covers:</strong> It shows that the records agree. It does not improve returns or protect against overnight price gaps.</li>
+              <li><strong>Private code:</strong> Built under contract, so the code and client details are not public.</li>
             </ul>
           </section>
         </div>
@@ -335,7 +335,7 @@
               <summary>System components &amp; engineering test coverage</summary>
               <div class="appendix-body">
                 <dl class="meta-dl">
-                  <dt>Instruments</dt><dd>100 equities (70 US, 30 Hong Kong); 6 daily strategy bots (1 intraday bot on hold)</dd>
+                  <dt>Instruments</dt><dd>100 stocks and ETFs (70 US, 30 Hong Kong); 6 daily strategy bots (1 intraday bot on hold)</dd>
                   <dt>Operator tooling</dt><dd>Next.js plain-language decision console + read-only after-close Telegram summary bot</dd>
                   <dt>Test suite</dt><dd>3,000+ Python tests and 1,300+ console tests across 2,400+ commits</dd>
                   <dt>Workflow</dt><dd>Directed AI coding agents from written specs, deterministic test gates, and independent cross-family review</dd>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stopping Bellhop After 0/328 Real Bot PRs — Hans Jio Arca</title>
-  <meta name="description" content="Field note on setting a pre-registered 1% prevalence bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
+  <meta name="description" content="Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
   <meta name="author" content="Hans Jio Arca">
   <link rel="canonical" href="https://hansjio.dev/notes/bellhop-zero-pilot.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hansjio.dev/notes/bellhop-zero-pilot.html">
   <meta property="og:title" content="Stopping Bellhop After 0/328 Real Bot PRs — Hans Jio Arca">
-  <meta property="og:description" content="Field note on setting a pre-registered 1% prevalence bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
+  <meta property="og:description" content="Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
   <meta property="og:image" content="https://hansjio.dev/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stopping Bellhop After 0/328 Real Bot PRs — Hans Jio Arca">
-  <meta name="twitter:description" content="Field note on setting a pre-registered 1% prevalence bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
+  <meta name="twitter:description" content="Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
   <meta name="twitter:image" content="https://hansjio.dev/og-card.png">
   <meta name="twitter:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="citation_title" content="Stopping Bellhop after 0/328 real bot pull requests">
@@ -36,7 +36,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Stopping Bellhop after 0/328 real bot pull requests",
-  "description": "Field note on setting a pre-registered 1% prevalence bar before launching Bellhop and parking the tool after scanning 328 bot PRs.",
+  "description": "Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.",
   "url": "https://hansjio.dev/notes/bellhop-zero-pilot.html",
   "mainEntityOfPage": "https://hansjio.dev/notes/bellhop-zero-pilot.html",
   "image": "https://hansjio.dev/og-card.png",
@@ -57,7 +57,7 @@
   "isPartOf": {
     "@type": "Blog",
     "@id": "https://hansjio.dev/notes/index.html#blog",
-    "name": "Hans Jio Arca — Journal",
+    "name": "Hans Jio Arca — Notes",
     "url": "https://hansjio.dev/notes/index.html"
   }
 }
@@ -75,7 +75,7 @@
       </div>
       <nav class="site-nav" aria-label="Primary">
         <a href="../index.html">Home</a>
-        <a href="index.html" aria-current="true">Journal</a>
+        <a href="index.html" aria-current="true">Notes</a>
         <a href="../about.html">About</a>
         <span class="nav-sep" aria-hidden="true"></span>
         <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme">
@@ -89,7 +89,7 @@
     </header>
 
     <main id="main">
-      <a href="index.html" class="back-link">← Journal</a>
+      <a href="index.html" class="back-link">← Notes</a>
 
       <div class="page-band split-frame split-essay grid-essay">
         <div class="page-divider" aria-hidden="true"></div>
@@ -105,13 +105,13 @@
               After tuning Bellhop to catch 55 of 55 planted test-cheating patterns with zero false alarms across 5,100 open-source commits, the default impulse was to announce a v1.0 launch and push for stars.
             </p>
             <p>
-              Before running the field pilot on <a href="../projects/bellhop.html" class="u-link">Bellhop</a>, I wrote down a single numeric threshold: if fewer than 1% of real automated bot pull requests contained a confirmed build cheat, I would park the launch instead of spending months maintaining a solution to an unverified problem.
+              Before running the field pilot on <a href="../projects/bellhop.html" class="u-link">Bellhop</a>, I wrote down one number: if fewer than 1% of real automated bot pull requests contained a confirmed cheat, I would park the launch. I did not want to spend months maintaining a fix for a problem I had not confirmed.
             </p>
             <p>
-              Scanning 328 real bot pull requests returned zero confirmed cheats. Fixing the 6 false positives from the 1,600-commit tuning batch had already proven the static engine could stay quiet. What the pilot showed was that explicit diff-level build sabotage was too rare in that sample to justify public marketing.
+              The scan of 328 real bot pull requests confirmed zero cheats. The earlier tests had shown that the rules catch planted cheats and stay quiet on the commits I tuned them on. The pilot answered a different question: in that sample, cheating was too rare to justify a launch.
             </p>
             <p>
-              Leaving the MIT repository online with the null result documented honestly is a better outcome than shipping hype. Writing the stop threshold down before looking at the pilot data removed almost all hesitation once the numbers came back.
+              The code is still public, with the zero written down next to it. Because I had set the number before looking at the data, the result decided it.
             </p>
           </section>
         </article>
