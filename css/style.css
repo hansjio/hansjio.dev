@@ -332,8 +332,8 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 @media screen and (min-width: 1080px) {
   .grid-two {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    column-gap: 52px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
     align-items: start;
   }
 }
@@ -500,15 +500,11 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   line-height: 1.58;
 }
 
-/* Full Journal Ledger (notes/index.html) */
-.journal-index {
-  max-width: 52rem;
-}
-
+/* Full notes list (notes/index.html) */
 .log-row {
   display: grid;
-  grid-template-columns: 124px minmax(0, 1fr);
-  gap: 8px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 48px;
   padding: 24px 0;
   border-bottom: 1px solid var(--rule);
   align-items: baseline;
@@ -521,6 +517,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 }
 
 .log-title {
+  margin-top: 4px;
   font-size: var(--fs-h3);
   font-weight: 600;
   line-height: 1.32;
@@ -528,7 +525,6 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 }
 
 .log-gloss {
-  margin-top: 8px;
   font-size: var(--fs-body);
   color: var(--muted);
   line-height: 1.62;
@@ -581,6 +577,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 .article-lede {
   margin-top: 14px;
   max-width: 64ch;
+  text-wrap: pretty;
   font-size: 1.125rem;
   color: var(--muted);
   line-height: 1.6;
@@ -592,8 +589,8 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   padding-top: 18px;
   border-top: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px 48px;
 }
 
 .meta-strip dt {
@@ -931,7 +928,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 .screen-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px 48px;
   margin-top: 20px;
 }
 
@@ -1019,16 +1016,16 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 
 .errata-box p { font-size: var(--fs-sec); line-height: 1.62; max-width: none; }
 
-/* Long notes split into chapters: a rule, a heading, one line of context, then the content */
-.chapter-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 26px;
-  margin-top: 8px;
-  font-size: var(--fs-sec);
-}
-
-.chapter-nav a {
+/* Long notes: one chapter per subject. Inside a chapter every step puts the explanation on the
+   left and its evidence on the right, on the same center line as .grid-equal and .meta-strip. */
+.glance { padding-top: 24px; }
+.glance > div + div { margin-top: 28px; }
+.glance-name { font-size: var(--fs-h3); font-weight: 600; line-height: 1.32; }
+.glance-name a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px; }
+.glance-pct { margin-top: 10px; font-size: 2.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.glance-text { margin-top: 6px; max-width: 52ch; font-size: var(--fs-sec); color: var(--muted); }
+.glance-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 6px; font-size: var(--fs-sec); }
+.glance-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1037,17 +1034,15 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   text-decoration-color: var(--rule);
   text-underline-offset: 5px;
 }
-
-.chapter-nav a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.glance a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 .chapter {
-  margin-top: 64px;
+  margin-top: 72px;
   padding-top: 24px;
   border-top: 1.5px solid var(--strong);
   scroll-margin-top: 12px;
 }
-
-.chapter-nav + .chapter { margin-top: 24px; }
+.glance + .chapter { margin-top: 28px; }
 
 .chapter > h2 {
   font-size: 1.75rem;
@@ -1055,36 +1050,53 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   margin-bottom: 4px;
 }
 
-.art-sec > .chapter-sub {
-  color: var(--muted);
-  max-width: 80ch;
-}
+.art-sec > .chapter-sub { color: var(--muted); max-width: none; }
 
-.grid-show { margin-top: 26px; }
-.grid-show > .fig-raster { margin: 26px 0 0; }
+.step {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 12px;
+}
+.chapter-sub + .step { margin-top: 20px; }
+.step > div > h3:first-child { margin-top: 0; }
+.step > .fig-raster { margin: 24px 0 0; max-width: none; }
+.step > .bar-fig, .step > .ba, .step > .step-list, .step > div + div { margin-top: 24px; }
 
 @media screen and (min-width: 960px) {
-  .grid-show {
-    display: grid;
-    grid-template-columns: minmax(0, 0.64fr) minmax(0, 1fr);
-    column-gap: 44px;
-    align-items: start;
-  }
-  .grid-show > .fig-raster { margin-top: 4px; max-width: none; }
-  .grid-show .paper-mat { padding: 12px; }
+  .glance > div + div { margin-top: 0; }
+  .step > .fig-raster, .step > .bar-fig, .step > .ba, .step > div + div { margin-top: 0; }
+  .step > .step-list { margin-top: -10px; }
+  .step .paper-mat { padding: 12px; }
 }
 
-/* One square per test question */
-.marks { display: block; margin-top: 8px; }
-.mark-pass { fill: var(--ink); stroke: var(--ink); }
-.mark-miss { fill: none; stroke: var(--signal); stroke-width: 1.5; }
-.mark-score { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-.tbl-marks td, .tbl-changes td { padding-top: 16px; padding-bottom: 16px; }
-.tbl-marks tbody tr + tr, .tbl-changes tbody tr + tr { border-top: 1px solid var(--rule); }
-.tbl-marks th:nth-child(1), .tbl-changes th:nth-child(1) { width: 24%; }
-.tbl-marks th:nth-child(2) { width: 256px; }
-.tbl-changes th:nth-child(n+3) { width: 124px; }
-.tbl-changes td:nth-child(2) { padding-right: 40px; }
+/* Labeled 0-100% bars: the percentage leads, the count always sits beside it */
+.art-sec .bar-title { font-size: var(--fs-h4); font-weight: 600; line-height: 1.4; }
+.art-sec .bar-note { margin-top: 0; font-size: var(--fs-meta); color: var(--muted); }
+.bars { margin-top: 8px; }
+.bars + .bar-title { margin-top: 26px; }
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.25rem 4rem;
+  gap: 5px 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  font-size: var(--fs-sec);
+  line-height: 1.4;
+}
+.bar-sub .bar-label { color: var(--muted); }
+.bar { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 14px; }
+.bar-sub .bar { height: 8px; }
+.bar-track { fill: var(--surface); }
+.bar-fill { fill: var(--ink); }
+.bar-before { fill: var(--bg); stroke: var(--ink); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.bar-pct { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.bar-n { font-size: var(--fs-meta); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Before and after, in words */
+.ba div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.ba div:first-child { padding-top: 0; }
+.ba dt { font-weight: 600; }
 
 /* Collapsible Appendices */
 .appendix-list { margin-top: 14px; border-top: 1px solid var(--rule); }
@@ -1165,13 +1177,13 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 .gate-inspect-band {
   margin-top: 24px;
   display: grid;
-  gap: 20px 44px;
+  gap: 20px 48px;
   align-items: start;
 }
 
 @media screen and (min-width: 960px) {
   .gate-inspect-band {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1523,15 +1535,6 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .gate-svg-tall .gate-title { font-size: 14.5px; }
   .fig-raster img { min-width: 820px; }
   .tbl { min-width: 600px; }
-  /* These two tables stack, so the caveats and the before/after counts stay on screen */
-  .tbl-marks, .tbl-changes { min-width: 0; }
-  .tbl-marks, .tbl-changes, .tbl-marks tbody, .tbl-changes tbody, .tbl-marks tr, .tbl-changes tr, .tbl-marks td, .tbl-changes td { display: block; }
-  .tbl-marks thead, .tbl-changes thead { display: none; }
-  .tbl-marks tbody, .tbl-changes tbody { border-top: 1.5px solid var(--strong); }
-  .tbl-marks tr, .tbl-changes tr { padding: 14px 0; }
-  .tbl-marks td, .tbl-changes td:nth-child(n) { padding: 4px 0; }
-  .tbl-changes td[data-label] { display: inline-block; margin-right: 28px; }
-  .tbl-changes td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
   .screen-grid { grid-template-columns: 1fr; }
   .cred-grid { grid-template-columns: 1fr; }
 }
@@ -1678,7 +1681,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .site-nav,
   .theme-btn,
   .back-link,
-  .chapter-nav,
+  .glance-links,
   .fault-controls,
   .skip-link,
   .page-divider,
@@ -1737,7 +1740,6 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .entry-list, .journal-list { margin-top: 10pt; gap: 12pt; }
   .entry { padding-bottom: 10pt; border-bottom-width: 0.5pt; }
   .log-row { padding: 10pt 0; border-bottom-width: 0.5pt; }
-  .journal-index,
   .entry-desc,
   .article-lede,
   .art-sec p,
@@ -1861,17 +1863,21 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   }
 
   .chapter { margin-top: 18pt; padding-top: 8pt; border-top: 0.75pt solid #000000; }
-  .chapter-nav + .chapter { margin-top: 0; border-top: 0; }
+  .glance + .chapter { margin-top: 10pt; }
   .chapter > h2 { font-size: 15pt; }
-  .chapter-sub { break-after: avoid-page; page-break-after: avoid; }
-  .grid-show, .grid-show > .fig-raster { margin-top: 8pt; }
-  .tbl-marks td, .tbl-changes td { padding-top: 6pt; padding-bottom: 6pt; }
-  .grid-show > .fig-raster img { max-height: 62mm; }
-  .tbl-marks { break-inside: avoid-page; page-break-inside: avoid; }
-  .tbl-changes th:nth-child(n+3) { width: 62pt; }
-  .tbl-changes td:nth-child(2) { padding-right: 18pt; }
-  .mark-pass { fill: #000000; stroke: #000000; }
-  .mark-miss { stroke: #000000; stroke-width: 1; }
+  .chapter-sub { break-inside: avoid-page; break-after: avoid-page; page-break-after: avoid; }
+  .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18pt; }
+  .glance, .step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18pt; align-items: start; }
+  .glance { padding-top: 10pt; }
+  .glance-pct { font-size: 22pt; }
+  .step { margin-top: 12pt; padding-top: 8pt; border-top: 0.5pt solid #999999; break-inside: avoid-page; page-break-inside: avoid; }
+  .glance > div + div, .step > .fig-raster, .step > .bar-fig, .step > .ba, .step > .step-list, .step > div + div { margin-top: 0; }
+  .bars li { grid-template-columns: minmax(0, 1fr) 28pt 38pt; gap: 2pt 6pt; padding: 3pt 0; }
+  .bars .bar { height: 7pt; }
+  .bars .bar-sub .bar { height: 4pt; }
+  .bar-track { fill: #E6E6E6; }
+  .bar-fill { fill: #000000; }
+  .bar-before { fill: #FFFFFF; stroke: #000000; }
 
   /* Never print the site footer alone on a last page. Chromium ignores the footer's
      break-before when <main> began on an earlier page, so drop the wrapper boxes to make

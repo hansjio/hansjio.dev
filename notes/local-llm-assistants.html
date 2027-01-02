@@ -118,19 +118,37 @@
           </dl>
         </header>
 
-        <nav class="chapter-nav" aria-label="On this page">
-          <a href="#law">Law assistant</a>
-          <a href="#sales">Sales assistant</a>
-          <a href="#results">Test results</a>
-          <a href="#changes">What changed the results</a>
-          <a href="#misses">What still goes wrong</a>
+        <nav class="glance grid-equal" aria-label="On this page">
+          <div>
+            <p class="glance-name"><a href="#law">Law assistant</a></p>
+            <p class="glance-pct">86%</p>
+            <p class="glance-text">31 of 36 test questions fully right. It also refused all 10 questions it should refuse.</p>
+            <ul class="glance-links">
+              <li><a href="#law-how">How it works</a></li>
+              <li><a href="#law-results">Test results</a></li>
+              <li><a href="#law-changes">What improved it</a></li>
+              <li><a href="#law-misses">What it still gets wrong</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="glance-name"><a href="#sales">Sales assistant</a></p>
+            <p class="glance-pct">100%</p>
+            <p class="glance-text">13 of 13 test questions right, on a small set I also adjusted it on. That does not prove it is always right.</p>
+            <ul class="glance-links">
+              <li><a href="#sales-how">How it works</a></li>
+              <li><a href="#sales-results">Test results</a></li>
+              <li><a href="#sales-changes">What improved it</a></li>
+              <li><a href="#sales-limits">What is still unproven</a></li>
+            </ul>
+          </div>
         </nav>
 
         <section class="art-sec chapter" id="law">
           <h2>Law assistant</h2>
           <p class="chapter-sub">Finds the right part of the law, then answers only from that text.</p>
-          <div class="grid-show">
+          <div class="step grid-equal" id="law-how">
             <div>
+              <h3>How it works</h3>
               <p>
                 It covers the barangay justice law: 24 sections of Republic Act 7160 (Sections 399 to 422). Staff could ask in English or Tagalog, and it always answers in English.
               </p>
@@ -147,7 +165,7 @@
               </div>
               <figcaption class="fig-cap">
                 <b>Fig. 01. A Tagalog question, an English answer, and the section it cites.</b>
-                The question asks whether you can bring a lawyer to a barangay hearing. This is one question it got right; the test results below show how often it did. The screen is from my own version, cropped to the question and answer, and contains no case records.
+                The question asks whether you can bring a lawyer to a barangay hearing. This is one question it got right; Fig. 03 shows how often it did. The screen is from my own version, cropped to the question and answer, and contains no case records.
               </figcaption>
             </figure>
           </div>
@@ -195,13 +213,141 @@
               The law assistant has to cite a section it was given. The dashed line marks the path to a refusal.
             </figcaption>
           </figure>
+          <div class="step grid-equal" id="law-results">
+            <div>
+              <h3>Test results</h3>
+              <p>
+                I asked it 46 questions: 36 that the law covers and 10 that it does not. A pass needs the right section, the key facts, and an answer in English.
+              </p>
+              <p>
+                It did worse in Tagalog, but 6 questions are too few to say by how much.
+              </p>
+              <p>
+                This is not a true unseen test. The 36 questions came in two sets, 24 in the first and 12 in the second. I wrote the second before making the fixes, but I had already seen its first results, and three of its questions are close to ones in the first.
+              </p>
+            </div>
+            <figure class="bar-fig">
+              <p class="bar-title">The law covers the question</p>
+              <p class="bar-note">Share answered fully right</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="86.1" height="12"/></svg>
+                  <span class="bar-pct">86%</span>
+                  <span class="bar-n">31 of 36</span>
+                </li>
+                <li class="bar-sub">
+                  <span class="bar-label">Asked in English</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="90" height="12"/></svg>
+                  <span class="bar-pct">90%</span>
+                  <span class="bar-n">27 of 30</span>
+                </li>
+                <li class="bar-sub">
+                  <span class="bar-label">Asked in Tagalog</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="66.7" height="12"/></svg>
+                  <span class="bar-pct">67%</span>
+                  <span class="bar-n">4 of 6</span>
+                </li>
+              </ul>
+              <p class="bar-title">The law does not cover the question</p>
+              <p class="bar-note">Share correctly refused</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">10 of 10</span>
+                </li>
+              </ul>
+              <figcaption class="fig-cap">
+                <b>Fig. 03. Right on 86% of covered questions.</b>
+                Each bar runs from 0 to 100%.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="step grid-equal" id="law-changes">
+            <div>
+              <h3>What improved it</h3>
+              <p>
+                <strong>Simpler search.</strong> I first combined keyword search with search by meaning. Dropping the keyword part found the right section more often.
+              </p>
+              <p>
+                <strong>Two more sections.</strong> Giving the model the 6 closest sections instead of 4 put the right one in front of it every time.
+              </p>
+              <p>
+                <strong>Answer first, then decide.</strong> The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question.
+              </p>
+            </div>
+            <figure class="bar-fig">
+              <p class="bar-title">Was the right section given to the model?</p>
+              <p class="bar-note">First set, 24 questions</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">Keyword and meaning, 4 sections</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-before" width="87.5" height="12"/></svg>
+                  <span class="bar-pct">88%</span>
+                  <span class="bar-n">21 of 24</span>
+                </li>
+                <li>
+                  <span class="bar-label">Meaning only, 4 sections</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-before" width="91.7" height="12"/></svg>
+                  <span class="bar-pct">92%</span>
+                  <span class="bar-n">22 of 24</span>
+                </li>
+                <li>
+                  <span class="bar-label">Meaning only, 6 sections</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">24 of 24</span>
+                </li>
+              </ul>
+              <p class="bar-title">Did the answer cite the right section?</p>
+              <p class="bar-note">Second set, 12 questions</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">Before the fixes</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-before" width="75" height="12"/></svg>
+                  <span class="bar-pct">75%</span>
+                  <span class="bar-n">9 of 12</span>
+                </li>
+                <li>
+                  <span class="bar-label">After all the fixes</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="91.7" height="12"/></svg>
+                  <span class="bar-pct">92%</span>
+                  <span class="bar-n">11 of 12</span>
+                </li>
+              </ul>
+              <figcaption class="fig-cap">
+                <b>Fig. 04. Before and after the fixes.</b>
+                Outlined bars are earlier versions; solid bars are the final one. These only check the section. On the stricter check in Fig. 03, the second set scored 83% (10 of 12).
+              </figcaption>
+            </figure>
+          </div>
+          <div class="step grid-equal" id="law-misses">
+            <div>
+              <h3>What it still gets wrong</h3>
+              <p>
+                It missed 5 of the 36 questions the law covers.
+              </p>
+              <p>
+                A real citation can still sit beside a wrong detail. That is why the page shows the section text next to the answer. It is not legal advice.
+              </p>
+            </div>
+            <ul class="prose-list step-list">
+              <li>one wrong refusal</li>
+              <li>one incomplete answer</li>
+              <li>two correct answers that cited a neighbouring section</li>
+              <li>one correct answer that failed the language check because of a Tagalog legal term</li>
+            </ul>
+          </div>
         </section>
 
         <section class="art-sec chapter" id="sales">
           <h2>Sales assistant</h2>
           <p class="chapter-sub">Picks a ready-made report, and the server runs it.</p>
-          <div class="grid-show">
+          <div class="step grid-equal" id="sales-how">
             <div>
+              <h3>How it works</h3>
               <p>
                 An admin can ask something like “Which branch sold the most in the last 7 days?” The model picks one of three read-only reports, and the server runs the query. This is called tool calling. The model never writes SQL.
               </p>
@@ -217,7 +363,7 @@
                 <img src="../assets/images/llm-assistants/sales-assistant-demo.jpg" alt="Sales Assistant screen. The question asks which branch sold the most in the last 7 days. The answer says Central, with sales of 23,370 pesos. Below it is a closed panel labelled Data used: sales summary." width="1392" height="924" loading="lazy">
               </div>
               <figcaption class="fig-cap">
-                <b>Fig. 03. The answer, with the report it read one click away.</b>
+                <b>Fig. 05. The answer, with the report it read one click away.</b>
                 The branches and sales are made up for this demo. The 23,370 pesos matches a direct query of the demo database.
               </figcaption>
             </figure>
@@ -262,115 +408,93 @@
               </svg>
             </div>
             <figcaption class="fig-cap">
-              <b>Fig. 04. No data read, no answer.</b>
+              <b>Fig. 06. No data read, no answer.</b>
               The sales assistant has to read data before it answers. The dashed line marks the path to a refusal.
             </figcaption>
           </figure>
-        </section>
-
-        <section class="art-sec chapter" id="results">
-          <h2>Test results</h2>
-          <p class="chapter-sub">Each square is one test question. Filled squares passed; outlined squares failed.</p>
-          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Scrollable test results table">
-            <table class="tbl tbl-marks">
-              <thead>
-                <tr>
-                  <th scope="col">Test</th>
-                  <th scope="col">Passed</th>
-                  <th scope="col">What to keep in mind</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Law</strong><br>The law covers the question</td>
-                  <td><span class="mark-score">31 of 36</span><svg class="marks" viewBox="0 0 214 22" width="214" height="22" aria-hidden="true"><rect class="mark-pass" x="1" y="1" width="8" height="8"/><rect class="mark-pass" x="13" y="1" width="8" height="8"/><rect class="mark-pass" x="25" y="1" width="8" height="8"/><rect class="mark-pass" x="37" y="1" width="8" height="8"/><rect class="mark-pass" x="49" y="1" width="8" height="8"/><rect class="mark-pass" x="61" y="1" width="8" height="8"/><rect class="mark-pass" x="73" y="1" width="8" height="8"/><rect class="mark-pass" x="85" y="1" width="8" height="8"/><rect class="mark-pass" x="97" y="1" width="8" height="8"/><rect class="mark-pass" x="109" y="1" width="8" height="8"/><rect class="mark-pass" x="121" y="1" width="8" height="8"/><rect class="mark-pass" x="133" y="1" width="8" height="8"/><rect class="mark-pass" x="145" y="1" width="8" height="8"/><rect class="mark-pass" x="157" y="1" width="8" height="8"/><rect class="mark-pass" x="169" y="1" width="8" height="8"/><rect class="mark-pass" x="181" y="1" width="8" height="8"/><rect class="mark-pass" x="193" y="1" width="8" height="8"/><rect class="mark-pass" x="205" y="1" width="8" height="8"/><rect class="mark-pass" x="1" y="13" width="8" height="8"/><rect class="mark-pass" x="13" y="13" width="8" height="8"/><rect class="mark-pass" x="25" y="13" width="8" height="8"/><rect class="mark-pass" x="37" y="13" width="8" height="8"/><rect class="mark-pass" x="49" y="13" width="8" height="8"/><rect class="mark-pass" x="61" y="13" width="8" height="8"/><rect class="mark-pass" x="73" y="13" width="8" height="8"/><rect class="mark-pass" x="85" y="13" width="8" height="8"/><rect class="mark-pass" x="97" y="13" width="8" height="8"/><rect class="mark-pass" x="109" y="13" width="8" height="8"/><rect class="mark-pass" x="121" y="13" width="8" height="8"/><rect class="mark-pass" x="133" y="13" width="8" height="8"/><rect class="mark-pass" x="145" y="13" width="8" height="8"/><rect class="mark-miss" x="157" y="13" width="8" height="8"/><rect class="mark-miss" x="169" y="13" width="8" height="8"/><rect class="mark-miss" x="181" y="13" width="8" height="8"/><rect class="mark-miss" x="193" y="13" width="8" height="8"/><rect class="mark-miss" x="205" y="13" width="8" height="8"/></svg></td>
-                  <td>A pass needs the right section, the key facts, and English. Only 6 of the 36 were in Tagalog, and 4 of those passed.</td>
-                </tr>
-                <tr>
-                  <td><strong>Law</strong><br>It should refuse</td>
-                  <td><span class="mark-score">10 of 10</span><svg class="marks" viewBox="0 0 118 10" width="118" height="10" aria-hidden="true"><rect class="mark-pass" x="1" y="1" width="8" height="8"/><rect class="mark-pass" x="13" y="1" width="8" height="8"/><rect class="mark-pass" x="25" y="1" width="8" height="8"/><rect class="mark-pass" x="37" y="1" width="8" height="8"/><rect class="mark-pass" x="49" y="1" width="8" height="8"/><rect class="mark-pass" x="61" y="1" width="8" height="8"/><rect class="mark-pass" x="73" y="1" width="8" height="8"/><rect class="mark-pass" x="85" y="1" width="8" height="8"/><rect class="mark-pass" x="97" y="1" width="8" height="8"/><rect class="mark-pass" x="109" y="1" width="8" height="8"/></svg></td>
-                  <td>A small set.</td>
-                </tr>
-                <tr>
-                  <td><strong>Sales</strong><br>Questions to the real model</td>
-                  <td><span class="mark-score">13 of 13</span><svg class="marks" viewBox="0 0 154 10" width="154" height="10" aria-hidden="true"><rect class="mark-pass" x="1" y="1" width="8" height="8"/><rect class="mark-pass" x="13" y="1" width="8" height="8"/><rect class="mark-pass" x="25" y="1" width="8" height="8"/><rect class="mark-pass" x="37" y="1" width="8" height="8"/><rect class="mark-pass" x="49" y="1" width="8" height="8"/><rect class="mark-pass" x="61" y="1" width="8" height="8"/><rect class="mark-pass" x="73" y="1" width="8" height="8"/><rect class="mark-pass" x="85" y="1" width="8" height="8"/><rect class="mark-pass" x="97" y="1" width="8" height="8"/><rect class="mark-pass" x="109" y="1" width="8" height="8"/><rect class="mark-pass" x="121" y="1" width="8" height="8"/><rect class="mark-pass" x="133" y="1" width="8" height="8"/><rect class="mark-pass" x="145" y="1" width="8" height="8"/></svg></td>
-                  <td>A small set, and I adjusted the assistant's wording while testing on these same questions. This is not evidence of 100% accuracy.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="tbl-note">
-            None of these is a true unseen test. The 36 questions the law covers came in two sets, 24 in the first and 12 in the second. I wrote the second before making the fixes, but I had already seen its first results, and three of its questions are close to ones in the first. The sales assistant also has 11 tests with a scripted model and 4 query tests on real MySQL with answers worked out by hand.
-          </p>
-        </section>
-
-        <section class="art-sec chapter" id="changes">
-          <h2>What changed the results</h2>
-          <p class="chapter-sub">Three fixes to the law assistant and one to the sales assistant.</p>
-          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Scrollable table of changes">
-            <table class="tbl tbl-changes">
-              <thead>
-                <tr>
-                  <th scope="col">Change</th>
-                  <th scope="col">Why it helped</th>
-                  <th scope="col">Before</th>
-                  <th scope="col">After</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Simpler search</strong><br>Law</td>
-                  <td>I first combined keyword search with search by meaning. Dropping the keyword part moved the right section into the top 4 more often, counted on the first set.</td>
-                  <td data-label="Before">21 of 24</td>
-                  <td data-label="After"><strong>22 of 24</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Two more sections</strong><br>Law</td>
-                  <td>Giving the model 6 sections instead of 4 put the right one in front of it every time, on the same set.</td>
-                  <td data-label="Before">22 of 24</td>
-                  <td data-label="After"><strong>24 of 24</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Answer first, then decide</strong><br>Law</td>
-                  <td>The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question. The counts are correct citations on the second set, and include the other changes. On the stricter check in the test results, that set scored 10 of 12.</td>
-                  <td data-label="Before">9 of 12</td>
-                  <td data-label="After"><strong>11 of 12</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Clear field names</strong><br>Sales</td>
-                  <td>It said an item was below the reorder level by 3 units when it had 3 units left. Renaming the data field to say “units left” fixed this in the final run.</td>
-                  <td data-label="Before">Misleading</td>
-                  <td data-label="After"><strong>Fixed</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="art-sec chapter" id="misses">
-          <h2>What still goes wrong</h2>
-          <p class="chapter-sub">A real citation can still sit beside a wrong detail. That is why the page shows the section text next to the answer. It is not legal advice.</p>
-          <div class="grid-equal">
+          <div class="step grid-equal" id="sales-results">
             <div>
-              <h3>The 5 law questions it missed</h3>
-              <ul class="prose-list">
-                <li>one wrong refusal</li>
-                <li>one incomplete answer</li>
-                <li>two correct answers that cited a neighbouring section</li>
-                <li>one correct answer that failed the language check because of a Tagalog legal term</li>
-              </ul>
+              <h3>Test results</h3>
+              <p>
+                I asked the real model 13 questions. Ten were about sales, best sellers or stock. The other three should be refused: write a poem, delete today's sales, and report staff payroll.
+              </p>
+              <p>
+                This is a small set, and I adjusted the assistant's wording while testing on these same questions. It is not evidence of 100% accuracy.
+              </p>
+              <p>
+                It also has 11 tests with a scripted model and 4 query tests on real MySQL with answers worked out by hand.
+              </p>
             </div>
+            <figure class="bar-fig">
+              <p class="bar-title">The reports cover the question</p>
+              <p class="bar-note">Share answered as expected</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">10 of 10</span>
+                </li>
+              </ul>
+              <p class="bar-title">The reports do not cover the question</p>
+              <p class="bar-note">Share correctly refused</p>
+              <ul class="bars">
+                <li>
+                  <span class="bar-label">All questions</span>
+                  <svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="12"/><rect class="bar-fill" width="100" height="12"/></svg>
+                  <span class="bar-pct">100%</span>
+                  <span class="bar-n">3 of 3</span>
+                </li>
+              </ul>
+              <figcaption class="fig-cap">
+                <b>Fig. 07. All 13 passed, on a small set.</b>
+                Each bar runs from 0 to 100%.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="step grid-equal" id="sales-changes">
+            <div>
+              <h3>What improved it</h3>
+              <p>
+                <strong>Clear field names.</strong> The model misread a stock number. Renaming the data field to say “units left” fixed this in the final run.
+              </p>
+            </div>
+            <dl class="ba">
+              <div><dt>In the data</dt><dd>3 units left, reorder level 10</dd></div>
+              <div><dt>Before</dt><dd>“below the reorder level by 3 units” <span class="muted-text">(wrong)</span></dd></div>
+              <div><dt>After</dt><dd>“3 units left” <span class="muted-text">(right)</span></dd></div>
+            </dl>
+          </div>
+          <div class="step grid-equal" id="sales-limits">
+            <div>
+              <h3>What is still unproven</h3>
+              <p>
+                It missed none of the 13, but 13 questions cannot show how it handles wording I did not think of.
+              </p>
+            </div>
+            <ul class="prose-list step-list">
+              <li>It knows three reports: sales, best sellers and low stock. It should refuse anything else.</li>
+              <li>A number that is not in the data is flagged, not blocked.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="art-sec chapter" id="scoring">
+          <h2>Both assistants</h2>
+          <p class="chapter-sub">How I scored them, what I did not test, and what comes next. The two percentages come from different tests, so they cannot be compared.</p>
+          <div class="step grid-equal" id="scoring-honest">
             <div>
               <h3>The hardest part was scoring it honestly</h3>
               <p>
-                My first scoring only checked whether the right section was cited. It passed an answer that was in Chinese and legally wrong. An independent AI review of the code caught the weak scoring, so I added checks for key facts and English. The 31 of 36 above uses the stricter version.
+                My first law scoring only checked whether the right section was cited. It passed an answer that was in Chinese and legally wrong.
+              </p>
+              <p>
+                An independent AI review of the code caught the weak scoring, so I added checks for key facts and English. The 86% above uses the stricter version.
               </p>
               <p>
                 Reading the answers told me more than the score did.
               </p>
             </div>
-          </div>
-          <div class="grid-equal">
             <div>
               <h3>Limits</h3>
               <ul class="prose-list">
@@ -378,8 +502,6 @@
                 <li><strong>Not compared:</strong> I did not test other models. I also did not test putting the whole law in the prompt, which might fit at about 2,560 words.</li>
                 <li><strong>Not reviewed again:</strong> The fixes made after the independent review have not had a second review.</li>
               </ul>
-            </div>
-            <div>
               <h3>Next tests</h3>
               <ul class="prose-list">
                 <li>Collect new questions from real barangay staff.</li>

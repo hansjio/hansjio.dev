@@ -171,9 +171,8 @@
         </figure>
         </div>
 
-        <div class="grid-two">
-          <section class="art-sec">
-            <h2>Evaluation Summary</h2>
+        <section class="art-sec">
+          <h2>Evaluation Summary</h2>
         <div class="tbl-wrap" tabindex="0" role="region" aria-label="Evaluation summary table">
           <table class="tbl">
             <thead>
@@ -206,16 +205,15 @@
             </tbody>
           </table>
         </div>
-      </section>
+        </section>
 
-          <section class="art-sec">
-            <h2>Known Limits</h2>
-            <ul class="prose-list">
-              <li><strong>Unproven field prevalence:</strong> Scanning 328 public bot PRs found zero confirmed reward-hacking commits, so the tool remains parked unless real-world prevalence changes. With 328 PRs, a true rate just above 1% is not ruled out (Wilson 95% interval: 0–1.2%).</li>
-              <li><strong>Static pattern boundaries:</strong> Two known evasion/coverage gaps are documented openly in the repository; static diff scanning cannot catch semantic test weakening that preserves valid syntax.</li>
-            </ul>
-          </section>
-        </div>
+        <section class="art-sec">
+          <h2>Known Limits</h2>
+          <ul class="prose-list grid-equal">
+            <li><strong>Unproven field prevalence:</strong> Scanning 328 public bot PRs found zero confirmed reward-hacking commits, so the tool remains parked unless real-world prevalence changes. With 328 PRs, a true rate just above 1% is not ruled out (Wilson 95% interval: 0–1.2%).</li>
+            <li><strong>Static pattern boundaries:</strong> Two known evasion/coverage gaps are documented openly in the repository; static diff scanning cannot catch semantic test weakening that preserves valid syntax.</li>
+          </ul>
+        </section>
 
         <section class="art-sec">
           <h2>Appendix</h2>
