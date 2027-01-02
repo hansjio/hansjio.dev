@@ -85,7 +85,6 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Contract · Paper-Only · Closed Source · Sole Contractor</span>
           <h1>AlgoSpectral</h1>
           <p class="article-lede">
             An automated paper-trading system for US and Hong Kong stocks and ETFs that refuses to place an order until its own ledger agrees with the broker's records.
@@ -104,39 +103,39 @@
               <dd>Aug 2026 – Present</dd>
             </div>
             <div>
-              <dt>Account Scope</dt>
-              <dd>Interactive Brokers Paper Only (never live capital)</dd>
+              <dt>Account</dt>
+              <dd>Interactive Brokers, paper trading only</dd>
             </div>
           </dl>
         </header>
 
         <div class="grid-equal">
           <section class="art-sec">
-            <h2>The Crash-Recovery Problem</h2>
+            <h2>What can go wrong after a crash</h2>
             <p>
-              Six rule-based daily strategy bots scan 100 instruments (70 US, 30 Hong Kong) after market close on one shared Interactive Brokers paper account, with every order routed through a single risk layer enforcing position sizing, fixed 5% broker-held stops, daily loss caps, and kill switches.
+              Six rule-based daily strategy bots scan 100 instruments (70 US, 30 Hong Kong) after market close on one shared Interactive Brokers paper account. Every order goes through one risk layer that sets position sizes, fixed 5% stops held at the broker, daily loss caps, and kill switches.
             </p>
             <p>
-              While the trading host is offline, resting stops and limit orders can still execute at the broker while local SQLite files stay frozen. On restart, trusting stale local records risks opening duplicate positions or holding open shares with no protective stop.
+              If the computer running the bots goes offline, stops and limit orders can still fill at the broker while the local SQLite records stay out of date. Trusting those old records on restart could open a position twice or leave shares with no protective stop.
             </p>
           </section>
 
           <section class="art-sec">
-            <h2>Fail-Closed Startup Gate</h2>
+            <h2>The startup check</h2>
             <p>
-              Instead of reading broker state and mutating local records in one pass, the startup path runs read-only checks first: (1) fetch broker positions, open orders, and fills; (2) verify permanent broker order IDs (<code>permId</code>) rather than temporary session <code>orderId</code> values; (3) confirm every open position has a protective stop linked to it at the broker; and (4) commit missed fills and daily realized loss caps in one atomic SQLite transaction. If any check fails, startup halts and no orders are sent.
+              The system checks everything before it changes its own records: (1) fetch broker positions, open orders, and fills; (2) verify permanent broker order IDs (<code>permId</code>) rather than temporary session <code>orderId</code> values; (3) confirm every open position has a protective stop linked to it at the broker; and (4) save missed fills and daily realized loss caps in one SQLite transaction. If any step fails, startup halts and no orders are sent.
             </p>
           </section>
         </div>
 
         <div id="startup-gate" data-case="id">
           <figure class="fig-plate">
-            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable startup reconciliation gate diagram">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Startup reconciliation gate diagram">
             <div class="chart-head">
-              <div class="chart-title">Fail-closed startup reconciliation gate · verify before arming</div>
+              <div class="chart-title">Startup check: do the local records match the broker?</div>
               <div class="chart-sub">The solid line is the path taken. Pick a startup case below to change it.</div>
             </div>
-            <svg class="gate-svg-wide" viewBox="0 10 900 250" role="img" aria-label="Orthogonal flowchart: broker snapshot and SQLite records pass three sequential checks (permId match, linked stop, saved loss cap) leading to Armed, or halt on any failure with zero orders sent.">
+            <svg class="gate-svg-wide" viewBox="0 10 900 250" role="img" aria-label="Broker records and local SQLite records go through three checks: permId matches, every position has a linked stop, and loss caps are saved. If all pass, startup is Armed and orders are allowed. Any failure goes to Halt with no orders sent.">
               <path class="gate-wire gate-again" d="M820 226 V246 H16 V62 H30 M16 174 H30"/>
               <path class="gate-wire-fail" d="M294 118 V198 H738 M464 118 V198 M634 118 V198"/>
 
@@ -156,7 +155,7 @@
 
               <rect class="gate-src" x="30" y="148" width="134" height="52"/>
               <text class="gate-title" x="42" y="170">Local SQLite</text>
-              <text class="gate-mono" x="42" y="188">saved sub-ledger</text>
+              <text class="gate-mono" x="42" y="188">saved records</text>
 
               <polygon class="gate-node" points="294,86 340,118 294,150 248,118"/>
               <text class="gate-title" x="294" y="114" text-anchor="middle">permId</text>
@@ -176,18 +175,18 @@
               <text class="gate-mono" x="302" y="170">no: temp orderId</text>
               <text class="gate-mono" x="472" y="170">no: missing stop</text>
               <text class="gate-mono" x="642" y="170">no: write failed</text>
-              <text class="gate-mono" x="302" y="238">re-read snapshot on next cycle</text>
+              <text class="gate-mono" x="302" y="238">try again with a new snapshot</text>
 
               <rect class="gate-end end-arm" x="746" y="92" width="136" height="52"/>
-              <text class="gate-word" x="814" y="116">ARMED</text>
+              <text class="gate-word" x="814" y="116">Armed</text>
               <text class="gate-mono" x="814" y="133" text-anchor="middle">orders allowed</text>
 
               <rect class="gate-end end-halt" x="746" y="172" width="136" height="52"/>
-              <text class="gate-word word-halt" x="814" y="196">HALT</text>
+              <text class="gate-word word-halt" x="814" y="196">Halt</text>
               <text class="gate-mono" x="814" y="213" text-anchor="middle">0 orders sent</text>
             </svg>
 
-            <svg class="gate-svg-tall" viewBox="0 0 340 440" role="img" aria-label="Vertical startup gate flowchart leading to Armed or Halt">
+            <svg class="gate-svg-tall" viewBox="0 0 340 440" role="img" aria-label="Broker records and local SQLite records go through three checks: permId matches, every position has a linked stop, and loss caps are saved. If all pass, startup is Armed and orders are allowed. Any failure goes to Halt with no orders sent.">
               <path class="gate-wire-fail" d="M120 130 H264 V364 M120 220 H264 M120 310 H264"/>
               <path class="gate-pass p0" d="M84 54 V102 M234 54 V76 H84"/>
               <path class="gate-pass p1" d="M84 158 V192"/>
@@ -215,9 +214,9 @@
               <text class="gate-mono" x="132" y="302">no: write failed</text>
 
               <rect class="gate-end end-arm" x="14" y="372" width="140" height="48"/>
-              <text class="gate-word" x="84" y="401">ARMED</text>
+              <text class="gate-word" x="84" y="401">Armed</text>
               <rect class="gate-end end-halt" x="194" y="372" width="140" height="48"/>
-              <text class="gate-word word-halt" x="264" y="401">HALT</text>
+              <text class="gate-word word-halt" x="264" y="401">Halt</text>
             </svg>
           </div>
             <figcaption class="fig-cap">
@@ -281,9 +280,9 @@
 
         <div class="grid-two">
           <section class="art-sec">
-            <h2>Backtest &amp; Bias Audit (Not Live Results)</h2>
+            <h2>Backtest results (not live)</h2>
         <p>
-          These are backtests, not live results. They include modeled commissions, Hong Kong stamp duty, and slippage. The bots had a smoother ride than simply holding SPY but earned slightly less per year, and stricter tests weakened the result further.
+          These numbers include modeled commissions, Hong Kong stamp duty, and slippage. The bots had a smaller worst drop than simply holding SPY but earned slightly less per year, and stricter tests weakened the result further.
         </p>
 
         <div class="tbl-wrap" tabindex="0" role="region" aria-label="Backtest results table">
@@ -318,7 +317,7 @@
       </section>
 
           <section class="art-sec">
-            <h2>Known Limits</h2>
+            <h2>Known limits</h2>
             <ul class="prose-list">
               <li><strong>Paper trading only:</strong> The system has never managed live capital.</li>
               <li><strong>No proven market edge:</strong> The stricter tests here give no evidence that the bots beat holding SPY.</li>
@@ -332,11 +331,11 @@
           <h2>Appendix</h2>
           <div class="appendix-list">
             <details>
-              <summary>System components &amp; engineering test coverage</summary>
+              <summary>Instruments, tools and tests</summary>
               <div class="appendix-body">
                 <dl class="meta-dl">
                   <dt>Instruments</dt><dd>100 stocks and ETFs (70 US, 30 Hong Kong); 6 daily strategy bots (1 intraday bot on hold)</dd>
-                  <dt>Operator tooling</dt><dd>Next.js plain-language decision console + read-only after-close Telegram summary bot</dd>
+                  <dt>Operator tooling</dt><dd>Next.js console that explains decisions in plain language, and a read-only Telegram summary after market close</dd>
                   <dt>Test suite</dt><dd>3,000+ Python tests and 1,300+ console tests across 2,400+ commits</dd>
                   <dt>Workflow</dt><dd>Directed AI coding agents from written specs, deterministic test gates, and independent cross-family review</dd>
                 </dl>

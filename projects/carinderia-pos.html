@@ -85,7 +85,6 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Contract · Public Showcase · 2025</span>
           <h1>Carinderia POS</h1>
           <p class="article-lede">
             Multi-branch point-of-sale and inventory system linking one central production kitchen (HQ) to three retail branches with transactional MySQL stock deduction.
@@ -104,7 +103,7 @@
               <dd>May – Sep 2025</dd>
             </div>
             <div>
-              <dt>Public Showcase</dt>
+              <dt>Public showcase</dt>
               <dd><a href="https://github.com/hansjio/carinderia-pos-showcase" target="_blank" rel="noopener noreferrer" class="u-link">github.com/hansjio/carinderia-pos-showcase ↗</a></dd>
             </div>
           </dl>
@@ -119,7 +118,7 @@
           </section>
 
           <section class="art-sec">
-            <h2>My Part &amp; Demo Data</h2>
+            <h2>My part and the demo data</h2>
             <p>
               My part covered the system architecture, MySQL 8 database schema, triggers, and Next.js / Node.js REST APIs. The client's code is private. The screens below come from a demo build with made-up branches (North, South, Central) and made-up figures.
             </p>
@@ -127,34 +126,34 @@
         </div>
 
         <section class="art-sec">
-          <h2>Architecture &amp; Transfer State Flow</h2>
+          <h2>How stock moves</h2>
           <figure class="fig-plate">
-          <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
+          <div class="fig-frame" tabindex="0" role="region" aria-label="Architecture diagram">
             <div class="chart-head">
               <div class="chart-title">How a sale and a dish transfer change stock</div>
               <div class="chart-sub">Each role sees its own branch. Each sale is saved in one database transaction.</div>
             </div>
-            <svg viewBox="0 0 920 236" role="img" aria-label="Orthogonal architecture: HQ admin and 3 branch cashiers connect via branch-scoped RBAC to Next.js API routes, committing one SQL transaction per sale through MySQL 8 stock triggers to stock and credit ledgers; below, dish transfers move from Pending (HQ stock deducts) via HQ dispatch to In Transit, then branch confirmation to Received (branch stock increments).">
+            <svg class="gate-svg-wide" viewBox="0 0 920 236" role="img" aria-label="A sale goes from HQ or one of 3 branches, limited by role, to the Next.js app and API, then in one transaction to MySQL 8 stock triggers, which update the stock and credit ledgers. Below, a dish transfer starts as Pending, when HQ stock goes down. HQ sends it and it is In transit. When the branch confirms, it is Received and branch stock goes up.">
               <!-- Top row: Architecture with boundary invariants -->
               <line x1="178" y1="50" x2="270" y2="50" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="270,46 278,50 270,54" fill="var(--ink)"/>
-              <text class="gate-mono" x="224" y="40" text-anchor="middle">branch RBAC</text>
+              <text class="gate-mono" x="224" y="40" text-anchor="middle">by role</text>
 
               <line x1="474" y1="50" x2="574" y2="50" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="574,46 582,50 574,54" fill="var(--ink)"/>
-              <text class="gate-mono" x="524" y="40" text-anchor="middle">1 SQL TX / sale</text>
+              <text class="gate-mono" x="524" y="40" text-anchor="middle">1 transaction</text>
 
               <line x1="730" y1="50" x2="786" y2="50" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="786,46 794,50 786,54" fill="var(--ink)"/>
-              <text class="gate-mono" x="758" y="40" text-anchor="middle">atomic</text>
+              <text class="gate-mono" x="758" y="40" text-anchor="middle">updates</text>
 
               <rect x="14" y="18" width="164" height="64" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="28" y="45">HQ + 3 Branches</text>
-              <text class="gate-mono" x="28" y="65">Admin · Sup · Cashier</text>
+              <text class="gate-title" x="28" y="45">HQ and 3 branches</text>
+              <text class="gate-mono" x="28" y="65">three user roles</text>
 
               <rect x="278" y="18" width="196" height="64" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="292" y="45">Next.js App &amp; API</text>
-              <text class="gate-mono" x="292" y="65">REST JSON routes</text>
+              <text class="gate-title" x="292" y="45">Next.js app and API</text>
+              <text class="gate-mono" x="292" y="65">REST routes</text>
 
               <rect x="582" y="18" width="148" height="64" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
               <text class="gate-title" x="596" y="45">MySQL 8</text>
@@ -162,85 +161,125 @@
 
               <rect x="794" y="18" width="112" height="64" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
               <text class="gate-title" x="808" y="45">Ledgers</text>
-              <text class="gate-mono" x="808" y="65">stock · credit</text>
+              <text class="gate-mono" x="808" y="65">stock, credit</text>
 
               <!-- Divider -->
               <line x1="14" y1="112" x2="906" y2="112" stroke="var(--rule)" stroke-width="1"/>
-              <text class="gate-mono" x="14" y="136">DISH TRANSFER STATE FLOW (HQ TO BRANCH)</text>
+              <text class="gate-mono" x="14" y="136">Sending dishes from HQ to a branch</text>
 
               <!-- Bottom row: Transfer states -->
               <line x1="234" y1="186" x2="352" y2="186" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="352,182 360,186 352,190" fill="var(--ink)"/>
-              <text class="gate-mono" x="293" y="176" text-anchor="middle">HQ dispatch</text>
+              <text class="gate-mono" x="293" y="176" text-anchor="middle">HQ sends</text>
 
               <line x1="560" y1="186" x2="678" y2="186" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
               <polygon points="678,182 686,186 678,190" fill="var(--signal)"/>
-              <text class="gate-mono" x="619" y="176" text-anchor="middle">branch confirm</text>
+              <text class="gate-mono" x="619" y="176" text-anchor="middle">branch confirms</text>
 
               <rect x="14" y="156" width="220" height="60" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
               <text class="gate-title" x="28" y="181">1. Pending</text>
-              <text class="gate-mono" x="28" y="201">HQ stock drops on create</text>
+              <text class="gate-mono" x="28" y="201">HQ stock goes down</text>
 
               <rect x="360" y="156" width="200" height="60" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="374" y="181">2. In Transit</text>
+              <text class="gate-title" x="374" y="181">2. In transit</text>
               <text class="gate-mono" x="374" y="201">stock on the way</text>
 
               <rect x="686" y="156" width="220" height="60" fill="var(--bg)" stroke="var(--signal)" stroke-width="1.6"/>
               <text class="gate-title" x="700" y="181">3. Received</text>
-              <text class="gate-mono" x="700" y="201">branch stock increments</text>
+              <text class="gate-mono" x="700" y="201">branch stock goes up</text>
+            </svg>
+
+            <svg class="gate-svg-tall" viewBox="0 0 340 640" role="img" aria-label="A sale goes from HQ or one of 3 branches, limited by role, to the Next.js app and API, then in one transaction to MySQL 8 stock triggers, which update the stock and credit ledgers. Below, a dish transfer starts as Pending, when HQ stock goes down. HQ sends it and it is In transit. When the branch confirms, it is Received and branch stock goes up.">
+              <rect x="14" y="8" width="312" height="52" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="31">HQ and 3 branches</text>
+              <text class="gate-mono" x="26" y="51">three user roles</text>
+              <line x1="170" y1="60" x2="170" y2="88" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="166,88 170,96 174,88" fill="var(--ink)"/>
+              <text class="gate-mono" x="184" y="82">by role</text>
+              <rect x="14" y="96" width="312" height="52" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="119">Next.js app and API</text>
+              <text class="gate-mono" x="26" y="139">REST routes</text>
+              <line x1="170" y1="148" x2="170" y2="176" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="166,176 170,184 174,176" fill="var(--ink)"/>
+              <text class="gate-mono" x="184" y="170">1 transaction</text>
+              <rect x="14" y="184" width="312" height="52" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="207">MySQL 8</text>
+              <text class="gate-mono" x="26" y="227">stock triggers</text>
+              <line x1="170" y1="236" x2="170" y2="264" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="166,264 170,272 174,264" fill="var(--ink)"/>
+              <text class="gate-mono" x="184" y="258">updates</text>
+              <rect x="14" y="272" width="312" height="52" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="295">Ledgers</text>
+              <text class="gate-mono" x="26" y="315">stock, credit</text>
+              <line x1="14" y1="352" x2="326" y2="352" stroke="var(--rule)" stroke-width="1"/>
+              <text class="gate-mono" x="14" y="380">Sending dishes from HQ to a branch</text>
+              <rect x="14" y="396" width="312" height="52" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="419">1. Pending</text>
+              <text class="gate-mono" x="26" y="439">HQ stock goes down</text>
+              <line x1="170" y1="448" x2="170" y2="478" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="166,478 170,486 174,478" fill="var(--ink)"/>
+              <text class="gate-mono" x="184" y="471">HQ sends</text>
+              <rect x="14" y="486" width="312" height="52" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="509">2. In transit</text>
+              <text class="gate-mono" x="26" y="529">stock on the way</text>
+              <line x1="170" y1="538" x2="170" y2="568" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <polygon points="166,568 170,576 174,568" fill="var(--signal)"/>
+              <text class="gate-mono" x="184" y="561">branch confirms</text>
+              <rect x="14" y="576" width="312" height="52" fill="var(--bg)" stroke="var(--signal)" stroke-width="1.6"/>
+              <text class="gate-title" x="26" y="599">3. Received</text>
+              <text class="gate-mono" x="26" y="619">branch stock goes up</text>
             </svg>
           </div>
           <figcaption class="fig-cap">
             <b>Fig. 01. Branch stock rises only after the branch confirms a dish transfer.</b>
-            HQ is stored as a row in <code>branches</code> so kitchen and retail stock share one relational model, while raw ingredients are tracked only at HQ; the dashed edge marks the branch confirmation step.
+            HQ is stored as one more branch, so kitchen and branch stock use the same tables. Raw ingredients are tracked only at HQ. The dashed line is the branch confirming the delivery.
           </figcaption>
         </figure>
       </section>
 
         <section class="art-sec">
-          <h2>Screens (Made-Up Data)</h2>
+          <h2>Screens (made-up data)</h2>
           <div class="screen-grid">
           <figure class="screen-card">
             <img src="../assets/images/carinderia/dashboard.jpg" alt="Carinderia POS HQ dashboard showing made-up North, South, and Central branch totals" width="1280" height="800" loading="lazy">
-            <figcaption><strong>HQ Dashboard</strong>: Cross-branch daily sales and pending dish transfers.</figcaption>
+            <figcaption><strong>HQ dashboard</strong>: Daily sales for every branch and dish transfers still pending.</figcaption>
           </figure>
           <figure class="screen-card">
             <img src="../assets/images/carinderia/pos.jpg" alt="Carinderia POS checkout interface with live stock status and half-price buttons" width="1280" height="800" loading="lazy">
-            <figcaption><strong>Point of Sale</strong>: Branch-scoped checkout with live stock badges and half-price options.</figcaption>
+            <figcaption><strong>Point of sale</strong>: Checkout for one branch, with live stock and half-price portions.</figcaption>
           </figure>
           <figure class="screen-card">
             <img src="../assets/images/carinderia/transfers.jpg" alt="Carinderia POS dish transfers view showing Pending, In Transit, and Received tabs" width="1280" height="800" loading="lazy">
-            <figcaption><strong>Dish Transfers</strong>: Staged HQ-to-branch delivery workflow (<code>TRF-DEMO-000002</code>).</figcaption>
+            <figcaption><strong>Dish transfers</strong>: Deliveries from HQ to a branch, by status.</figcaption>
           </figure>
           <figure class="screen-card">
             <img src="../assets/images/carinderia/inventory.jpg" alt="Carinderia POS HQ ingredient inventory with minimum-stock alerts" width="1280" height="800" loading="lazy">
-            <figcaption><strong>HQ Inventory</strong>: Raw ingredient levels, low-stock flags, and batch stock audits.</figcaption>
+            <figcaption><strong>HQ inventory</strong>: Raw ingredients, low-stock flags, and stock audits.</figcaption>
           </figure>
         </div>
       </section>
 
         <div class="grid-equal">
           <section class="art-sec">
-            <h2>Key Database Decisions</h2>
+            <h2>Key database decisions</h2>
             <ul class="prose-list">
-              <li><strong>Stock deduction lives in MySQL triggers, not application code:</strong> Saving a sale line deducts branch stock in the same database transaction, so if either write fails, both are undone. <em>Trade-off:</em> business rules live partly inside SQL rather than being obvious from TypeScript routes alone.</li>
-              <li><strong>Two-phase transfer accounting:</strong> HQ stock drops when a transfer is created (<code>Pending</code>), and branch stock rises only when confirmed (<code>Received</code>), so stock on the way is always visible.</li>
-              <li><strong>Derived credit balances:</strong> Customer credit (<em>utang</em>) is stored as a regular sale paired with individual repayment rows; remaining balances are always computed rather than stored as a separate mutable total.</li>
+              <li><strong>Stock deduction lives in MySQL triggers, not application code:</strong> Saving a sale line deducts branch stock in the same database transaction, so if either write fails, both are undone. <em>Trade-off:</em> some business rules sit in SQL, where they are easy to miss when reading the TypeScript.</li>
+              <li><strong>Transfers count stock in two steps:</strong> HQ stock drops when a transfer is created (<code>Pending</code>), and branch stock rises only when confirmed (<code>Received</code>), so stock on the way is always visible.</li>
+              <li><strong>Credit balances are never stored:</strong> Customer credit (<em>utang</em>) is saved as a normal sale plus one row per repayment, and the balance is worked out from those each time.</li>
             </ul>
           </section>
 
           <section class="art-sec">
-            <h2>Known Limits &amp; What I'd Do Differently</h2>
+            <h2>Known limits and what I'd do differently</h2>
             <ul class="prose-list">
-              <li><strong>No automated test suite in the original build:</strong> Regressions had to be caught manually; on a rebuild I would add transactional integration tests around triggers and transfer state transitions first.</li>
-              <li><strong>Schema/code drift risk:</strong> Keeping SQL migrations and TypeScript models strictly generated from one schema source would avoid mismatch bugs seen when maintaining combo sales and transfer cancellations.</li>
-              <li><strong>Private client ownership:</strong> Application source code is private and images/text are shown for portfolio purposes only (no open-source reuse license).</li>
+              <li><strong>No automated tests in the original build:</strong> Bugs had to be caught by hand. If I rebuilt it, I would start with tests for the triggers and transfer steps.</li>
+              <li><strong>Database and code could drift apart:</strong> Combo sales and transfer cancellations had bugs from SQL and TypeScript not matching. I would generate both from one schema.</li>
             </ul>
           </section>
         </div>
 
         <section class="art-sec">
-          <h2>Later Experiment (Not in Production)</h2>
+          <h2>Later experiment (not in production)</h2>
           <p>
             In 2026 I added a small sales-question assistant to my own version of this project. It was not part of the client work, and no client has used it. <a href="../notes/local-llm-assistants.html" class="u-link">Read the technical note →</a>
           </p>
@@ -250,13 +289,13 @@
           <h2>Appendix</h2>
           <div class="appendix-list">
             <details>
-              <summary>Documentation provenance &amp; repository link</summary>
+              <summary>Repository, stack and rights</summary>
               <div class="appendix-body">
                 <dl class="meta-dl">
                   <dt>Showcase repo</dt><dd><a href="https://github.com/hansjio/carinderia-pos-showcase" target="_blank" rel="noopener noreferrer" class="u-link">github.com/hansjio/carinderia-pos-showcase ↗</a></dd>
-                  <dt>Provenance</dt><dd>Written up in December 2026 from the private code</dd>
+                  <dt>Written</dt><dd>December 2026, from the private code</dd>
                   <dt>Stack</dt><dd>Next.js, React, TypeScript, Node.js, MySQL 8</dd>
-                  <dt>Rights note</dt><dd>The client's code stays private. The showcase has diagrams and screenshots only, with no customer data.</dd>
+                  <dt>Rights</dt><dd>The client's code stays private. The showcase has diagrams and screenshots only, with no customer data, and is not licensed for reuse.</dd>
                 </dl>
               </div>
             </details>

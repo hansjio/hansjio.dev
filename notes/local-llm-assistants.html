@@ -93,7 +93,7 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Technical Note · Personal Builds, Not in Production · January 2027</span>
+          <time class="status-tag" datetime="2027-01-03">3 January 2027</time>
           <h1>Two small local LLM assistants: what worked and what still fails</h1>
           <p class="article-lede">
             This work spans 2025–2026. I worked on the original barangay and carinderia systems in 2025. In 2026 I revisited my own versions step by step, experimenting with local RAG and tool calling as I learned them, and added two small AI assistants. One answers questions about a law. The other answers questions about sales. They are not in production, and no client has used them.
@@ -170,8 +170,8 @@
             </figure>
           </div>
           <figure class="fig-plate">
-            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable law assistant diagram">
-              <svg viewBox="13 32 954 120" role="img" aria-label="A question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses.">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Law assistant diagram">
+              <svg class="gate-svg-wide" viewBox="13 32 954 120" role="img" aria-label="A question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses.">
                 <line x1="174" y1="92" x2="204" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
                 <polygon points="204,88 212,92 204,96" fill="var(--ink)"/>
                 <line x1="372" y1="92" x2="402" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
@@ -206,6 +206,41 @@
                 <rect x="806" y="100" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
                 <text class="gate-title" x="818" y="121">Refusal</text>
                 <text class="gate-mono" x="818" y="140">no valid citation</text>
+              </svg>
+              <svg class="gate-svg-tall" viewBox="0 0 340 490" role="img" aria-label="A question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses.">
+                <rect x="14" y="8" width="312" height="52" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="31">Question</text>
+                <text class="gate-mono" x="26" y="51">English or Tagalog</text>
+                <line x1="170" y1="60" x2="170" y2="82" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="166,82 170,90 174,82" fill="var(--ink)"/>
+                <rect x="14" y="90" width="312" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="113">Search by meaning</text>
+                <text class="gate-mono" x="26" y="133">BGE-M3 model</text>
+                <text class="gate-mono" x="26" y="153">over 24 law sections</text>
+                <line x1="170" y1="162" x2="170" y2="184" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="166,184 170,192 174,184" fill="var(--ink)"/>
+                <rect x="14" y="192" width="312" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="215">Qwen2.5 7B</text>
+                <text class="gate-mono" x="26" y="235">sees only the 6</text>
+                <text class="gate-mono" x="26" y="255">closest sections</text>
+                <line x1="170" y1="264" x2="170" y2="286" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="166,286 170,294 174,286" fill="var(--ink)"/>
+                <rect x="14" y="294" width="312" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="317">Citation check</text>
+                <text class="gate-mono" x="26" y="337">Does the answer cite a section</text>
+                <text class="gate-mono" x="26" y="357">the search returned?</text>
+                <line x1="84" y1="366" x2="84" y2="402" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="80,402 84,410 88,402" fill="var(--ink)"/>
+                <text class="gate-mono" x="98" y="392">yes</text>
+                <line x1="256" y1="366" x2="256" y2="402" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <polygon points="252,402 256,410 260,402" fill="var(--signal)"/>
+                <text class="gate-mono" x="270" y="392">no</text>
+                <rect x="14" y="410" width="150" height="72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="433">Answer</text>
+                <text class="gate-mono" x="26" y="453">section text shown</text>
+                <rect x="176" y="410" width="150" height="72" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+                <text class="gate-title" x="188" y="433">Refusal</text>
+                <text class="gate-mono" x="188" y="453">no valid citation</text>
               </svg>
             </div>
             <figcaption class="fig-cap">
@@ -369,8 +404,8 @@
             </figure>
           </div>
           <figure class="fig-plate">
-            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable sales assistant diagram">
-              <svg viewBox="13 210 954 120" role="img" aria-label="An admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs valid requests as read-only queries, with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Sales assistant diagram">
+              <svg class="gate-svg-wide" viewBox="13 210 954 120" role="img" aria-label="An admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs valid requests as read-only queries, with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
                 <line x1="174" y1="270" x2="204" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
                 <polygon points="204,266 212,270 204,274" fill="var(--ink)"/>
                 <line x1="372" y1="270" x2="402" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
@@ -405,6 +440,42 @@
                 <rect x="806" y="278" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
                 <text class="gate-title" x="818" y="299">Refusal</text>
                 <text class="gate-mono" x="818" y="318">no data was read</text>
+              </svg>
+              <svg class="gate-svg-tall" viewBox="0 0 340 490" role="img" aria-label="An admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs valid requests as read-only queries, with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
+                <rect x="14" y="8" width="312" height="52" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="31">Admin question</text>
+                <text class="gate-mono" x="26" y="51">in plain language</text>
+                <line x1="170" y1="60" x2="170" y2="82" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="166,82 170,90 174,82" fill="var(--ink)"/>
+                <rect x="14" y="90" width="312" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="113">Qwen2.5 7B</text>
+                <text class="gate-mono" x="26" y="133">picks from 3 reports,</text>
+                <text class="gate-mono" x="26" y="153">never writes SQL</text>
+                <line x1="170" y1="162" x2="170" y2="184" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="166,184 170,192 174,184" fill="var(--ink)"/>
+                <rect x="14" y="192" width="312" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="215">Server</text>
+                <text class="gate-mono" x="26" y="235">runs valid requests,</text>
+                <text class="gate-mono" x="26" y="255">branch set by login</text>
+                <line x1="170" y1="264" x2="170" y2="286" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="166,286 170,294 174,286" fill="var(--ink)"/>
+                <rect x="14" y="294" width="312" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="317">Data check</text>
+                <text class="gate-mono" x="26" y="337">Model words the reply.</text>
+                <text class="gate-mono" x="26" y="357">Did it read any data first?</text>
+                <line x1="84" y1="366" x2="84" y2="402" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="80,402 84,410 88,402" fill="var(--ink)"/>
+                <text class="gate-mono" x="98" y="392">yes</text>
+                <line x1="256" y1="366" x2="256" y2="402" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <polygon points="252,402 256,410 260,402" fill="var(--signal)"/>
+                <text class="gate-mono" x="270" y="392">no</text>
+                <rect x="14" y="410" width="150" height="72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="433">Answer</text>
+                <text class="gate-mono" x="26" y="453">stray numbers</text>
+                <text class="gate-mono" x="26" y="473">flagged</text>
+                <rect x="176" y="410" width="150" height="72" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+                <text class="gate-title" x="188" y="433">Refusal</text>
+                <text class="gate-mono" x="188" y="453">no data was read</text>
               </svg>
             </div>
             <figcaption class="fig-cap">
@@ -484,15 +555,12 @@
           <p class="chapter-sub">How I scored them, what I did not test, and what comes next. The two percentages come from different tests, so they cannot be compared.</p>
           <div class="step grid-equal" id="scoring-honest">
             <div>
-              <h3>The hardest part was scoring it honestly</h3>
+              <h3>My first scoring was too easy to pass</h3>
               <p>
                 My first law scoring only checked whether the right section was cited. It passed an answer that was in Chinese and legally wrong.
               </p>
               <p>
                 An independent AI review of the code caught the weak scoring, so I added checks for key facts and English. The 86% above uses the stricter version.
-              </p>
-              <p>
-                Reading the answers told me more than the score did.
               </p>
             </div>
             <div>

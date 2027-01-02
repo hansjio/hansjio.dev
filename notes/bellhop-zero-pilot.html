@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stopping Bellhop After 0/328 Real Bot PRs — Hans Jio Arca</title>
-  <meta name="description" content="Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
+  <meta name="description" content="Setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
   <meta name="author" content="Hans Jio Arca">
   <link rel="canonical" href="https://hansjio.dev/notes/bellhop-zero-pilot.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hansjio.dev/notes/bellhop-zero-pilot.html">
   <meta property="og:title" content="Stopping Bellhop After 0/328 Real Bot PRs — Hans Jio Arca">
-  <meta property="og:description" content="Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
+  <meta property="og:description" content="Setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
   <meta property="og:image" content="https://hansjio.dev/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stopping Bellhop After 0/328 Real Bot PRs — Hans Jio Arca">
-  <meta name="twitter:description" content="Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
+  <meta name="twitter:description" content="Setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.">
   <meta name="twitter:image" content="https://hansjio.dev/og-card.png">
   <meta name="twitter:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="citation_title" content="Stopping Bellhop after 0/328 real bot pull requests">
@@ -36,7 +36,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Stopping Bellhop after 0/328 real bot pull requests",
-  "description": "Field note on setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.",
+  "description": "Setting a 1% bar before launching Bellhop and parking the tool after scanning 328 bot PRs.",
   "url": "https://hansjio.dev/notes/bellhop-zero-pilot.html",
   "mainEntityOfPage": "https://hansjio.dev/notes/bellhop-zero-pilot.html",
   "image": "https://hansjio.dev/og-card.png",
@@ -96,22 +96,21 @@
 
         <article class="col-left">
           <header class="article-head essay-head">
-            <span class="status-tag">Field Note · Parked Pilot · December 2026</span>
             <h1>Stopping Bellhop after 0/328 real bot pull requests</h1>
           </header>
 
           <section class="art-sec essay-body">
             <p>
-              After tuning Bellhop to catch 55 of 55 planted test-cheating patterns with zero false alarms across 5,100 open-source commits, the default impulse was to announce a v1.0 launch and push for stars.
+              Bellhop caught 55 of 55 cheats I planted. After tuning, it raised no false alarms on 5,100 open-source commits. The obvious next step was to launch it.
             </p>
             <p>
-              Before running the field pilot on <a href="../projects/bellhop.html" class="u-link">Bellhop</a>, I wrote down one number: if fewer than 1% of real automated bot pull requests contained a confirmed cheat, I would park the launch. I did not want to spend months maintaining a fix for a problem I had not confirmed.
+              Before running the pilot on <a href="../projects/bellhop.html" class="u-link">Bellhop</a>, I wrote down one number: if fewer than 1% of real automated bot pull requests contained a confirmed cheat, I would park the launch. I did not want to spend months maintaining a fix for a problem I had not confirmed.
             </p>
             <p>
               The scan of 328 real bot pull requests confirmed zero cheats. The earlier tests had shown that the rules catch planted cheats and stay quiet on the commits I tuned them on. The pilot answered a different question: in that sample, cheating was too rare to justify a launch.
             </p>
             <p>
-              The code is still public, with the zero written down next to it. Because I had set the number before looking at the data, the result decided it.
+              I had set the number before looking at the data, so I kept to it. The code is still public.
             </p>
           </section>
         </article>
@@ -120,15 +119,15 @@
           <dl class="rail-dl">
             <div>
               <dt>Published</dt>
-              <dd>December 2026</dd>
+              <dd>20 December 2026</dd>
             </div>
             <div>
-              <dt>Maturity</dt>
+              <dt>Status</dt>
               <dd>Parked pilot (solo MIT tool)</dd>
             </div>
             <div>
-              <dt>Related Project</dt>
-              <dd><a href="../projects/bellhop.html" class="u-link">Bellhop Post-Mortem →</a></dd>
+              <dt>Related project</dt>
+              <dd><a href="../projects/bellhop.html" class="u-link">Bellhop →</a></dd>
             </div>
           </dl>
         </aside>
