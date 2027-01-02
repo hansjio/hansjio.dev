@@ -88,7 +88,7 @@
       </nav>
     </header>
 
-        <main id="main">
+    <main id="main">
       <a href="index.html" class="back-link">← Journal</a>
 
       <div class="page-band">
@@ -105,7 +105,7 @@
             </div>
             <div>
               <dt>Models</dt>
-              <dd>Qwen2.5 7B for answers, BGE-M3 for search</dd>
+              <dd>Qwen2.5 7B for answers, BGE-M3 for law search</dd>
             </div>
             <div>
               <dt>Runs on</dt>
@@ -135,7 +135,7 @@
               An admin can ask something like “Which branch sold the most this week?” It uses tool calling: the model picks one of three read-only reports, and the server runs the query. The model never writes SQL.
             </p>
             <p>
-              The branch limit comes from the user's login, not from the model. All three reports only read data, and the server rejects unknown tools and invalid options. Those limits do not depend on the model behaving well.
+              The branch limit comes from the user's login, not from the model. All three reports only read data, and the server rejects unknown tools and invalid options. Those limits do not depend on the model behaving well. If the model read no data, its reply is replaced with a refusal, and any number that is not in the data is flagged.
             </p>
           </section>
         </div>
@@ -148,7 +148,7 @@
                 <div class="chart-title">Two assistants, one local answer model</div>
                 <div class="chart-sub">Dashed lines mark the path to a refusal</div>
               </div>
-              <svg viewBox="0 0 980 342" role="img" aria-label="Two flows. Law assistant: a question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses. Sales assistant: an admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs the read-only query with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
+              <svg viewBox="0 0 980 342" role="img" aria-label="Two flows. Law assistant: a question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses. Sales assistant: an admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs valid requests as read-only queries, with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
               <text class="gate-mono" x="14" y="20">LAW ASSISTANT: FIND THE TEXT, THEN ANSWER FROM IT (RAG)</text>
               <line x1="174" y1="92" x2="204" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="204,88 212,92 204,96" fill="var(--ink)"/>
@@ -207,7 +207,7 @@
               <text class="gate-mono" x="224" y="293">never writes SQL</text>
               <rect x="410" y="232" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
               <text class="gate-title" x="422" y="257">Server</text>
-              <text class="gate-mono" x="422" y="276">runs read-only query,</text>
+              <text class="gate-mono" x="422" y="276">runs valid requests,</text>
               <text class="gate-mono" x="422" y="293">branch set by login</text>
               <rect x="608" y="212" width="160" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
               <text class="gate-title" x="620" y="248">Data check</text>
@@ -223,7 +223,7 @@
               </svg>
             </div>
             <figcaption class="fig-cap">
-              <b>Fig. 01. Each assistant must show a source or refuse.</b>
+              <b>Fig. 01. Each assistant must work from a source or refuse.</b>
               The law assistant has to cite a section it was given. The sales assistant has to read data before it answers.
             </figcaption>
           </figure>
@@ -258,13 +258,13 @@
                   <td>Sales</td>
                   <td>Questions to the real model</td>
                   <td class="num">13 of 13</td>
-                  <td>A small set, and I adjusted the wording on these same questions. This is not evidence of 100% accuracy.</td>
+                  <td>A small set, and I adjusted the assistant's wording while testing on these same questions. This is not evidence of 100% accuracy.</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p class="tbl-note">
-            None of these is a true unseen test. The law questions came in two sets. I wrote the second before making the fixes, but I had already seen its first results, and three of its questions are close to ones in the first. The sales assistant also has 11 tests with a scripted model and 4 query tests on real MySQL with answers worked out by hand.
+            None of these is a true unseen test. The 36 questions the law covers came in two sets, 24 in the first and 12 in the second. I wrote the second before making the fixes, but I had already seen its first results, and three of its questions are close to ones in the first. The sales assistant also has 11 tests with a scripted model and 4 query tests on real MySQL with answers worked out by hand.
           </p>
         </section>
 
@@ -272,9 +272,9 @@
           <section class="art-sec">
             <h2>What changed the results</h2>
             <ul class="prose-list">
-              <li><strong>Simpler search did better.</strong> I first combined keyword search with search by meaning. Dropping the keyword part moved the right section into the top 4 for 22 of 24 questions, up from 21.</li>
+              <li><strong>Simpler search did better.</strong> I first combined keyword search with search by meaning. Dropping the keyword part moved the right section into the top 4 for 22 of the 24 questions in the first set, up from 21.</li>
               <li><strong>Two more sections closed the gap.</strong> Giving the model 6 sections instead of 4 put the right one in front of it for all 24.</li>
-              <li><strong>Answer first, then decide.</strong> The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question. Together with the other changes, this raised correct citations on the second set from 9 to 11 of 12.</li>
+              <li><strong>Answer first, then decide.</strong> The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question. Together with the other changes, this raised correct citations on the second set from 9 to 11 of 12. On the stricter check in the table, that set scored 10 of 12.</li>
               <li><strong>Clear field names matter.</strong> The sales assistant said an item was below the reorder level by 3 units when it had 3 units left. Renaming the data field to say “units left” fixed this in the final run.</li>
             </ul>
           </section>
