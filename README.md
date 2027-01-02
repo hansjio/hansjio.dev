@@ -4,9 +4,9 @@ Static, zero-framework HTML/CSS/JS site for `hansjio.dev`. Built to stay readabl
 
 ## Structure
 
-- `index.html` — Responsive homepage (`1240px` constant shell, 3-link top nav `Home | Journal | About`, one primary sans typeface across all pages): **Projects** on the left, **Journal** and **Data Studies** on the right
+- `index.html` — Responsive homepage (`1240px` constant shell, 3-link top nav `Home | Notes | About`, one primary sans typeface across all pages): **Projects** on the left, **Notes** and **Data Studies** on the right
 - `projects/` — Dedicated publishable-article pages (`algospectral.html`, `carinderia-pos.html`, `lupong-tagapamayapa.html`, `tsektxt.html`, `bellhop.html`)
-- `notes/` — Dated journal essays with textbook-style inline figures (`index.html`, `tsektxt-reversed-labels.html`, `bellhop-zero-pilot.html`, `household-food-share.html`) + `rss.xml`
+- `notes/` — Dated notes and essays with textbook-style inline figures (`index.html`, `tsektxt-reversed-labels.html`, `bellhop-zero-pilot.html`, `household-food-share.html`) + `rss.xml`
 - `data-studies.html` — Interactive story-first archive of public-data and modeling studies (`js/data-studies.js`)
 - `about.html` — Background, experience, technical focus, education, campus leadership, and 10 completed credentials
 - `assets/images/carinderia/` — Scrubbed synthetic showcase screens (`North`, `South`, `Central`)

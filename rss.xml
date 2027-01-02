@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Hans Jio Arca — Journal</title>
+    <title>Hans Jio Arca — Notes</title>
     <link>https://hansjio.dev/notes/index.html</link>
     <atom:link href="https://hansjio.dev/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on what I build, measure, and test across software engineering, AI/ML evaluation, and data studies.</description>
