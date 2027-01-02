@@ -118,156 +118,182 @@
           </dl>
         </header>
 
-        <div class="grid-equal">
-          <section class="art-sec">
-            <h2>Law assistant</h2>
-            <p>
-              It covers the barangay justice law: 24 sections of Republic Act 7160 (Sections 399 to 422). Staff could ask in English or Tagalog, and it always answers in English. It uses retrieval-augmented generation (RAG), which means finding the relevant text first and then answering only from that text.
-            </p>
-            <p>
-              I chose this over fine-tuning because the law is short and fixed, and an answer needs a source people can check. With only 24 sections, a JSON file and a short similarity function do the search. There is no vector database.
-            </p>
-          </section>
+        <nav class="chapter-nav" aria-label="On this page">
+          <a href="#law">Law assistant</a>
+          <a href="#sales">Sales assistant</a>
+          <a href="#results">Test results</a>
+          <a href="#changes">What changed the results</a>
+          <a href="#misses">What still goes wrong</a>
+        </nav>
 
-          <section class="art-sec">
-            <h2>Sales assistant</h2>
-            <p>
-              An admin can ask something like “Which branch sold the most this week?” It uses tool calling: the model picks one of three read-only reports, and the server runs the query. The model never writes SQL.
-            </p>
-            <p>
-              The branch limit comes from the user's login, not from the model. All three reports only read data, and the server rejects unknown tools and invalid options. Those limits do not depend on the model behaving well. If the model read no data, its reply is replaced with a refusal, and any number that is not in the data is flagged.
-            </p>
-          </section>
-        </div>
-
-        <section class="art-sec">
-          <h2>How a question moves through each one</h2>
-          <figure class="fig-plate">
-            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
-              <div class="chart-head">
-                <div class="chart-title">Two assistants, one local answer model</div>
-                <div class="chart-sub">Dashed lines mark the path to a refusal</div>
+        <section class="art-sec chapter" id="law">
+          <h2>Law assistant</h2>
+          <p class="chapter-sub">Finds the right part of the law, then answers only from that text.</p>
+          <div class="grid-show">
+            <div>
+              <p>
+                It covers the barangay justice law: 24 sections of Republic Act 7160 (Sections 399 to 422). Staff could ask in English or Tagalog, and it always answers in English.
+              </p>
+              <p>
+                Finding the relevant text first and then answering from it is called retrieval-augmented generation (RAG). I chose this over fine-tuning because the law is short and fixed, and an answer needs a source people can check.
+              </p>
+              <p>
+                With only 24 sections, a JSON file and a short similarity function do the search. There is no vector database.
+              </p>
+            </div>
+            <figure class="fig-plate fig-raster">
+              <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable law assistant screenshot">
+                <img src="../assets/images/llm-assistants/law-assistant.jpg" alt="Law Assistant screen. The question, in Tagalog, asks whether a lawyer may be brought to a barangay hearing. The answer, in English, says parties must appear in person without counsel, except minors and incompetents, who may be assisted by next-of-kin who are not lawyers. The text of Section 415, Appearance of Parties in Person, is open below it." width="908" height="446" loading="lazy">
               </div>
-              <svg viewBox="0 0 980 342" role="img" aria-label="Two flows. Law assistant: a question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses. Sales assistant: an admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs valid requests as read-only queries, with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
-              <text class="gate-mono" x="14" y="20">LAW ASSISTANT: FIND THE TEXT, THEN ANSWER FROM IT (RAG)</text>
-              <line x1="174" y1="92" x2="204" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="204,88 212,92 204,96" fill="var(--ink)"/>
-              <line x1="372" y1="92" x2="402" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="402,88 410,92 402,96" fill="var(--ink)"/>
-              <line x1="570" y1="92" x2="600" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="600,88 608,92 600,96" fill="var(--ink)"/>
-              <line x1="768" y1="59" x2="798" y2="59" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="798,55 806,59 798,63" fill="var(--ink)"/>
-              <text class="gate-mono" x="785" y="51" text-anchor="middle">yes</text>
-              <line x1="768" y1="125" x2="798" y2="125" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
-              <polygon points="798,121 806,125 798,129" fill="var(--signal)"/>
-              <text class="gate-mono" x="785" y="117" text-anchor="middle">no</text>
-              <rect x="14" y="54" width="160" height="76" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="26" y="88">Question</text>
-              <text class="gate-mono" x="26" y="107">English or Tagalog</text>
-              <rect x="212" y="54" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="224" y="79">Search by meaning</text>
-              <text class="gate-mono" x="224" y="98">BGE-M3 model</text>
-              <text class="gate-mono" x="224" y="115">over 24 law sections</text>
-              <rect x="410" y="54" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="422" y="79">Qwen2.5 7B</text>
-              <text class="gate-mono" x="422" y="98">sees only the 6</text>
-              <text class="gate-mono" x="422" y="115">closest sections</text>
-              <rect x="608" y="34" width="160" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="620" y="70">Citation check</text>
-              <text class="gate-mono" x="620" y="89">Does the answer cite</text>
-              <text class="gate-mono" x="620" y="106">a section the search</text>
-              <text class="gate-mono" x="620" y="123">returned?</text>
-              <rect x="806" y="34" width="160" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="818" y="55">Answer</text>
-              <text class="gate-mono" x="818" y="74">section text shown</text>
-              <rect x="806" y="100" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
-              <text class="gate-title" x="818" y="121">Refusal</text>
-              <text class="gate-mono" x="818" y="140">no valid citation</text>
-              <line x1="14" y1="172" x2="966" y2="172" stroke="var(--rule)" stroke-width="1"/>
-              <text class="gate-mono" x="14" y="198">SALES ASSISTANT: THE MODEL PICKS A REPORT, THE SERVER RUNS IT (TOOL CALLING)</text>
-              <line x1="174" y1="270" x2="204" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="204,266 212,270 204,274" fill="var(--ink)"/>
-              <line x1="372" y1="270" x2="402" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="402,266 410,270 402,274" fill="var(--ink)"/>
-              <line x1="570" y1="270" x2="600" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="600,266 608,270 600,274" fill="var(--ink)"/>
-              <line x1="768" y1="237" x2="798" y2="237" stroke="var(--ink)" stroke-width="1.25"/>
-              <polygon points="798,233 806,237 798,241" fill="var(--ink)"/>
-              <text class="gate-mono" x="785" y="229" text-anchor="middle">yes</text>
-              <line x1="768" y1="303" x2="798" y2="303" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
-              <polygon points="798,299 806,303 798,307" fill="var(--signal)"/>
-              <text class="gate-mono" x="785" y="295" text-anchor="middle">no</text>
-              <rect x="14" y="232" width="160" height="76" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="26" y="266">Admin question</text>
-              <text class="gate-mono" x="26" y="285">in plain language</text>
-              <rect x="212" y="232" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="224" y="257">Qwen2.5 7B</text>
-              <text class="gate-mono" x="224" y="276">picks from 3 reports,</text>
-              <text class="gate-mono" x="224" y="293">never writes SQL</text>
-              <rect x="410" y="232" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="422" y="257">Server</text>
-              <text class="gate-mono" x="422" y="276">runs valid requests,</text>
-              <text class="gate-mono" x="422" y="293">branch set by login</text>
-              <rect x="608" y="212" width="160" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="620" y="248">Data check</text>
-              <text class="gate-mono" x="620" y="267">Model words the reply.</text>
-              <text class="gate-mono" x="620" y="284">Did it read any data</text>
-              <text class="gate-mono" x="620" y="301">first?</text>
-              <rect x="806" y="212" width="160" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="818" y="233">Answer</text>
-              <text class="gate-mono" x="818" y="252">stray numbers flagged</text>
-              <rect x="806" y="278" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
-              <text class="gate-title" x="818" y="299">Refusal</text>
-              <text class="gate-mono" x="818" y="318">no data was read</text>
+              <figcaption class="fig-cap">
+                <b>Fig. 01. A Tagalog question, an English answer, and the section it cites.</b>
+                The question asks whether you can bring a lawyer to a barangay hearing. This is one question it got right; the test results below show how often it did. The screen is from my own version, cropped to the question and answer, and contains no case records.
+              </figcaption>
+            </figure>
+          </div>
+          <figure class="fig-plate">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable law assistant diagram">
+              <svg viewBox="13 32 954 120" role="img" aria-label="A question in English or Tagalog goes to a BGE-M3 search over 24 law sections, then Qwen2.5 7B sees only the 6 closest sections. If its answer cites a section the search returned, the answer is shown with the section text; if not, it refuses.">
+                <line x1="174" y1="92" x2="204" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="204,88 212,92 204,96" fill="var(--ink)"/>
+                <line x1="372" y1="92" x2="402" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="402,88 410,92 402,96" fill="var(--ink)"/>
+                <line x1="570" y1="92" x2="600" y2="92" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="600,88 608,92 600,96" fill="var(--ink)"/>
+                <line x1="768" y1="59" x2="798" y2="59" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="798,55 806,59 798,63" fill="var(--ink)"/>
+                <text class="gate-mono" x="785" y="51" text-anchor="middle">yes</text>
+                <line x1="768" y1="125" x2="798" y2="125" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <polygon points="798,121 806,125 798,129" fill="var(--signal)"/>
+                <text class="gate-mono" x="785" y="117" text-anchor="middle">no</text>
+                <rect x="14" y="54" width="160" height="76" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="88">Question</text>
+                <text class="gate-mono" x="26" y="107">English or Tagalog</text>
+                <rect x="212" y="54" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="224" y="79">Search by meaning</text>
+                <text class="gate-mono" x="224" y="98">BGE-M3 model</text>
+                <text class="gate-mono" x="224" y="115">over 24 law sections</text>
+                <rect x="410" y="54" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="422" y="79">Qwen2.5 7B</text>
+                <text class="gate-mono" x="422" y="98">sees only the 6</text>
+                <text class="gate-mono" x="422" y="115">closest sections</text>
+                <rect x="608" y="34" width="160" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="620" y="70">Citation check</text>
+                <text class="gate-mono" x="620" y="89">Does the answer cite</text>
+                <text class="gate-mono" x="620" y="106">a section the search</text>
+                <text class="gate-mono" x="620" y="123">returned?</text>
+                <rect x="806" y="34" width="160" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="818" y="55">Answer</text>
+                <text class="gate-mono" x="818" y="74">section text shown</text>
+                <rect x="806" y="100" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+                <text class="gate-title" x="818" y="121">Refusal</text>
+                <text class="gate-mono" x="818" y="140">no valid citation</text>
               </svg>
             </div>
             <figcaption class="fig-cap">
-              <b>Fig. 01. Each assistant must work from a source or refuse.</b>
-              The law assistant has to cite a section it was given. The sales assistant has to read data before it answers.
-            </figcaption>
-          </figure>
-
-          <figure class="fig-plate fig-raster">
-            <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable law assistant screenshot">
-              <img src="../assets/images/llm-assistants/law-assistant.jpg" alt="Law Assistant screen. The question, in Tagalog, asks whether a lawyer may be brought to a barangay hearing. The answer, in English, says parties must appear in person without counsel, except minors and incompetents, who may be assisted by next-of-kin who are not lawyers. The text of Section 415, Appearance of Parties in Person, is open below it." width="908" height="446" loading="lazy">
-            </div>
-            <figcaption class="fig-cap">
-              <b>Fig. 02. A Tagalog question, an English answer, and the section it cites.</b>
-              The question asks whether you can bring a lawyer to a barangay hearing. This is one question it got right; the test results below show how often it did. The screen is from my own version, cropped to the question and answer, and contains no case records.
+              <b>Fig. 02. No valid citation, no answer.</b>
+              The law assistant has to cite a section it was given. The dashed line marks the path to a refusal.
             </figcaption>
           </figure>
         </section>
 
-        <section class="art-sec">
+        <section class="art-sec chapter" id="sales">
+          <h2>Sales assistant</h2>
+          <p class="chapter-sub">Picks a ready-made report, and the server runs it.</p>
+          <div class="grid-show">
+            <div>
+              <p>
+                An admin can ask something like “Which branch sold the most in the last 7 days?” The model picks one of three read-only reports, and the server runs the query. This is called tool calling. The model never writes SQL.
+              </p>
+              <p>
+                The branch limit comes from the user's login, not from the model. The server also rejects unknown tools and invalid options. Those limits do not depend on the model behaving well.
+              </p>
+              <p>
+                If the model read no data, its reply is replaced with a refusal, and any number that is not in the data is flagged.
+              </p>
+            </div>
+            <figure class="fig-plate fig-raster">
+              <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable sales assistant screenshot">
+                <img src="../assets/images/llm-assistants/sales-assistant-demo.jpg" alt="Sales Assistant screen. The question asks which branch sold the most in the last 7 days. The answer says Central, with sales of 23,370 pesos. Below it is a closed panel labelled Data used: sales summary." width="1392" height="924" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <b>Fig. 03. The answer, with the report it read one click away.</b>
+                The branches and sales are made up for this demo. I checked the 23,370 pesos against the demo database.
+              </figcaption>
+            </figure>
+          </div>
+          <figure class="fig-plate">
+            <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable sales assistant diagram">
+              <svg viewBox="13 210 954 120" role="img" aria-label="An admin question goes to Qwen2.5 7B, which picks from three reports and never writes SQL. The server runs valid requests as read-only queries, with the branch set by login, and the model words the reply. If it read data first, the answer is shown and numbers not in the data are flagged; if not, it refuses.">
+                <line x1="174" y1="270" x2="204" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="204,266 212,270 204,274" fill="var(--ink)"/>
+                <line x1="372" y1="270" x2="402" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="402,266 410,270 402,274" fill="var(--ink)"/>
+                <line x1="570" y1="270" x2="600" y2="270" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="600,266 608,270 600,274" fill="var(--ink)"/>
+                <line x1="768" y1="237" x2="798" y2="237" stroke="var(--ink)" stroke-width="1.25"/>
+                <polygon points="798,233 806,237 798,241" fill="var(--ink)"/>
+                <text class="gate-mono" x="785" y="229" text-anchor="middle">yes</text>
+                <line x1="768" y1="303" x2="798" y2="303" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <polygon points="798,299 806,303 798,307" fill="var(--signal)"/>
+                <text class="gate-mono" x="785" y="295" text-anchor="middle">no</text>
+                <rect x="14" y="232" width="160" height="76" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="26" y="266">Admin question</text>
+                <text class="gate-mono" x="26" y="285">in plain language</text>
+                <rect x="212" y="232" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="224" y="257">Qwen2.5 7B</text>
+                <text class="gate-mono" x="224" y="276">picks from 3 reports,</text>
+                <text class="gate-mono" x="224" y="293">never writes SQL</text>
+                <rect x="410" y="232" width="160" height="76" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="422" y="257">Server</text>
+                <text class="gate-mono" x="422" y="276">runs valid requests,</text>
+                <text class="gate-mono" x="422" y="293">branch set by login</text>
+                <rect x="608" y="212" width="160" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="620" y="248">Data check</text>
+                <text class="gate-mono" x="620" y="267">Model words the reply.</text>
+                <text class="gate-mono" x="620" y="284">Did it read any data</text>
+                <text class="gate-mono" x="620" y="301">first?</text>
+                <rect x="806" y="212" width="160" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text class="gate-title" x="818" y="233">Answer</text>
+                <text class="gate-mono" x="818" y="252">stray numbers flagged</text>
+                <rect x="806" y="278" width="160" height="50" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+                <text class="gate-title" x="818" y="299">Refusal</text>
+                <text class="gate-mono" x="818" y="318">no data was read</text>
+              </svg>
+            </div>
+            <figcaption class="fig-cap">
+              <b>Fig. 04. No data read, no answer.</b>
+              The sales assistant has to read data before it answers. The dashed line marks the path to a refusal.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="art-sec chapter" id="results">
           <h2>Test results</h2>
+          <p class="chapter-sub">Each square is one test question. Filled squares passed; outlined squares failed.</p>
           <div class="tbl-wrap" tabindex="0" role="region" aria-label="Scrollable test results table">
-            <table class="tbl">
+            <table class="tbl tbl-marks">
               <thead>
                 <tr>
-                  <th scope="col">Assistant</th>
-                  <th scope="col">Test questions</th>
-                  <th scope="col" class="num">Passed</th>
+                  <th scope="col">Test</th>
+                  <th scope="col">Passed</th>
                   <th scope="col">What to keep in mind</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Law</td>
-                  <td>The law covers the question</td>
-                  <td class="num">31 of 36</td>
+                  <td><strong>Law</strong><br>The law covers the question</td>
+                  <td><span class="mark-score">31 of 36</span><svg class="marks" viewBox="0 0 214 22" width="214" height="22" aria-hidden="true"><rect class="mark-pass" x="1" y="1" width="8" height="8"/><rect class="mark-pass" x="13" y="1" width="8" height="8"/><rect class="mark-pass" x="25" y="1" width="8" height="8"/><rect class="mark-pass" x="37" y="1" width="8" height="8"/><rect class="mark-pass" x="49" y="1" width="8" height="8"/><rect class="mark-pass" x="61" y="1" width="8" height="8"/><rect class="mark-pass" x="73" y="1" width="8" height="8"/><rect class="mark-pass" x="85" y="1" width="8" height="8"/><rect class="mark-pass" x="97" y="1" width="8" height="8"/><rect class="mark-pass" x="109" y="1" width="8" height="8"/><rect class="mark-pass" x="121" y="1" width="8" height="8"/><rect class="mark-pass" x="133" y="1" width="8" height="8"/><rect class="mark-pass" x="145" y="1" width="8" height="8"/><rect class="mark-pass" x="157" y="1" width="8" height="8"/><rect class="mark-pass" x="169" y="1" width="8" height="8"/><rect class="mark-pass" x="181" y="1" width="8" height="8"/><rect class="mark-pass" x="193" y="1" width="8" height="8"/><rect class="mark-pass" x="205" y="1" width="8" height="8"/><rect class="mark-pass" x="1" y="13" width="8" height="8"/><rect class="mark-pass" x="13" y="13" width="8" height="8"/><rect class="mark-pass" x="25" y="13" width="8" height="8"/><rect class="mark-pass" x="37" y="13" width="8" height="8"/><rect class="mark-pass" x="49" y="13" width="8" height="8"/><rect class="mark-pass" x="61" y="13" width="8" height="8"/><rect class="mark-pass" x="73" y="13" width="8" height="8"/><rect class="mark-pass" x="85" y="13" width="8" height="8"/><rect class="mark-pass" x="97" y="13" width="8" height="8"/><rect class="mark-pass" x="109" y="13" width="8" height="8"/><rect class="mark-pass" x="121" y="13" width="8" height="8"/><rect class="mark-pass" x="133" y="13" width="8" height="8"/><rect class="mark-pass" x="145" y="13" width="8" height="8"/><rect class="mark-miss" x="157" y="13" width="8" height="8"/><rect class="mark-miss" x="169" y="13" width="8" height="8"/><rect class="mark-miss" x="181" y="13" width="8" height="8"/><rect class="mark-miss" x="193" y="13" width="8" height="8"/><rect class="mark-miss" x="205" y="13" width="8" height="8"/></svg></td>
                   <td>A pass needs the right section, the key facts, and English. Only 6 of the 36 were in Tagalog, and 4 of those passed.</td>
                 </tr>
                 <tr>
-                  <td>Law</td>
-                  <td>It should refuse</td>
-                  <td class="num">10 of 10</td>
+                  <td><strong>Law</strong><br>It should refuse</td>
+                  <td><span class="mark-score">10 of 10</span><svg class="marks" viewBox="0 0 118 10" width="118" height="10" aria-hidden="true"><rect class="mark-pass" x="1" y="1" width="8" height="8"/><rect class="mark-pass" x="13" y="1" width="8" height="8"/><rect class="mark-pass" x="25" y="1" width="8" height="8"/><rect class="mark-pass" x="37" y="1" width="8" height="8"/><rect class="mark-pass" x="49" y="1" width="8" height="8"/><rect class="mark-pass" x="61" y="1" width="8" height="8"/><rect class="mark-pass" x="73" y="1" width="8" height="8"/><rect class="mark-pass" x="85" y="1" width="8" height="8"/><rect class="mark-pass" x="97" y="1" width="8" height="8"/><rect class="mark-pass" x="109" y="1" width="8" height="8"/></svg></td>
                   <td>A small set.</td>
                 </tr>
                 <tr>
-                  <td>Sales</td>
-                  <td>Questions to the real model</td>
-                  <td class="num">13 of 13</td>
+                  <td><strong>Sales</strong><br>Questions to the real model</td>
+                  <td><span class="mark-score">13 of 13</span><svg class="marks" viewBox="0 0 154 10" width="154" height="10" aria-hidden="true"><rect class="mark-pass" x="1" y="1" width="8" height="8"/><rect class="mark-pass" x="13" y="1" width="8" height="8"/><rect class="mark-pass" x="25" y="1" width="8" height="8"/><rect class="mark-pass" x="37" y="1" width="8" height="8"/><rect class="mark-pass" x="49" y="1" width="8" height="8"/><rect class="mark-pass" x="61" y="1" width="8" height="8"/><rect class="mark-pass" x="73" y="1" width="8" height="8"/><rect class="mark-pass" x="85" y="1" width="8" height="8"/><rect class="mark-pass" x="97" y="1" width="8" height="8"/><rect class="mark-pass" x="109" y="1" width="8" height="8"/><rect class="mark-pass" x="121" y="1" width="8" height="8"/><rect class="mark-pass" x="133" y="1" width="8" height="8"/><rect class="mark-pass" x="145" y="1" width="8" height="8"/></svg></td>
                   <td>A small set, and I adjusted the assistant's wording while testing on these same questions. This is not evidence of 100% accuracy.</td>
                 </tr>
               </tbody>
@@ -278,57 +304,93 @@
           </p>
         </section>
 
-        <div class="grid-equal">
-          <section class="art-sec">
-            <h2>What changed the results</h2>
-            <ul class="prose-list">
-              <li><strong>Simpler search did better.</strong> I first combined keyword search with search by meaning. Dropping the keyword part moved the right section into the top 4 for 22 of the 24 questions in the first set, up from 21.</li>
-              <li><strong>Two more sections closed the gap.</strong> Giving the model 6 sections instead of 4 put the right one in front of it for all 24.</li>
-              <li><strong>Answer first, then decide.</strong> The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question. Together with the other changes, this raised correct citations on the second set from 9 to 11 of 12. On the stricter check in the table, that set scored 10 of 12.</li>
-              <li><strong>Clear field names matter.</strong> The sales assistant said an item was below the reorder level by 3 units when it had 3 units left. Renaming the data field to say “units left” fixed this in the final run.</li>
-            </ul>
-          </section>
+        <section class="art-sec chapter" id="changes">
+          <h2>What changed the results</h2>
+          <p class="chapter-sub">Three fixes to the law assistant and one to the sales assistant.</p>
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Scrollable table of changes">
+            <table class="tbl tbl-changes">
+              <thead>
+                <tr>
+                  <th scope="col">Change</th>
+                  <th scope="col">Why it helped</th>
+                  <th scope="col">Before</th>
+                  <th scope="col">After</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Simpler search</strong><br>Law</td>
+                  <td>I first combined keyword search with search by meaning. Dropping the keyword part moved the right section into the top 4 more often, counted on the first set.</td>
+                  <td data-label="Before">21 of 24</td>
+                  <td data-label="After"><strong>22 of 24</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Two more sections</strong><br>Law</td>
+                  <td>Giving the model 6 sections instead of 4 put the right one in front of it every time, on the same set.</td>
+                  <td data-label="Before">22 of 24</td>
+                  <td data-label="After"><strong>24 of 24</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Answer first, then decide</strong><br>Law</td>
+                  <td>The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question. The counts are correct citations on the second set, and include the other changes. On the stricter check in the test results, that set scored 10 of 12.</td>
+                  <td data-label="Before">9 of 12</td>
+                  <td data-label="After"><strong>11 of 12</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Clear field names</strong><br>Sales</td>
+                  <td>It said an item was below the reorder level by 3 units when it had 3 units left. Renaming the data field to say “units left” fixed this in the final run.</td>
+                  <td data-label="Before">Misleading</td>
+                  <td data-label="After"><strong>Fixed</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-          <section class="art-sec">
-            <h2>What still goes wrong</h2>
-            <p>
-              A real citation can still sit beside a wrong detail. That is why the page shows the section text next to the answer. It is not legal advice.
-            </p>
-            <p>
-              The law assistant missed 5 of the 36 questions:
-            </p>
-            <ul class="prose-list">
-              <li>one wrong refusal</li>
-              <li>one incomplete answer</li>
-              <li>two correct answers that cited a neighbouring section</li>
-              <li>one correct answer that failed the language check because of a Tagalog legal term</li>
-            </ul>
-          </section>
-        </div>
+        <section class="art-sec chapter" id="misses">
+          <h2>What still goes wrong</h2>
+          <p class="chapter-sub">A real citation can still sit beside a wrong detail. That is why the page shows the section text next to the answer. It is not legal advice.</p>
+          <div class="grid-equal">
+            <div>
+              <h3>The 5 law questions it missed</h3>
+              <ul class="prose-list">
+                <li>one wrong refusal</li>
+                <li>one incomplete answer</li>
+                <li>two correct answers that cited a neighbouring section</li>
+                <li>one correct answer that failed the language check because of a Tagalog legal term</li>
+              </ul>
+            </div>
+            <div>
+              <h3>The hardest part was scoring it honestly</h3>
+              <p>
+                My first scoring only checked whether the right section was cited. It passed an answer that was in Chinese and legally wrong. An independent AI review of the code caught the weak scoring, so I added checks for key facts and English. The 31 of 36 above uses the stricter version.
+              </p>
+              <p>
+                Reading the answers told me more than the score did.
+              </p>
+            </div>
+          </div>
+          <div class="grid-equal">
+            <div>
+              <h3>Limits</h3>
+              <ul class="prose-list">
+                <li><strong>Speed:</strong> The law test averaged about 8 seconds a question. Most sales questions took under 8 seconds, but the first took 29 while the model loaded.</li>
+                <li><strong>Not compared:</strong> I did not test other models. I also did not test putting the whole law in the prompt, which might fit at about 2,560 words.</li>
+                <li><strong>Not reviewed again:</strong> The fixes made after the independent review have not had a second review.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Next tests</h3>
+              <ul class="prose-list">
+                <li>Collect new questions from real barangay staff.</li>
+                <li>Compare search against the whole-law prompt.</li>
+                <li>Try a second model.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-        <div class="grid-equal">
-          <section class="art-sec">
-            <h2>The hardest part was scoring it honestly</h2>
-            <p>
-              My first scoring only checked whether the right section was cited. It passed an answer that was in Chinese and legally wrong. An independent AI review of the code caught the weak scoring, so I added checks for key facts and English. The 31 of 36 above uses the stricter version.
-            </p>
-            <p>
-              Reading the answers told me more than the score did.
-            </p>
-          </section>
-
-          <section class="art-sec">
-            <h2>Limits and next tests</h2>
-            <ul class="prose-list">
-              <li><strong>Speed:</strong> The law test averaged about 8 seconds a question. Most sales questions took under 8 seconds, but the first took 29 while the model loaded.</li>
-              <li><strong>Not compared:</strong> I did not test other models. I also did not test putting the whole law in the prompt, which might fit at about 2,560 words.</li>
-              <li><strong>Not reviewed again:</strong> The fixes made after the independent review have not had a second review.</li>
-              <li><strong>Next:</strong> Collect new questions from real barangay staff, compare search against the whole-law prompt, and try a second model.</li>
-            </ul>
-          </section>
-        </div>
-
-        <section class="art-sec">
+        <section class="art-sec chapter">
           <h2>Appendix</h2>
           <div class="appendix-list">
             <details>
