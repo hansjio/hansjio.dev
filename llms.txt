@@ -15,6 +15,7 @@ Hans Jio Arca is based in Manila, PH and is pursuing a B.S. Computer Science, Ma
 ## Notes
 
 - [Notes Index](https://hansjio.dev/notes/index.html): Chronological field notes, build logs, and essays (also available via [RSS](https://hansjio.dev/rss.xml)).
+- [Two small local LLM assistants: what worked and what still fails](https://hansjio.dev/notes/local-llm-assistants.html): (2027-01-02) Two small assistants on local Qwen2.5 7B, not in production. Law retrieval: 31 of 36 covered questions fully right and 10 of 10 refusals. Sales tool calling: 13 of 13 on a small set it was also adjusted on.
 - [Stopping Bellhop after 0/328 real bot pull requests](https://hansjio.dev/notes/bellhop-zero-pilot.html): (2026-12-20) Setting a pre-registered 1% prevalence threshold before launching Bellhop and parking the tool after zero confirmed cheats in 328 bot PRs.
 - [What 3,005 reversed news labels taught us about domain transfer](https://hansjio.dev/notes/tsektxt-reversed-labels.html): (2026-12-08) Auditing 25,398 Philippine news articles post-defense, fixing 3,005 inverted labels, and measuring Taglish domain-transfer collapse.
 - [Beyond the data: household food share and Senior High School tracks](https://hansjio.dev/notes/household-food-share.html): (2025-12-15) Connecting PSA FIES household income surveys with DepEd enrollment totals covering 26.24M students across 17 Philippine regions.
