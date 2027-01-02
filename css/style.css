@@ -1754,6 +1754,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .study-panel p { line-height: 1.5; }
   .prose-list li { margin-top: 5pt; }
   .tbl th, .tbl td { padding-top: 5pt; padding-bottom: 5pt; }
+  .tbl th.num { white-space: normal; }
   .appendix-list summary { min-height: 0; padding: 6pt 0; }
   .appendix-body { padding: 2pt 0 8pt; }
 

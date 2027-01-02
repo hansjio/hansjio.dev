@@ -145,12 +145,12 @@
 
         <section class="art-sec chapter" id="law">
           <h2>Law assistant</h2>
-          <p class="chapter-sub">Finds the right part of the law, then answers only from that text.</p>
+          <p class="chapter-sub">Finds the right part of the law, then is told to answer only from that text.</p>
           <div class="step grid-equal" id="law-how">
             <div>
               <h3>How it works</h3>
               <p>
-                It covers the barangay justice law: 24 sections of Republic Act 7160 (Sections 399 to 422). Staff could ask in English or Tagalog, and it always answers in English.
+                It covers the barangay justice law: 24 sections of Republic Act 7160 (Sections 399 to 422). Staff could ask in English or Tagalog, and it is told to answer in English.
               </p>
               <p>
                 Finding the relevant text first and then answering from it is called retrieval-augmented generation (RAG). I chose this over fine-tuning because the law is short and fixed, and an answer needs a source people can check.
@@ -272,7 +272,7 @@
                 <strong>Simpler search.</strong> I first combined keyword search with search by meaning. Dropping the keyword part found the right section more often.
               </p>
               <p>
-                <strong>Two more sections.</strong> Giving the model the 6 closest sections instead of 4 put the right one in front of it every time.
+                <strong>Two more sections.</strong> Giving the model the 6 closest sections instead of 4 put the right one in front of it for all 24 questions in the first set.
               </p>
               <p>
                 <strong>Answer first, then decide.</strong> The model was refusing questions the law does answer. It now lists sections and answers before deciding whether the law covers the question.

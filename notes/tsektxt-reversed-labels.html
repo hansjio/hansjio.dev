@@ -118,7 +118,7 @@
               Between December 6 and 8, 2026, our team corrected every reversed label, grouped duplicates before splitting (17,739 train / 3,802 validation / 3,798 test), retrained RoBERTa-Tagalog, mBERT, and XLM-RoBERTa with three random seeds each, and published the corrected models on Hugging Face.
             </p>
             <p>
-              The bigger finding came from testing the rebuilt models on 245 Taglish social posts from the 2022 election, labeled by our own team. Macro-F1 fell from about 0.93 on news to 0.492–0.544. Only mBERT scored above a simple TF-IDF baseline (0.544 vs. 0.534), by less than its spread between seeds, and XLM-RoBERTa was significantly worse in accuracy. The models had learned how news sites write. That did not help them judge informal posts that mix Tagalog and English.
+              The bigger finding came from testing the rebuilt models on 245 Taglish social posts from the 2022 election, labeled by our own team. Macro-F1 fell from about 0.93 on news to 0.492–0.544. Only mBERT scored above a simple TF-IDF baseline (0.544 vs. 0.534), by less than its spread between seeds, and XLM-RoBERTa was significantly worse in accuracy. The models may have learned how news sites write, which would not help them judge informal posts that mix Tagalog and English.
             </p>
             <p>
               Publishing the correction next to a result that showed no gain felt uncomfortable at first. Knowing where the models fail turned out to be the most useful part of the thesis.
