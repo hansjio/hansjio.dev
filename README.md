@@ -10,6 +10,7 @@ Static, zero-framework HTML/CSS/JS site for `hansjio.dev`. Built to stay readabl
 - `data-studies.html` — Interactive story-first archive of public-data and modeling studies (`js/data-studies.js`)
 - `about.html` — Background, experience, technical focus, education, campus leadership, and 10 completed credentials
 - `assets/images/carinderia/` — Scrubbed synthetic showcase screens (`North`, `South`, `Central`)
+- `assets/images/llm-assistants/` — Cropped law-assistant screen (no case records or personal data)
 - `assets/images/tsektxt/` — V2 calibration and Phrase Integrated Gradients diagnostic figures
 
 ## Local Preview & Verification
