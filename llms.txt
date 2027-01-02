@@ -1,0 +1,43 @@
+# Hans Jio Arca
+
+> Software engineering and AI/ML engineering in Manila. Personal site and lab notebook covering shipped projects, research benchmarks, public-data studies, and working notes.
+
+Hans Jio Arca is based in Manila, PH and is pursuing a B.S. Computer Science, Major in Data Science at Adamson University (expected 2027). Contact: hansj.arca@gmail.com. Public profiles: [GitHub](https://github.com/hansjio), [Hugging Face](https://huggingface.co/hansjio).
+
+## Projects
+
+- [AlgoSpectral](https://hansjio.dev/projects/algospectral.html): Six-bot Interactive Brokers paper-trading system for US and Hong Kong equities with a central risk layer, fail-closed startup broker reconciliation, and operator console. Paper-only; no live capital and no proven market edge (0 of 16 Sharpe ratios survived multiple-testing correction across 413 variants).
+- [TsekTxt: Taglish Election Misinformation Benchmark](https://hansjio.dev/projects/tsektxt.html): Undergraduate NLP thesis (4-person team, Adamson University, defended and revised v2 in December 2026). Corrected 3,005 reversed source labels in 25,339 formal Philippine news articles; transformers reached 93.3-94.3% in-domain accuracy, yet 3-seed macro-F1 on 245 adjudicated Taglish posts dropped to 0.492-0.544 versus a 0.534 TF-IDF baseline.
+- [Bellhop](https://hansjio.dev/projects/bellhop.html): Open-source (MIT) Rust CLI and GitHub Action with 35 static rules catching faked passing builds in AI pull requests. Caught 55/55 synthetic planted cheats and reached 0 false alarms across 5,100 open-source commits after tuning 6 false positives, then parked after a 328-PR real bot pilot found 0 confirmed cheats (below a pre-registered 1% bar).
+- [Carinderia POS](https://hansjio.dev/projects/carinderia-pos.html): Multi-branch point-of-sale and inventory system (May-Sep 2025, contract) using MySQL 8 schemas, transactional stock-deduction triggers, and Next.js/Node.js REST APIs connecting a central kitchen to three retail branches. Public showcase uses scrubbed synthetic data.
+- [Lupong Tagapamayapa CCRMS](https://hansjio.dev/projects/lupong-tagapamayapa.html): Offline PHP/MySQL criminal and civil case-records management system (Jan-May 2025, 6-person student team) deployed on-site at Barangay Molino III, Bacoor, Cavite with role-based access, audit logs, Excel reporting, and encrypted USB backups (5/5 partner and faculty evaluation).
+
+## Journal
+
+- [Journal Index](https://hansjio.dev/notes/index.html): Chronological field notes, build logs, and essays (also available via [RSS](https://hansjio.dev/rss.xml)).
+- [Stopping Bellhop after 0/328 real bot pull requests](https://hansjio.dev/notes/bellhop-zero-pilot.html): (2026-12-20) Setting a pre-registered 1% prevalence threshold before launching Bellhop and parking the tool after zero confirmed cheats in 328 bot PRs.
+- [What 3,005 reversed news labels taught us about domain transfer](https://hansjio.dev/notes/tsektxt-reversed-labels.html): (2026-12-08) Auditing 25,398 Philippine news articles post-defense, fixing 3,005 inverted labels, and measuring Taglish domain-transfer collapse.
+- [Beyond the data: household food share and Senior High School tracks](https://hansjio.dev/notes/household-food-share.html): (2025-12-15) Connecting PSA FIES household income surveys with DepEd enrollment totals covering 26.24M students across 17 Philippine regions.
+
+## Data Studies
+
+- [Data Studies](https://hansjio.dev/data-studies.html): Public-data analyses and applied modeling studies with documented datasets, findings, and limits.
+- [Household economics & K-12 school enrollment](https://hansjio.dev/data-studies.html#household-economics): Dec 2025 solo regional study (PSA FIES + DepEd, 26.24M enrollees across 17 regions); regional aggregates only, no individual household causality.
+- [Malaria symptom profiling](https://hansjio.dev/data-studies.html#malaria-profiling): Oct 2025 4-person coursework Decision Tree (1,622 records; 94.61% test accuracy on n=649 vs ~72% majority baseline); coursework only, not a clinical tool.
+- [DPWH flood-control spending](https://hansjio.dev/data-studies.html#dpwh-flood-control): Oct 2025 3-person public-records analysis (9,855 contracts totaling PHP 545.65B across 2,409 contractors, Jul 2022-May 2025); descriptive analysis only.
+
+## About
+
+- [About Hans Jio Arca](https://hansjio.dev/about.html): Experience, technical focus, education, campus leadership, and 10 completed credentials (9 with external verification links).
+
+## Optional
+
+- [Sitemap](https://hansjio.dev/sitemap.xml)
+- [RSS Feed](https://hansjio.dev/rss.xml)
+- [Bellhop repository](https://github.com/hansjio/bellhop)
+- [TsekTxt training repository](https://github.com/hansjio/tsektxt-model-training)
+- [TsekTxt local demo repository](https://github.com/hansjio/tsektxt-app)
+- [Carinderia POS showcase repository](https://github.com/hansjio/carinderia-pos-showcase)
+- [TsekTxt RoBERTa-Tagalog model](https://huggingface.co/hansjio/tsektxt-roberta-tagalog)
+- [TsekTxt mBERT model](https://huggingface.co/hansjio/tsektxt-mbert)
+- [TsekTxt XLM-RoBERTa model](https://huggingface.co/hansjio/tsektxt-xlmr)
