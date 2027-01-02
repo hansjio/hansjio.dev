@@ -19,14 +19,14 @@
       <link>https://hansjio.dev/notes/bellhop-zero-pilot.html</link>
       <guid>https://hansjio.dev/notes/bellhop-zero-pilot.html</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Setting a pre-registered 1% prevalence threshold before launching a Rust static analyzer for AI pull requests.</description>
+      <description>Setting a 1% bar before launching Bellhop, a tool that looks for faked passing builds, then parking it after zero confirmed cheats in 328 bot pull requests.</description>
     </item>
     <item>
       <title>What 3,005 reversed news labels taught us about domain transfer</title>
       <link>https://hansjio.dev/notes/tsektxt-reversed-labels.html</link>
       <guid>https://hansjio.dev/notes/tsektxt-reversed-labels.html</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Catching 3,005 inverted labels after thesis defense and measuring why formal news classifiers fail to clearly outperform TF-IDF on Taglish election posts.</description>
+      <description>Finding 3,005 reversed labels after our thesis defense, and why models trained on news show no clear gain over TF-IDF on Taglish election posts.</description>
     </item>
     <item>
       <title>Beyond the data: household food share and Senior High School tracks</title>

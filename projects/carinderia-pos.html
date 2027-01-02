@@ -85,7 +85,7 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Contract · Public Scrubbed Showcase · 2025</span>
+          <span class="status-tag">Contract · Public Showcase · 2025</span>
           <h1>Carinderia POS</h1>
           <p class="article-lede">
             Multi-branch point-of-sale and inventory system linking one central production kitchen (HQ) to three retail branches with transactional MySQL stock deduction.
@@ -119,9 +119,9 @@
           </section>
 
           <section class="art-sec">
-            <h2>Scope &amp; Demo Boundary</h2>
+            <h2>My Part &amp; Demo Data</h2>
             <p>
-              My part covered the system architecture, MySQL 8 database schema, triggers, and Next.js / Node.js REST APIs. The client repository is private; all screens and branch names below come from a scrubbed synthetic demo build (<code>North</code>, <code>South</code>, <code>Central</code>).
+              My part covered the system architecture, MySQL 8 database schema, triggers, and Next.js / Node.js REST APIs. The client's code is private. The screens below come from a demo build with made-up branches (North, South, Central) and made-up figures.
             </p>
           </section>
         </div>
@@ -131,8 +131,8 @@
           <figure class="fig-plate">
           <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
             <div class="chart-head">
-              <div class="chart-title">Transactional stock boundary &amp; two-phase transfer states</div>
-              <div class="chart-sub">Branch-scoped RBAC · single MySQL 8 transaction per sale · explicit in-transit inventory</div>
+              <div class="chart-title">How a sale and a dish transfer change stock</div>
+              <div class="chart-sub">Each role sees its own branch. Each sale is saved in one database transaction.</div>
             </div>
             <svg viewBox="0 0 920 236" role="img" aria-label="Orthogonal architecture: HQ admin and 3 branch cashiers connect via branch-scoped RBAC to Next.js API routes, committing one SQL transaction per sale through MySQL 8 stock triggers to stock and credit ledgers; below, dish transfers move from Pending (HQ stock deducts) via HQ dispatch to In Transit, then branch confirmation to Received (branch stock increments).">
               <!-- Top row: Architecture with boundary invariants -->
@@ -183,7 +183,7 @@
 
               <rect x="360" y="156" width="200" height="60" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
               <text class="gate-title" x="374" y="181">2. In Transit</text>
-              <text class="gate-mono" x="374" y="201">in-transit stock explicit</text>
+              <text class="gate-mono" x="374" y="201">stock on the way</text>
 
               <rect x="686" y="156" width="220" height="60" fill="var(--bg)" stroke="var(--signal)" stroke-width="1.6"/>
               <text class="gate-title" x="700" y="181">3. Received</text>
@@ -198,12 +198,11 @@
       </section>
 
         <section class="art-sec">
-          <h2>Selected Interface Screens (Synthetic Demo Data)</h2>
-          <p class="muted-text">Captured from the scrubbed showcase build using fictional branch names (<code>North</code>, <code>South</code>, <code>Central</code>) and made-up figures.</p>
+          <h2>Screens (Made-Up Data)</h2>
           <div class="screen-grid">
           <figure class="screen-card">
-            <img src="../assets/images/carinderia/dashboard.jpg" alt="Carinderia POS HQ dashboard showing synthetic North, South, and Central branch totals" width="1280" height="800" loading="lazy">
-            <figcaption><strong>HQ Dashboard</strong>: Cross-branch daily sales and pending dish transfers (synthetic data).</figcaption>
+            <img src="../assets/images/carinderia/dashboard.jpg" alt="Carinderia POS HQ dashboard showing made-up North, South, and Central branch totals" width="1280" height="800" loading="lazy">
+            <figcaption><strong>HQ Dashboard</strong>: Cross-branch daily sales and pending dish transfers.</figcaption>
           </figure>
           <figure class="screen-card">
             <img src="../assets/images/carinderia/pos.jpg" alt="Carinderia POS checkout interface with live stock status and half-price buttons" width="1280" height="800" loading="lazy">
@@ -224,8 +223,8 @@
           <section class="art-sec">
             <h2>Key Database Decisions</h2>
             <ul class="prose-list">
-              <li><strong>Stock deduction lives in MySQL triggers, not application code:</strong> Saving a sale line deducts branch stock inside the same database transaction, preventing drift across concurrent cashier sessions and rolling back cleanly on failed writes. <em>Trade-off:</em> business rules live partly inside SQL rather than being obvious from TypeScript routes alone.</li>
-              <li><strong>Two-phase transfer accounting:</strong> HQ stock drops when a transfer is created (<code>Pending</code>), and branch stock rises only when confirmed (<code>Received</code>), making in-transit inventory explicit.</li>
+              <li><strong>Stock deduction lives in MySQL triggers, not application code:</strong> Saving a sale line deducts branch stock in the same database transaction, so if either write fails, both are undone. <em>Trade-off:</em> business rules live partly inside SQL rather than being obvious from TypeScript routes alone.</li>
+              <li><strong>Two-phase transfer accounting:</strong> HQ stock drops when a transfer is created (<code>Pending</code>), and branch stock rises only when confirmed (<code>Received</code>), so stock on the way is always visible.</li>
               <li><strong>Derived credit balances:</strong> Customer credit (<em>utang</em>) is stored as a regular sale paired with individual repayment rows; remaining balances are always computed rather than stored as a separate mutable total.</li>
             </ul>
           </section>
@@ -243,7 +242,7 @@
         <section class="art-sec">
           <h2>Later Experiment (Not in Production)</h2>
           <p>
-            In December 2026 I added a small sales-question assistant to my own version of this project. It was not part of the client work, and no client has used it. <a href="../notes/local-llm-assistants.html" class="u-link">Read the technical note →</a>
+            In 2026 I added a small sales-question assistant to my own version of this project. It was not part of the client work, and no client has used it. <a href="../notes/local-llm-assistants.html" class="u-link">Read the technical note →</a>
           </p>
         </section>
 
@@ -255,9 +254,9 @@
               <div class="appendix-body">
                 <dl class="meta-dl">
                   <dt>Showcase repo</dt><dd><a href="https://github.com/hansjio/carinderia-pos-showcase" target="_blank" rel="noopener noreferrer" class="u-link">github.com/hansjio/carinderia-pos-showcase ↗</a></dd>
-                  <dt>Provenance</dt><dd>Retrospective documentation written 2026-12-28 against commit <code>f816b5b</code> of the private client codebase</dd>
+                  <dt>Provenance</dt><dd>Written up in December 2026 from the private code</dd>
                   <dt>Stack</dt><dd>Next.js, React, TypeScript, Node.js, MySQL 8</dd>
-                  <dt>Rights note</dt><dd>Client code remains private; portfolio showcase contains zero operating-business identifiers or customer data</dd>
+                  <dt>Rights note</dt><dd>The client's code stays private. The showcase has diagrams and screenshots only, with no customer data.</dd>
                 </dl>
               </div>
             </details>

@@ -9,7 +9,7 @@ Static, zero-framework HTML/CSS/JS site for `hansjio.dev`. Built to stay readabl
 - `notes/` — Dated notes and essays with textbook-style inline figures (`index.html`, `local-llm-assistants.html`, `tsektxt-reversed-labels.html`, `bellhop-zero-pilot.html`, `household-food-share.html`) + `rss.xml`
 - `data-studies.html` — Interactive story-first archive of public-data and modeling studies (`js/data-studies.js`)
 - `about.html` — Background, experience, technical focus, education, campus leadership, and 10 completed credentials
-- `assets/images/carinderia/` — Scrubbed synthetic showcase screens (`North`, `South`, `Central`)
+- `assets/images/carinderia/` — Showcase screens with made-up data (`North`, `South`, `Central`)
 - `assets/images/llm-assistants/` — Law-assistant screen (cropped, no case records) and sales-assistant screen (made-up branches and sales)
 - `assets/images/tsektxt/` — V2 calibration and Phrase Integrated Gradients diagnostic figures
 

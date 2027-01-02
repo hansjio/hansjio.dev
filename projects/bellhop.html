@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bellhop — Hans Jio Arca</title>
-  <meta name="description" content="Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a 0/328 field pilot.">
+  <meta name="description" content="Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a pilot found none in 328 real bot pull requests.">
   <meta name="author" content="Hans Jio Arca">
   <link rel="canonical" href="https://hansjio.dev/projects/bellhop.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hansjio.dev/projects/bellhop.html">
   <meta property="og:title" content="Bellhop — Hans Jio Arca">
-  <meta property="og:description" content="Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a 0/328 field pilot.">
+  <meta property="og:description" content="Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a pilot found none in 328 real bot pull requests.">
   <meta property="og:image" content="https://hansjio.dev/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bellhop — Hans Jio Arca">
-  <meta name="twitter:description" content="Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a 0/328 field pilot.">
+  <meta name="twitter:description" content="Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a pilot found none in 328 real bot pull requests.">
   <meta name="twitter:image" content="https://hansjio.dev/og-card.png">
   <meta name="twitter:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Bellhop",
-  "description": "Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a 0/328 field pilot.",
+  "description": "Open-source Rust CLI and GitHub Action with 35 rules catching faked passing builds in AI-written pull requests; parked after a pilot found none in 328 real bot pull requests.",
   "url": "https://hansjio.dev/projects/bellhop.html",
   "codeRepository": "https://github.com/hansjio/bellhop",
   "license": "https://opensource.org/licenses/MIT",
@@ -80,10 +80,10 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Open Source (MIT) · Solo Author · Parked After Null Field Pilot · 2026</span>
+          <span class="status-tag">Open Source (MIT) · Solo Author · Parked After Pilot · 2026</span>
           <h1>Bellhop</h1>
           <p class="article-lede">
-            A Rust command-line tool and GitHub Action with 35 static rules catching faked passing builds in AI-written pull requests, parked after a 328-PR real-world pilot found zero confirmed cases.
+            A Rust command-line tool and GitHub Action with 35 static rules catching faked passing builds in AI-written pull requests, parked after a pilot on 328 real pull requests found zero confirmed cases.
           </p>
           <dl class="meta-strip">
             <div>
@@ -96,7 +96,7 @@
             </div>
             <div>
               <dt>Status</dt>
-              <dd>Parked after null field pilot (&lt; 1% bar)</dd>
+              <dd>Parked: pilot found no cheats</dd>
             </div>
             <div>
               <dt>Repository</dt>
@@ -109,14 +109,14 @@
           <section class="art-sec">
             <h2>Why I Built It</h2>
             <p>
-              Coding agents occasionally reward-hack CI checks by silently skipping tests, weakening assertions, or forcing zero exit codes so a broken build reports green. Bellhop scans pull request diffs across 35 built-in static rules to flag those patterns automatically.
+              A coding agent can make a broken build look green by skipping tests, weakening assertions, or forcing a zero exit code. Bellhop checks the changes in a pull request against 35 built-in rules and flags those patterns.
             </p>
           </section>
 
           <section class="art-sec">
             <h2>Why I Stopped</h2>
             <p>
-              Before launching publicly, I set a numeric go/no-go bar: at least 1% confirmed prevalence across real automated pull requests. When the field pilot scanned 328 real bot PRs and returned zero confirmed cheats, I parked the launch rather than marketing a tool without demonstrated real-world demand.
+              Before launching, I set a bar: at least 1% of real bot pull requests had to contain a confirmed cheat. The pilot scanned 328 and confirmed none, so I parked the launch. I had no evidence that the problem was common enough to need the tool.
             </p>
           </section>
         </div>
@@ -125,48 +125,46 @@
           <figure class="fig-plate">
           <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable evaluation funnel diagram">
             <div class="chart-head">
-              <div class="chart-title">Pre-launch evaluation stages · 35 static rules across 2 Rust crates</div>
-              <div class="chart-sub">Only Stage 3 carried a pre-registered launch bar (≥ 1% confirmed real bot cheats)</div>
+              <div class="chart-title">Three checks before launch</div>
+              <div class="chart-sub">Only the pilot had a launch bar, set in advance: cheats confirmed in at least 1% of bot pull requests</div>
             </div>
-            <svg viewBox="0 0 960 156" role="img" aria-label="Three-stage Bellhop evaluation: Stage 1 synthetic fixtures caught 55 of 55 planted cheats across 35 static rules; Stage 2 OSS audit reached 0 false alarms across 5,100 commits in 18 repos after fixing 6 false positives; Stage 3 field pilot found 0 confirmed cheats in 328 bot pull requests, below the pre-registered 1 percent launch bar and parking the launch.">
+            <svg viewBox="0 0 960 156" role="img" aria-label="Three-stage Bellhop evaluation: Stage 1 synthetic fixtures caught 55 of 55 planted cheats across 35 static rules; Stage 2 OSS audit reached 0 false alarms across 5,100 commits in 18 repos after fixing 6 false positives; Stage 3 field pilot found 0 confirmed cheats in 328 bot pull requests, below the 1 percent launch bar set in advance, so the launch was parked.">
               <line x1="210" y1="78" x2="284" y2="78" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="284,74 292,78 284,82" fill="var(--ink)"/>
-              <text class="gate-mono" x="247" y="68" text-anchor="middle">55 / 55</text>
 
               <line x1="494" y1="78" x2="568" y2="78" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="568,74 576,78 568,82" fill="var(--ink)"/>
-              <text class="gate-mono" x="531" y="68" text-anchor="middle">0 tuned</text>
 
               <line x1="768" y1="78" x2="840" y2="78" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
               <polygon points="840,74 848,78 840,82" fill="var(--signal)"/>
-              <text class="gate-mono" x="804" y="68" text-anchor="middle">&lt; 1% halt</text>
+              <text class="gate-mono" x="804" y="68" text-anchor="middle">below 1%</text>
 
               <rect x="14" y="20" width="196" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-mono" x="28" y="42">STAGE 1 · SYNTHETIC</text>
+              <text class="gate-mono" x="28" y="42">1 · PLANTED CHEATS</text>
               <text class="gate-title" x="28" y="70">55 / 55 caught</text>
-              <text class="gate-txt" x="28" y="94">Planted build cheats</text>
-              <text class="gate-mono" x="28" y="116">35 static rules</text>
+              <text class="gate-txt" x="28" y="94">synthetic test cases</text>
+              <text class="gate-mono" x="28" y="116">35 rules</text>
 
               <rect x="292" y="20" width="202" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-mono" x="306" y="42">STAGE 2 · OSS AUDIT</text>
-              <text class="gate-title" x="306" y="70">0 / 5,100 commits</text>
-              <text class="gate-txt" x="306" y="94">18 open-source repos</text>
-              <text class="gate-mono" x="306" y="116">after 6 FP fixed</text>
+              <text class="gate-mono" x="306" y="42">2 · OPEN-SOURCE CODE</text>
+              <text class="gate-title" x="306" y="70">0 false alarms</text>
+              <text class="gate-txt" x="306" y="94">5,100 commits, 18 repos</text>
+              <text class="gate-mono" x="306" y="116">after fixing 6</text>
 
               <rect x="576" y="20" width="192" height="116" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
-              <text class="gate-mono" x="590" y="42">STAGE 3 · FIELD PILOT</text>
-              <text class="gate-title" x="590" y="70">0 / 328 bot PRs</text>
-              <text class="gate-txt" x="590" y="94">Gate: ≥ 1% cheats</text>
-              <text class="gate-mono" x="590" y="116">observed: 0.0%</text>
+              <text class="gate-mono" x="590" y="42">3 · REAL PILOT</text>
+              <text class="gate-title" x="590" y="70">0 confirmed cheats</text>
+              <text class="gate-txt" x="590" y="94">328 bot pull requests</text>
+              <text class="gate-mono" x="590" y="116">needed at least 1%</text>
 
               <rect x="848" y="46" width="98" height="64" fill="var(--bg)" stroke="var(--signal)" stroke-width="1.6"/>
               <text class="gate-word word-halt" x="897" y="75">PARKED</text>
-              <text class="gate-mono" x="897" y="95" text-anchor="middle">MIT repo kept</text>
+              <text class="gate-mono" x="897" y="95" text-anchor="middle">code still public</text>
             </svg>
           </div>
           <figcaption class="fig-cap">
-            <b>Fig. 01. Bellhop passed both lab stages, then found nothing to catch in the field.</b>
-            I fixed the 1% real-world bar (Stage 3, dashed branch) before the pilot, so zero confirmed cheats in 328 bot PRs stopped the launch. The Stage 2 zero came after fixing 6 false positives on the same commits, so it is a tuned result, not an independent error rate.
+            <b>Fig. 01. Bellhop passed its own tests, then found nothing to catch in real pull requests.</b>
+            The zero in step 2 came after I fixed 6 false alarms found in the same commits, so it is a tuned result, not an independent error rate.
           </figcaption>
         </figure>
         </div>
@@ -185,22 +183,22 @@
             </thead>
             <tbody>
               <tr>
-                <td>Planted-cheat recall</td>
-                <td class="num">55 fixtures</td>
+                <td>Planted cheats caught</td>
+                <td class="num">55</td>
                 <td class="num win">55 / 55</td>
-                <td>Across 35 static rules (2 known coverage gaps documented in repo)</td>
+                <td>35 rules; 2 known gaps are documented in the repository</td>
               </tr>
               <tr>
-                <td>False-alarm audit (18 OSS repos)</td>
+                <td>False alarms (18 open-source repos)</td>
                 <td class="num">5,100 commits</td>
                 <td class="num win">0 (after tuning)</td>
-                <td>Fixed 6 false positives surfaced in the second corpus batch (1,600 commits) and re-ran on the same corpus, so this is not an independent error estimate</td>
+                <td>6 came up in the second batch (1,600 commits). I fixed them and reran the same commits.</td>
               </tr>
               <tr>
-                <td>Real-world bot PR pilot</td>
-                <td class="num">328 PRs</td>
+                <td>Real bot pull requests</td>
+                <td class="num">328</td>
                 <td class="num">0 confirmed</td>
-                <td>Below pre-registered 1% prevalence threshold (Wilson 95% interval: 0–1.2%); public launch parked</td>
+                <td>Below the 1% bar (95% interval: 0–1.2%), so the launch was parked</td>
               </tr>
             </tbody>
           </table>
@@ -210,8 +208,8 @@
         <section class="art-sec">
           <h2>Known Limits</h2>
           <ul class="prose-list grid-equal">
-            <li><strong>Unproven field prevalence:</strong> Scanning 328 public bot PRs found zero confirmed reward-hacking commits, so the tool remains parked unless real-world prevalence changes. With 328 PRs, a true rate just above 1% is not ruled out (Wilson 95% interval: 0–1.2%).</li>
-            <li><strong>Static pattern boundaries:</strong> Two known evasion/coverage gaps are documented openly in the repository; static diff scanning cannot catch semantic test weakening that preserves valid syntax.</li>
+            <li><strong>Small pilot:</strong> 328 pull requests cannot rule out a true rate just above 1% (95% interval: 0–1.2%).</li>
+            <li><strong>Patterns only:</strong> Bellhop reads the changed lines and does not run the code. It misses a test that was rewritten to check less but still looks normal.</li>
           </ul>
         </section>
 

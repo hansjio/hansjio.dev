@@ -10,19 +10,19 @@
   var scenarios = {
     match: {
       word: 'Armed.',
-      why: 'The permanent order ID matches, the linked type-2 stop is active at the broker, and the daily loss cap is saved atomically.',
+      why: 'The permanent order ID matches, the linked stop is active at the broker, and the daily loss cap is saved.',
       localId: '1840027902',
-      brokerStop: '40 @ 112.00, type 2'
+      brokerStop: '40 @ 112.00'
     },
     id: {
       word: 'Halt.',
       why: 'The locally saved permId is actually a temporary session orderId (412). Session IDs can repeat across restarts, so the match cannot be proven.',
       localId: '412',
-      brokerStop: '40 @ 112.00, type 2'
+      brokerStop: '40 @ 112.00'
     },
     stop: {
       word: 'Halt.',
-      why: 'The buy order matches, but the broker shows no linked type-2 stop protecting the 40 open shares.',
+      why: 'The buy order matches, but the broker shows no linked stop protecting the 40 open shares.',
       localId: '1840027902',
       brokerStop: 'none'
     }
