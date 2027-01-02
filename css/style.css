@@ -1532,13 +1532,18 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
   .tbl:not(.tbl-wide) th, .tbl:not(.tbl-wide) td { padding-right: 8px; }
   .tbl:not(.tbl-wide) .num { padding-right: 0; padding-left: 8px; }
   #startup-gate .tbl { min-width: 0; }
+  #startup-gate .tbl td:nth-child(2),
+  #startup-gate .tbl td:nth-child(3) { white-space: normal; }
+  #startup-gate .tbl th:last-child,
+  #startup-gate .tbl td:last-child { padding-right: 0; }
   /* Label and value on one line, the note under them */
-  .tbl-prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tbl-prose tbody, .tbl-prose { display: block; }
   .tbl-prose tbody { border-top: 1.5px solid var(--strong); }
   .tbl-prose tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 10px 0; }
   .tbl-prose tr + tr { border-top: 1px solid var(--rule); }
-  .tbl.tbl-prose td { padding: 0; }
+  .tbl.tbl-prose td,
+  .tbl.tbl-prose td.num { padding: 0; }
   .tbl-prose td:first-child { font-weight: 600; }
   .tbl-prose td:last-child { grid-column: 1 / -1; color: var(--muted); }
   .log-row,
