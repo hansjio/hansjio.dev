@@ -85,10 +85,9 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Civic Deployment · On-Site Offline Web App · 2025</span>
           <h1>Lupong Tagapamayapa CCRMS</h1>
           <p class="article-lede">
-            Criminal and civil case-records management system built by our 6-person student team and deployed on-site for Barangay Molino III, Bacoor, Cavite. I served as team lead and client liaison, handling relational schema design, role-based access, audit logs, and on-site deployment.
+            Criminal and civil case-records management system built by our 6-person student team and deployed on-site for Barangay Molino III, Bacoor, Cavite. I served as team lead and client liaison, and worked on the database, role-based access, audit logs, and on-site setup.
           </p>
           <dl class="meta-strip">
             <div>
@@ -112,44 +111,44 @@
 
         <div class="grid-equal">
           <section class="art-sec">
-            <h2>The Paper-Logbook Problem</h2>
+            <h2>What it replaced</h2>
             <p>
-              Barangay Lupon staff previously tracked criminal and civil mediation records in physical notebooks and unstructured spreadsheets with no access control, no way to search, and no reliable backup.
+              Barangay Lupon staff kept criminal and civil mediation records in notebooks and loose spreadsheets, with no access control, no way to search, and no reliable backup.
             </p>
           </section>
 
           <section class="art-sec">
-            <h2>Offline Operating Constraints</h2>
+            <h2>Why it runs offline</h2>
             <p>
-              Because the barangay office operates on a local Windows workstation without guaranteed internet access, the system had to run reliably offline on localhost with straightforward USB backup and restore.
+              The barangay office works on a Windows PC and cannot count on internet access, so the system had to run offline, with simple USB backup and restore.
             </p>
           </section>
         </div>
 
         <section class="art-sec">
-          <h2>System Architecture</h2>
+          <h2>How it works</h2>
           <figure class="fig-plate">
-          <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable system architecture diagram">
+          <div class="fig-frame" tabindex="0" role="region" aria-label="System architecture diagram">
             <div class="chart-head">
-              <div class="chart-title">Offline workstation architecture · role boundaries &amp; audit trail</div>
-              <div class="chart-sub">Single local Windows host · non-destructive case archiving · encrypted USB backup</div>
+              <div class="chart-title">What each role can do, and where the data goes</div>
+              <div class="chart-sub">Everything runs on one Windows PC. Cases are archived, not deleted.</div>
             </div>
-            <svg viewBox="0 0 960 248" role="img" aria-label="Orthogonal architecture of offline barangay case records system: three separated roles (Super Admin, Lupon Member, Barangay Official) pass through session RBAC into the offline PHP/MySQL core modules, writing save and archive updates to Case Tables and a dashed audit trail to Activity Logs, with encrypted exports to local PC and USB drive.">
+            <svg class="gate-svg-wide" viewBox="0 0 960 248" role="img" aria-label="Super admin, Lupon member and barangay official each use one offline PHP and MySQL app, limited by role. It saves and archives to case tables, which can be exported to an encrypted backup on the PC or a USB drive. A dashed line shows logins and changes going to activity logs.">
               <!-- Connections from 3 separated roles -->
               <line x1="184" y1="42" x2="214" y2="42" stroke="var(--ink)" stroke-width="1.25"/>
               <line x1="184" y1="114" x2="284" y2="114" stroke="var(--ink)" stroke-width="1.25"/>
               <line x1="184" y1="186" x2="214" y2="186" stroke="var(--ink)" stroke-width="1.25"/>
               <polyline points="214,42 214,186" fill="none" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="284,110 292,114 284,118" fill="var(--ink)"/>
-              <text class="gate-mono" x="252" y="104" text-anchor="middle">RBAC</text>
+              <text class="gate-mono" x="252" y="104" text-anchor="middle">by role</text>
 
               <line x1="536" y1="114" x2="624" y2="114" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="624,110 632,114 624,118" fill="var(--ink)"/>
-              <text class="gate-mono" x="580" y="104" text-anchor="middle">save / archive</text>
+              <text class="gate-mono" x="580" y="104" text-anchor="middle">save, archive</text>
 
               <polyline points="414,150 414,202 624,202" fill="none" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
               <polygon points="624,198 632,202 624,206" fill="var(--signal)"/>
-              <text class="gate-mono" x="426" y="192">auth · case · data audit</text>
+              <text class="gate-mono" x="426" y="192">logins and changes</text>
 
               <line x1="770" y1="114" x2="816" y2="114" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="816,110 824,114 816,118" fill="var(--ink)"/>
@@ -157,38 +156,78 @@
 
               <!-- 3 Separated Roles -->
               <rect x="14" y="14" width="170" height="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="28" y="37">Super Admin</text>
-              <text class="gate-mono" x="28" y="55">Full control + backup</text>
+              <text class="gate-title" x="28" y="37">Super admin</text>
+              <text class="gate-mono" x="28" y="55">full control, backup</text>
 
               <rect x="14" y="86" width="170" height="56" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="28" y="109">Lupon Member</text>
-              <text class="gate-mono" x="28" y="127">View &amp; edit cases</text>
+              <text class="gate-title" x="28" y="109">Lupon member</text>
+              <text class="gate-mono" x="28" y="127">view and edit cases</text>
 
               <rect x="14" y="158" width="170" height="56" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="28" y="181">Barangay Official</text>
-              <text class="gate-mono" x="28" y="199">Read-only access</text>
+              <text class="gate-title" x="28" y="181">Barangay official</text>
+              <text class="gate-mono" x="28" y="199">view only</text>
 
               <!-- Core App -->
               <rect x="292" y="78" width="244" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.25"/>
-              <text class="gate-title" x="306" y="104">Offline PHP / MySQL App</text>
-              <text class="gate-mono" x="306" y="122">Cases · KPI · Reports · Archive</text>
-              <text class="gate-mono" x="306" y="138">Role-gated session routes</text>
+              <text class="gate-title" x="306" y="104">Offline PHP and MySQL app</text>
+              <text class="gate-mono" x="306" y="122">cases, KPIs, reports, archive</text>
+              <text class="gate-mono" x="306" y="138">pages limited by role</text>
 
               <!-- Storage -->
               <rect x="632" y="78" width="138" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="644" y="104">Case Tables</text>
-              <text class="gate-mono" x="644" y="122">Active &amp; archived</text>
+              <text class="gate-title" x="644" y="104">Case tables</text>
+              <text class="gate-mono" x="644" y="122">active, archived</text>
               <text class="gate-mono" x="644" y="138">Excel export</text>
 
               <rect x="632" y="172" width="138" height="60" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
-              <text class="gate-title" x="644" y="197">Activity Logs</text>
-              <text class="gate-mono" x="644" y="215">Filterable trail</text>
+              <text class="gate-title" x="644" y="197">Activity logs</text>
+              <text class="gate-mono" x="644" y="215">can be filtered</text>
 
               <!-- Backup -->
               <rect x="824" y="78" width="122" height="72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-title" x="836" y="104">Encrypted</text>
-              <text class="gate-mono" x="836" y="122">Local PC +</text>
-              <text class="gate-mono" x="836" y="138">USB drive</text>
+              <text class="gate-title" x="836" y="104">Backup</text>
+              <text class="gate-mono" x="836" y="122">encrypted, on</text>
+              <text class="gate-mono" x="836" y="138">PC or USB</text>
+            </svg>
+
+            <svg class="gate-svg-tall" viewBox="0 0 340 536" role="img" aria-label="Super admin, Lupon member and barangay official each use one offline PHP and MySQL app, limited by role. It saves and archives to case tables, which can be exported to an encrypted backup on the PC or a USB drive. A dashed line shows logins and changes going to activity logs.">
+              <polyline points="230,33 282,33 282,212" fill="none" stroke="var(--ink)" stroke-width="1.25"/>
+              <line x1="230" y1="95" x2="282" y2="95" stroke="var(--ink)" stroke-width="1.25"/>
+              <line x1="230" y1="157" x2="282" y2="157" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="278,212 282,220 286,212" fill="var(--ink)"/>
+              <text class="gate-mono" x="270" y="204" text-anchor="end">by role</text>
+              <rect x="14" y="8" width="216" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="31">Super admin</text>
+              <text class="gate-mono" x="26" y="51">full control, backup</text>
+              <rect x="14" y="70" width="216" height="50" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="93">Lupon member</text>
+              <text class="gate-mono" x="26" y="113">view and edit cases</text>
+              <rect x="14" y="132" width="216" height="50" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="155">Barangay official</text>
+              <text class="gate-mono" x="26" y="175">view only</text>
+              <rect x="14" y="220" width="312" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="243">Offline PHP and MySQL app</text>
+              <text class="gate-mono" x="26" y="263">cases, KPIs, reports, archive</text>
+              <text class="gate-mono" x="26" y="283">pages limited by role</text>
+              <line x1="82" y1="292" x2="82" y2="344" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="78,344 82,352 86,344" fill="var(--ink)"/>
+              <text class="gate-mono" x="96" y="326">save</text>
+              <line x1="254" y1="292" x2="254" y2="344" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <polygon points="250,344 254,352 258,344" fill="var(--signal)"/>
+              <text class="gate-mono" x="244" y="326" text-anchor="end">log</text>
+              <rect x="14" y="352" width="140" height="72" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="375">Case tables</text>
+              <text class="gate-mono" x="26" y="395">active, archived</text>
+              <text class="gate-mono" x="26" y="415">Excel export</text>
+              <rect x="186" y="352" width="140" height="52" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+              <text class="gate-title" x="198" y="375">Activity logs</text>
+              <text class="gate-mono" x="198" y="395">can be filtered</text>
+              <line x1="82" y1="424" x2="82" y2="456" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="78,456 82,464 86,456" fill="var(--ink)"/>
+              <text class="gate-mono" x="96" y="448">export</text>
+              <rect x="14" y="464" width="216" height="52" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-title" x="26" y="487">Backup</text>
+              <text class="gate-mono" x="26" y="507">encrypted, on PC or USB</text>
             </svg>
           </div>
           <figcaption class="fig-cap">
@@ -200,18 +239,18 @@
 
         <div class="grid-equal">
           <section class="art-sec">
-            <h2>Core Modules Delivered</h2>
-        <p>The team delivered these modules plus a KPI dashboard. I designed the database schema, built the role-based access and activity logs, and led on-site deployment and staff training.</p>
+            <h2>What we built</h2>
+        <p>The team built these parts plus a KPI dashboard. I designed the database schema, built the role-based access and activity logs, and led on-site deployment and staff training.</p>
         <ul class="prose-list">
-          <li><strong>Role-based access control:</strong> Separated permissions across three tiers: <em>Super Admin</em> (full control), <em>Lupon</em> (view and edit cases), and <em>Official</em> (view only).</li>
-          <li><strong>Case lifecycle &amp; archiving:</strong> Structured criminal and civil case entry, search/filtering, archiving, and restoration without destructive deletes.</li>
-          <li><strong>Reporting &amp; audit trail:</strong> Password-verified Excel report exports and filterable system activity logs covering authentication, case updates, and account changes.</li>
-          <li><strong>Offline encrypted backup &amp; restore:</strong> Encrypted exports to the PC or a USB drive, and a password to restore them.</li>
+          <li><strong>Role-based access control:</strong> Three levels: <em>Super Admin</em> (full control), <em>Lupon</em> (view and edit cases), and <em>Official</em> (view only).</li>
+          <li><strong>Case records:</strong> Staff enter, search, archive, and restore criminal and civil cases. Archiving does not delete anything.</li>
+          <li><strong>Reports and activity logs:</strong> Excel exports ask for a password. Logs record logins, case updates, and account changes.</li>
+          <li><strong>Encrypted backup and restore:</strong> Encrypted exports to the PC or a USB drive, and a password to restore them.</li>
         </ul>
       </section>
 
           <section class="art-sec">
-            <h2>Known Limits</h2>
+            <h2>Known limits</h2>
             <ul class="prose-list">
               <li><strong>One computer:</strong> It runs on a single Windows PC (XAMPP) at the barangay hall, so recovery depends on staff making USB backups.</li>
               <li><strong>Kept private:</strong> Source code, barangay records, user manuals, and student paperwork.</li>
@@ -220,7 +259,7 @@
         </div>
 
         <section class="art-sec">
-          <h2>Later Experiment (Not in Production)</h2>
+          <h2>Later experiment (not in production)</h2>
           <p>
             In 2026 I added a small law-question assistant to my own version of this project. The system deployed at the barangay does not include it. <a href="../notes/local-llm-assistants.html" class="u-link">Read the technical note →</a>
           </p>
@@ -230,10 +269,10 @@
           <h2>Appendix</h2>
           <div class="appendix-list">
             <details>
-              <summary>Team role split &amp; academic service context</summary>
+              <summary>Program, my role and evaluation</summary>
               <div class="appendix-body">
                 <dl class="meta-dl">
-                  <dt>Program</dt><dd>Adamson University Academic Service Learning (6-person student engineering team)</dd>
+                  <dt>Program</dt><dd>Adamson University Academic Service Learning (6-person student team)</dd>
                   <dt>My role</dt><dd>Team lead, client liaison with Barangay Molino III officials, relational schema design, RBAC &amp; audit modules, and on-site deployment/training</dd>
                   <dt>Stack</dt><dd>PHP, MySQL, JavaScript, HTML/CSS (offline localhost deployment)</dd>
                   <dt>Evaluation</dt><dd>5 / 5 from both the community partner and faculty evaluator</dd>

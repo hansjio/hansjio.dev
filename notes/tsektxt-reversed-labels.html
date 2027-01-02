@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What 3,005 Reversed News Labels Taught Us — Hans Jio Arca</title>
-  <meta name="description" content="Field note on auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.">
+  <title>Finding 3,005 reversed labels after our thesis defense — Hans Jio Arca</title>
+  <meta name="description" content="Auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.">
   <meta name="author" content="Hans Jio Arca">
   <link rel="canonical" href="https://hansjio.dev/notes/tsektxt-reversed-labels.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -14,19 +14,19 @@
   <meta property="og:site_name" content="Hans Jio Arca">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hansjio.dev/notes/tsektxt-reversed-labels.html">
-  <meta property="og:title" content="What 3,005 Reversed News Labels Taught Us — Hans Jio Arca">
-  <meta property="og:description" content="Field note on auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.">
+  <meta property="og:title" content="Finding 3,005 reversed labels after our thesis defense — Hans Jio Arca">
+  <meta property="og:description" content="Auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.">
   <meta property="og:image" content="https://hansjio.dev/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="What 3,005 Reversed News Labels Taught Us — Hans Jio Arca">
-  <meta name="twitter:description" content="Field note on auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.">
+  <meta name="twitter:title" content="Finding 3,005 reversed labels after our thesis defense — Hans Jio Arca">
+  <meta name="twitter:description" content="Auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.">
   <meta name="twitter:image" content="https://hansjio.dev/og-card.png">
   <meta name="twitter:image:alt" content="Hans Jio Arca — Software and AI/ML Engineering in Manila (hansjio.dev)">
-  <meta name="citation_title" content="What 3,005 reversed news labels taught us about domain transfer">
+  <meta name="citation_title" content="Finding 3,005 reversed labels after our thesis defense">
   <meta name="citation_author" content="Hans Jio Arca">
   <meta name="citation_publication_date" content="2026/12/08">
   <meta name="citation_language" content="en">
@@ -35,8 +35,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "What 3,005 reversed news labels taught us about domain transfer",
-  "description": "Field note on auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.",
+  "headline": "Finding 3,005 reversed labels after our thesis defense",
+  "description": "Auditing 25,398 Philippine news articles, correcting 3,005 reversed labels, and measuring how poorly news accuracy carries over to Taglish.",
   "url": "https://hansjio.dev/notes/tsektxt-reversed-labels.html",
   "mainEntityOfPage": "https://hansjio.dev/notes/tsektxt-reversed-labels.html",
   "image": "https://hansjio.dev/og-card.png",
@@ -96,8 +96,7 @@
 
         <article class="col-left">
           <header class="article-head essay-head">
-            <span class="status-tag">Field Note · Defended &amp; Revised v2 · December 2026</span>
-            <h1>What 3,005 reversed news labels taught us about domain transfer</h1>
+            <h1>Finding 3,005 reversed labels after our thesis defense</h1>
           </header>
 
           <section class="art-sec essay-body">
@@ -109,7 +108,7 @@
             </figure>
 
             <p>
-              High validation accuracy is one of the easiest ways to fool yourself in applied NLP. On the first version of <a href="../projects/tsektxt.html" class="u-link">TsekTxt</a>, our 4-person undergraduate thesis team (where I served as technical lead) trained transformers that reached 93.0–94.5% accuracy on held-out Philippine news articles. On their own, those numbers looked finished.
+              The first version of <a href="../projects/tsektxt.html" class="u-link">TsekTxt</a> looked finished. Our 4-person undergraduate thesis team, with me as technical lead, had trained transformers that reached 93.0–94.5% accuracy on held-out Philippine news articles.
             </p>
             <p>
               When I audited the 25,398 training rows after our defense, I found two problems. 3,005 labels were reversed, because the two datasets we had merged used opposite labels. Duplicate and near-duplicate articles also sat on both sides of the train/test split.
@@ -121,7 +120,7 @@
               The bigger finding came from testing the rebuilt models on 245 Taglish social posts from the 2022 election, labeled by our own team. Macro-F1 fell from about 0.93 on news to 0.492–0.544. Only mBERT scored above a simple TF-IDF baseline (0.544 vs. 0.534), by less than its spread between seeds, and XLM-RoBERTa was significantly worse in accuracy. The models may have learned how news sites write, which would not help them judge informal posts that mix Tagalog and English.
             </p>
             <p>
-              Publishing the correction next to a result that showed no gain felt uncomfortable at first. Knowing where the models fail turned out to be the most useful part of the thesis.
+              We published the corrected models together with that result. They should not be used to judge Taglish posts.
             </p>
           </section>
         </article>
@@ -130,15 +129,15 @@
           <dl class="rail-dl">
             <div>
               <dt>Published</dt>
-              <dd>December 2026</dd>
+              <dd>8 December 2026</dd>
             </div>
             <div>
-              <dt>Maturity</dt>
+              <dt>Status</dt>
               <dd>Defended &amp; revised v2 (4-person thesis team)</dd>
             </div>
             <div>
-              <dt>Related Thesis</dt>
-              <dd><a href="../projects/tsektxt.html" class="u-link">TsekTxt Benchmark →</a></dd>
+              <dt>Related thesis</dt>
+              <dd><a href="../projects/tsektxt.html" class="u-link">TsekTxt →</a></dd>
             </div>
           </dl>
         </aside>

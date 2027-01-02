@@ -125,10 +125,9 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Thesis · Defended &amp; Revised V2 (Dec 2026)</span>
           <h1>TsekTxt: Taglish Election Misinformation Benchmark</h1>
           <p class="article-lede">
-            Undergraduate thesis by our 4-person team at Adamson University, where I served as technical lead: transformers fine-tuned on formal Filipino and English news reach 93–94% accuracy in-domain, yet show no clear gain over a TF-IDF baseline on informal Taglish election posts.
+            Undergraduate thesis by our 4-person team at Adamson University, where I served as technical lead: transformers fine-tuned on formal Filipino and English news reach 93–94% accuracy on news, yet show no clear gain over a TF-IDF baseline on informal Taglish election posts.
           </p>
           <dl class="meta-strip">
             <div>
@@ -141,10 +140,10 @@
             </div>
             <div>
               <dt>Manuscript</dt>
-              <dd>IEEE V2 Paper (available on request)</dd>
+              <dd>IEEE-style thesis paper, revised December 2026 (on request)</dd>
             </div>
             <div>
-              <dt>Code &amp; Weights</dt>
+              <dt>Code and models</dt>
               <dd>
                 <a href="https://github.com/hansjio/tsektxt-model-training" target="_blank" rel="noopener noreferrer" class="u-link">Training Repo ↗</a> ·
                 <a href="https://huggingface.co/hansjio/tsektxt-roberta-tagalog" target="_blank" rel="noopener noreferrer" class="u-link">Hugging Face ↗</a> ·
@@ -156,14 +155,14 @@
 
         <div class="grid-equal">
           <section class="art-sec">
-            <h2>Research Question &amp; My Role</h2>
+            <h2>Research question and my role</h2>
             <p>
               Our 4-person thesis team tested whether pretrained transformers (RoBERTa-Tagalog, mBERT, and XLM-RoBERTa) fine-tuned on formal Philippine news misinformation corpora transfer reliably to informal Taglish social media posts from the 2022 Philippine presidential election, using syntax-grouped Phrase Integrated Gradients (Captum) to inspect what drives their predictions. I served as technical lead for the corpus audit, leakage-free splits, three-seed training and statistical evaluation pipeline, attribution checks, and local FastAPI + Next.js demo.
             </p>
           </section>
 
           <section class="art-sec">
-            <h2>Main Finding</h2>
+            <h2>Main finding</h2>
             <p>
               On held-out news articles, all three transformers reached 93.3–94.3% accuracy, averaged over three training seeds. On 245 Taglish posts labeled by our own team, their macro-F1 fell from about 0.93 to 0.49–0.54. Only mBERT scored above the TF-IDF baseline (0.544 vs. 0.534), and that gap is smaller than its spread between seeds. No transformer clearly improves on TF-IDF.
             </p>
@@ -322,9 +321,9 @@
         </figure>
 
         <section class="art-sec">
-          <h2>Benchmark Results &amp; Statistical Checks</h2>
+          <h2>Results and statistical checks</h2>
         <div class="tbl-wrap" tabindex="0" role="region" aria-label="Benchmark results table">
-          <table class="tbl">
+          <table class="tbl tbl-wide">
             <thead>
               <tr>
                 <th>Model</th>
@@ -379,7 +378,7 @@
       </section>
 
         <section class="art-sec">
-          <h2>Confidence &amp; What Drives the Predictions</h2>
+          <h2>Confidence, and what drives the predictions</h2>
 
           <figure class="fig-plate fig-raster">
             <div class="paper-mat" tabindex="0" role="region" aria-label="Scrollable calibration figure">
@@ -404,7 +403,7 @@
 
         <div class="grid-equal">
           <section class="art-sec">
-            <h2>Known Limits</h2>
+            <h2>Known limits</h2>
             <ul class="prose-list">
               <li><strong>Labels follow the publisher:</strong> Training articles are labeled by the site that published them, not by checking each claim, so the models can learn a site's writing style instead.</li>
               <li><strong>Not usable on Taglish posts:</strong> Scores are low and the confidence values cannot be trusted there.</li>
@@ -413,9 +412,9 @@
           </section>
 
           <section class="art-sec">
-            <h2>Revision &amp; Errata Log (v1 → v2)</h2>
+            <h2>Corrections after the defense</h2>
             <div class="errata-box">
-              <span class="mono">POST-DEFENSE AUDIT · 2026-12-06 TO 2026-12-08</span>
+              <span class="muted-text">6 to 8 December 2026, version 1 to version 2</span>
               <p>
                 After the defense, an audit found that the first models had been trained with <strong>3,005 reversed source labels</strong> and with near-duplicate articles on both sides of the train/test split. Our team corrected every reversed label, grouped duplicates before splitting into 17,739 train / 3,802 validation / 3,798 test records (25,339 kept), retrained all three models across three seeds, republished corrected weights to Hugging Face, and replaced every v1 table and figure.
               </p>
@@ -427,15 +426,15 @@
           <h2>Appendix</h2>
           <div class="appendix-list">
             <details>
-              <summary>Authors, published models &amp; reproducibility record</summary>
+              <summary>Authors, published models and training setup</summary>
               <div class="appendix-body">
                 <dl class="meta-dl">
                   <dt>Authors</dt><dd>Clark Amba, Hans Jio Arca, Samantha Nicole Fernandez, Christian Dysar Nuñezca (4-person thesis team) and faculty adviser Edward D. Bustillos, Computer Science Department, Adamson University</dd>
-                  <dt>Paper</dt><dd>TsekTxt IEEE V2 Manuscript (available on request)</dd>
+                  <dt>Paper</dt><dd>IEEE-style thesis paper, version 2 (available on request)</dd>
                   <dt>Published models</dt><dd><a href="https://huggingface.co/hansjio/tsektxt-roberta-tagalog" target="_blank" rel="noopener noreferrer" class="u-link">RoBERTa-Tagalog ↗</a> · <a href="https://huggingface.co/hansjio/tsektxt-mbert" target="_blank" rel="noopener noreferrer" class="u-link">mBERT ↗</a> · <a href="https://huggingface.co/hansjio/tsektxt-xlmr" target="_blank" rel="noopener noreferrer" class="u-link">XLM-RoBERTa ↗</a></dd>
                   <dt>Repositories</dt><dd><a href="https://github.com/hansjio/tsektxt-model-training" target="_blank" rel="noopener noreferrer" class="u-link">tsektxt-model-training ↗</a> · <a href="https://github.com/hansjio/tsektxt-app" target="_blank" rel="noopener noreferrer" class="u-link">tsektxt-app ↗</a></dd>
                   <dt>Protocol</dt><dd>3 random seeds, 128-token primary / 256-token ablation window, class-weighted loss, Colab T4 GPU, Captum Phrase IG (no SHAP), 2,000-resample paired bootstrap CIs, Holm-adjusted McNemar tests</dd>
-                  <dt>Related note</dt><dd><a href="../notes/tsektxt-reversed-labels.html" class="u-link">What 3,005 reversed news labels taught us about domain transfer →</a></dd>
+                  <dt>Related note</dt><dd><a href="../notes/tsektxt-reversed-labels.html" class="u-link">Finding 3,005 reversed labels after our thesis defense →</a></dd>
                 </dl>
               </div>
             </details>

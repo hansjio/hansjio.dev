@@ -80,7 +80,6 @@
 
       <div class="page-band">
         <header class="article-head">
-          <span class="status-tag">Open Source (MIT) · Solo Author · Parked After Pilot · 2026</span>
           <h1>Bellhop</h1>
           <p class="article-lede">
             A Rust command-line tool and GitHub Action with 35 static rules catching faked passing builds in AI-written pull requests, parked after a pilot on 328 real pull requests found zero confirmed cases.
@@ -96,7 +95,7 @@
             </div>
             <div>
               <dt>Status</dt>
-              <dd>Parked: pilot found no cheats</dd>
+              <dd>Parked in December 2026</dd>
             </div>
             <div>
               <dt>Repository</dt>
@@ -107,14 +106,14 @@
 
         <div class="grid-equal">
           <section class="art-sec">
-            <h2>Why I Built It</h2>
+            <h2>Why I built it</h2>
             <p>
               A coding agent can make a broken build look green by skipping tests, weakening assertions, or forcing a zero exit code. Bellhop checks the changes in a pull request against 35 built-in rules and flags those patterns.
             </p>
           </section>
 
           <section class="art-sec">
-            <h2>Why I Stopped</h2>
+            <h2>Why I stopped</h2>
             <p>
               Before launching, I set a bar: at least 1% of real bot pull requests had to contain a confirmed cheat. The pilot scanned 328 and confirmed none, so I parked the launch. I had no evidence that the problem was common enough to need the tool.
             </p>
@@ -123,12 +122,12 @@
 
         <div>
           <figure class="fig-plate">
-          <div class="fig-frame" tabindex="0" role="region" aria-label="Scrollable evaluation funnel diagram">
+          <div class="fig-frame" tabindex="0" role="region" aria-label="Evaluation funnel diagram">
             <div class="chart-head">
               <div class="chart-title">Three checks before launch</div>
               <div class="chart-sub">Only the pilot had a launch bar, set in advance: cheats confirmed in at least 1% of bot pull requests</div>
             </div>
-            <svg viewBox="0 0 960 156" role="img" aria-label="Three-stage Bellhop evaluation: Stage 1 synthetic fixtures caught 55 of 55 planted cheats across 35 static rules; Stage 2 OSS audit reached 0 false alarms across 5,100 commits in 18 repos after fixing 6 false positives; Stage 3 field pilot found 0 confirmed cheats in 328 bot pull requests, below the 1 percent launch bar set in advance, so the launch was parked.">
+            <svg class="gate-svg-wide" viewBox="0 0 960 156" role="img" aria-label="Three checks before launch. Planted cheats: 55 of 55 caught with 35 rules. Open-source code: 0 false alarms in 5,100 commits from 18 repos, after fixing 6. Real pilot: 0 confirmed cheats in 328 bot pull requests, below the 1 percent bar, so the launch was parked.">
               <line x1="210" y1="78" x2="284" y2="78" stroke="var(--ink)" stroke-width="1.25"/>
               <polygon points="284,74 292,78 284,82" fill="var(--ink)"/>
 
@@ -140,26 +139,52 @@
               <text class="gate-mono" x="804" y="68" text-anchor="middle">below 1%</text>
 
               <rect x="14" y="20" width="196" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-mono" x="28" y="42">1 · PLANTED CHEATS</text>
+              <text class="gate-mono" x="28" y="42">1. Planted cheats</text>
               <text class="gate-title" x="28" y="70">55 / 55 caught</text>
               <text class="gate-txt" x="28" y="94">synthetic test cases</text>
               <text class="gate-mono" x="28" y="116">35 rules</text>
 
               <rect x="292" y="20" width="202" height="116" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
-              <text class="gate-mono" x="306" y="42">2 · OPEN-SOURCE CODE</text>
+              <text class="gate-mono" x="306" y="42">2. Open-source code</text>
               <text class="gate-title" x="306" y="70">0 false alarms</text>
               <text class="gate-txt" x="306" y="94">5,100 commits, 18 repos</text>
               <text class="gate-mono" x="306" y="116">after fixing 6</text>
 
               <rect x="576" y="20" width="192" height="116" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
-              <text class="gate-mono" x="590" y="42">3 · REAL PILOT</text>
+              <text class="gate-mono" x="590" y="42">3. Real pilot</text>
               <text class="gate-title" x="590" y="70">0 confirmed cheats</text>
               <text class="gate-txt" x="590" y="94">328 bot pull requests</text>
               <text class="gate-mono" x="590" y="116">needed at least 1%</text>
 
               <rect x="848" y="46" width="98" height="64" fill="var(--bg)" stroke="var(--signal)" stroke-width="1.6"/>
-              <text class="gate-word word-halt" x="897" y="75">PARKED</text>
+              <text class="gate-word word-halt" x="897" y="75">Parked</text>
               <text class="gate-mono" x="897" y="95" text-anchor="middle">code still public</text>
+            </svg>
+
+            <svg class="gate-svg-tall" viewBox="0 0 340 424" role="img" aria-label="Three checks before launch. Planted cheats: 55 of 55 caught with 35 rules. Open-source code: 0 false alarms in 5,100 commits from 18 repos, after fixing 6. Real pilot: 0 confirmed cheats in 328 bot pull requests, below the 1 percent bar, so the launch was parked.">
+              <rect x="14" y="8" width="312" height="80" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-mono" x="26" y="31">1. Planted cheats</text>
+              <text class="gate-title" x="26" y="51">55 / 55 caught</text>
+              <text class="gate-mono" x="26" y="71">synthetic test cases, 35 rules</text>
+              <line x1="170" y1="88" x2="170" y2="110" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="166,110 170,118 174,110" fill="var(--ink)"/>
+              <rect x="14" y="118" width="312" height="98" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text class="gate-mono" x="26" y="141">2. Open-source code</text>
+              <text class="gate-title" x="26" y="161">0 false alarms</text>
+              <text class="gate-mono" x="26" y="181">5,100 commits, 18 repos</text>
+              <text class="gate-mono" x="26" y="201">after fixing 6</text>
+              <line x1="170" y1="216" x2="170" y2="238" stroke="var(--ink)" stroke-width="1.25"/>
+              <polygon points="166,238 170,246 174,238" fill="var(--ink)"/>
+              <rect x="14" y="246" width="312" height="80" fill="var(--surface)" stroke="var(--signal)" stroke-width="1.6"/>
+              <text class="gate-mono" x="26" y="269">3. Real pilot</text>
+              <text class="gate-title" x="26" y="289">0 confirmed cheats</text>
+              <text class="gate-mono" x="26" y="309">328 bot pull requests</text>
+              <line x1="170" y1="326" x2="170" y2="358" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <polygon points="166,358 170,366 174,358" fill="var(--signal)"/>
+              <text class="gate-mono" x="184" y="350">below the 1% bar</text>
+              <rect x="80" y="366" width="180" height="52" fill="var(--bg)" stroke="var(--signal)" stroke-width="1.6"/>
+              <text class="gate-title" x="92" y="389">Parked</text>
+              <text class="gate-mono" x="92" y="409">code still public</text>
             </svg>
           </div>
           <figcaption class="fig-cap">
@@ -170,34 +195,30 @@
         </div>
 
         <section class="art-sec">
-          <h2>Evaluation Summary</h2>
+          <h2>Results</h2>
         <div class="tbl-wrap" tabindex="0" role="region" aria-label="Evaluation summary table">
-          <table class="tbl">
+          <table class="tbl tbl-prose">
             <thead>
               <tr>
                 <th>Check</th>
-                <th class="num">Sample Size</th>
-                <th class="num">Observed Result</th>
+                <th class="num">Result</th>
                 <th>Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Planted cheats caught</td>
-                <td class="num">55</td>
                 <td class="num win">55 / 55</td>
                 <td>35 rules; 2 known gaps are documented in the repository</td>
               </tr>
               <tr>
                 <td>False alarms (18 open-source repos)</td>
-                <td class="num">5,100 commits</td>
-                <td class="num win">0 (after tuning)</td>
-                <td>6 came up in the second batch (1,600 commits). I fixed them and reran the same commits.</td>
+                <td class="num win">0 in 5,100 commits</td>
+                <td>After tuning: 6 came up in the second batch (1,600 commits). I fixed them and reran the same commits.</td>
               </tr>
               <tr>
-                <td>Real bot pull requests</td>
-                <td class="num">328</td>
-                <td class="num">0 confirmed</td>
+                <td>Cheats confirmed in real bot pull requests</td>
+                <td class="num">0 in 328</td>
                 <td>Below the 1% bar (95% interval: 0–1.2%), so the launch was parked</td>
               </tr>
             </tbody>
@@ -206,7 +227,7 @@
         </section>
 
         <section class="art-sec">
-          <h2>Known Limits</h2>
+          <h2>Known limits</h2>
           <ul class="prose-list grid-equal">
             <li><strong>Small pilot:</strong> 328 pull requests cannot rule out a true rate just above 1% (95% interval: 0–1.2%).</li>
             <li><strong>Patterns only:</strong> Bellhop reads the changed lines and does not run the code. It misses a test that was rewritten to check less but still looks normal.</li>
@@ -217,7 +238,7 @@
           <h2>Appendix</h2>
           <div class="appendix-list">
             <details>
-              <summary>Repository, architecture &amp; related note</summary>
+              <summary>Repository, workflow and related note</summary>
               <div class="appendix-body">
                 <dl class="meta-dl">
                   <dt>Repository</dt><dd><a href="https://github.com/hansjio/bellhop" target="_blank" rel="noopener noreferrer" class="u-link">github.com/hansjio/bellhop ↗</a> (MIT License, 2 Rust crates, tagged releases)</dd>
