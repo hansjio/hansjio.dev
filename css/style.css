@@ -1508,7 +1508,7 @@ code, pre { font-family: var(--mono); font-size: var(--fs-code); font-variant-nu
 /* Below this width the wide diagrams would need sideways scrolling, so the stacked ones take over */
 @media screen and (max-width: 1000px) {
   .gate-svg-wide { display: none; }
-  .gate-svg-tall { display: block; min-width: 300px; max-width: 380px; margin: 0 auto; }
+  .gate-svg-tall { display: block; min-width: 0; max-width: 380px; margin: 0 auto; }
   .gate-svg-tall .gate-mono { font-size: 14px; }
   .gate-svg-tall .gate-title { font-size: 14.5px; }
 }
